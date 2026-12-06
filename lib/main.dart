@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app/ad_service.dart';
 import 'app/audio_service.dart';
 import 'app/review_manager.dart';
-import 'app/subscription_service.dart';
 import 'data/content_loader.dart';
 import 'data/progress.dart';
 import 'data/settings.dart';
@@ -19,9 +19,7 @@ Future<void> main() async {
   final audio = AudioService(settings);
   final ads = AdService();
   final reviews = ReviewManager(prefs);
-  final subscription = SubscriptionService(prefs);
   await ads.initialize();
-  await subscription.initialize();
   final library = await ContentLibrary.load();
 
   runApp(
@@ -32,7 +30,6 @@ Future<void> main() async {
       audio: audio,
       ads: ads,
       reviews: reviews,
-      subscription: subscription,
     ),
   );
 }
@@ -44,7 +41,6 @@ class GlimmerDeepApp extends StatefulWidget {
   final AudioService audio;
   final AdService ads;
   final ReviewManager reviews;
-  final SubscriptionService subscription;
 
   const GlimmerDeepApp({
     super.key,
@@ -54,7 +50,6 @@ class GlimmerDeepApp extends StatefulWidget {
     required this.audio,
     required this.ads,
     required this.reviews,
-    required this.subscription,
   });
 
   @override
@@ -65,11 +60,89 @@ class _GlimmerDeepAppState extends State<GlimmerDeepApp> {
   late bool _showOnboarding = !widget.settings.onboardingSeen;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.ads.prepareAndLoadAds();
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.ads.dispose();
+    super.dispose();
+  }
+
+  static const List<Locale> _supportedLocales = [
+    Locale('en', 'US'),
+    Locale('en', 'GB'),
+    Locale('en', 'AU'),
+    Locale('en', 'CA'),
+    Locale('ar', 'SA'),
+    Locale('ca'),
+    Locale('cs'),
+    Locale('da'),
+    Locale('de', 'DE'),
+    Locale('el'),
+    Locale('es', 'ES'),
+    Locale('es', 'MX'),
+    Locale('fi'),
+    Locale('fr', 'FR'),
+    Locale('fr', 'CA'),
+    Locale('he'),
+    Locale('hi'),
+    Locale('hr'),
+    Locale('hu'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('ms'),
+    Locale('nl', 'NL'),
+    Locale('nb'),
+    Locale('pl'),
+    Locale('pt', 'BR'),
+    Locale('pt', 'PT'),
+    Locale('ro'),
+    Locale('ru'),
+    Locale('sk'),
+    Locale('sv'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('uk'),
+    Locale('vi'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ];
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Krakio: Rare Krill Trivia Dive',
+      title: 'Krakion: Daily Word Trivia',
       debugShowCheckedModeBanner: false,
       theme: buildGlimmerTheme(),
+      supportedLocales: _supportedLocales,
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      localeResolutionCallback: (deviceLocale, supported) {
+        if (deviceLocale == null) return const Locale('en', 'US');
+        for (final locale in supported) {
+          if (locale.languageCode == deviceLocale.languageCode &&
+              (locale.countryCode == deviceLocale.countryCode ||
+                  locale.scriptCode == deviceLocale.scriptCode)) {
+            return locale;
+          }
+        }
+        for (final locale in supported) {
+          if (locale.languageCode == deviceLocale.languageCode) {
+            return locale;
+          }
+        }
+        return const Locale('en', 'US');
+      },
       home: _showOnboarding
           ? OnboardingScreen(
               settings: widget.settings,
@@ -82,7 +155,6 @@ class _GlimmerDeepAppState extends State<GlimmerDeepApp> {
               audio: widget.audio,
               ads: widget.ads,
               reviews: widget.reviews,
-              subscription: widget.subscription,
             ),
     );
   }

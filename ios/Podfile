@@ -1,9 +1,6 @@
 # Uncomment this line to define a global platform for your project
 platform :ios, '15.0'
 source 'https://cdn.cocoapods.org/'
-source 'https://github.com/cleveradssolutions/CAS-Specs.git'
-
-$casVersion = '4.8.3'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -35,9 +32,6 @@ target 'Runner' do
   use_frameworks! :linkage => :static
   use_modular_headers!
 
-  # CAS.AI Optimal full mediation bundle
-  pod 'CleverAdsSolutions-SDK/Optimal', $casVersion
-
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do
     inherit! :search_paths
@@ -52,8 +46,8 @@ post_install do |installer|
     end
   end
 
-  # Clamp vendored pod bundle/framework MinimumOSVersion (e.g. CASPromoResources 26.2, AppLovinSDK 100.0)
-  # to 15.0 so iOS 18 real devices do not reject installation.
+  # Clamp vendored pod bundle/framework MinimumOSVersion to 15.0
+  # so iOS 18 real devices do not reject installation.
   pods_root = installer.sandbox.root.to_s
   Dir.glob(File.join(pods_root, '**', 'Info.plist')).each do |plist_path|
     next unless File.file?(plist_path)

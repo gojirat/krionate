@@ -1,6 +1,9 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../core/session.dart';
+import '../core/tiers.dart';
+import '../ui/theme.dart';
 
 enum PipLook {
   classic,
@@ -10,11 +13,19 @@ enum PipLook {
   gilded;
 
   String get label => switch (this) {
-        PipLook.classic => 'Classic Pip',
-        PipLook.reef => 'Reef Pip',
-        PipLook.lantern => 'Lantern Pip',
-        PipLook.pearl => 'Pearl Pip',
-        PipLook.gilded => 'Gilded Pip',
+        PipLook.classic => 'Classic Krill',
+        PipLook.reef => 'Reef Aura',
+        PipLook.lantern => 'Lantern Aura',
+        PipLook.pearl => 'Pearl Aura',
+        PipLook.gilded => 'Gilded Aura',
+      };
+
+  Color get auraColor => switch (this) {
+        PipLook.classic => GlimmerColors.cyanBright,
+        PipLook.reef => GlimmerColors.foam,
+        PipLook.lantern => GlimmerColors.amber,
+        PipLook.pearl => GlimmerColors.violet,
+        PipLook.gilded => GlimmerColors.gold,
       };
 
   int get requiredStreak => switch (this) {
@@ -81,13 +92,21 @@ class ProgressStore extends ChangeNotifier {
   static const _kBestStreak = 'gd_best_streak';
   static const _kLastDailyDate = 'gd_last_daily_date';
   static const _kSelectedLook = 'gd_selected_look';
+  static const _kTotalXp = 'gd_total_xp';
+  static const _kTierCounts = 'gd_tier_counts';
+  static const _kBestRushScore = 'gd_best_rush_score';
+  static const _kBestRushHits = 'gd_best_rush_hits';
 
   final SharedPreferences _prefs;
 
   Map<String, DailyRecord> _dailyRecords = {};
   Map<String, int> _setBestScores = {};
+  final Map<Tier, int> _tierCounts = {};
   int _currentStreak = 0;
   int _bestStreak = 0;
+  int _totalXp = 0;
+  int _bestRushScore = 0;
+  int _bestRushHits = 0;
   String? _lastDailyDate;
   PipLook _selectedLook = PipLook.classic;
 
@@ -97,8 +116,12 @@ class ProgressStore extends ChangeNotifier {
 
   Map<String, DailyRecord> get dailyRecords => Map.unmodifiable(_dailyRecords);
   Map<String, int> get setBestScores => Map.unmodifiable(_setBestScores);
+  Map<Tier, int> get tierCounts => Map.unmodifiable(_tierCounts);
   int get currentStreak => _currentStreak;
   int get bestStreak => _bestStreak;
+  int get totalXp => _totalXp;
+  int get bestRushScore => _bestRushScore;
+  int get bestRushHits => _bestRushHits;
   PipLook get selectedLook => _selectedLook;
 
   int get totalDivesCompleted =>
@@ -112,8 +135,20 @@ class ProgressStore extends ChangeNotifier {
     return total;
   }
 
+  int get totalGemsAllModes {
+    final fromTiers = _tierCounts[Tier.gem] ?? 0;
+    return fromTiers > totalGemsFound ? fromTiers : totalGemsFound;
+  }
+
+  int get rareHitsCount =>
+      (_tierCounts[Tier.pearl] ?? 0) +
+      (_tierCounts[Tier.abyssal] ?? 0) +
+      (_tierCounts[Tier.gem] ?? 0);
+
+  int countForTier(Tier tier) => _tierCounts[tier] ?? 0;
+
   int get deepestMeters {
-    var best = 0;
+    var best = _bestRushScore * 10;
     for (final r in _dailyRecords.values) {
       if (r.score * 10 > best) best = r.score * 10;
     }
@@ -136,6 +171,16 @@ class ProgressStore extends ChangeNotifier {
 
   int? bestScoreForSet(String setId) => _setBestScores[setId];
 
+  int completedThemeSets(String themeKey, int totalSets) {
+    var count = 0;
+    for (var i = 0; i < totalSets; i++) {
+      if (_setBestScores.containsKey('theme_${themeKey}_$i')) {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
   void _load() {
     final rawDaily = _prefs.getString(_kDailyRecords);
     if (rawDaily != null) {
@@ -151,8 +196,22 @@ class ProgressStore extends ChangeNotifier {
       _setBestScores = decoded.map((k, v) => MapEntry(k, v as int));
     }
 
+    final rawTiers = _prefs.getString(_kTierCounts);
+    if (rawTiers != null) {
+      final decoded = jsonDecode(rawTiers) as Map<String, dynamic>;
+      for (final entry in decoded.entries) {
+        final tier = Tier.fromKey(entry.key);
+        if (tier != null) {
+          _tierCounts[tier] = entry.value as int;
+        }
+      }
+    }
+
     _currentStreak = _prefs.getInt(_kCurrentStreak) ?? 0;
     _bestStreak = _prefs.getInt(_kBestStreak) ?? 0;
+    _totalXp = _prefs.getInt(_kTotalXp) ?? _estimateLegacyXp();
+    _bestRushScore = _prefs.getInt(_kBestRushScore) ?? 0;
+    _bestRushHits = _prefs.getInt(_kBestRushHits) ?? 0;
     _lastDailyDate = _prefs.getString(_kLastDailyDate);
 
     final lookName = _prefs.getString(_kSelectedLook);
@@ -164,12 +223,50 @@ class ProgressStore extends ChangeNotifier {
     }
   }
 
+  int _estimateLegacyXp() {
+    var sum = 0;
+    for (final r in _dailyRecords.values) {
+      sum += r.score;
+    }
+    for (final s in _setBestScores.values) {
+      sum += s;
+    }
+    return sum;
+  }
+
+  Future<void> _recordOutcomesAndXp(
+    int score,
+    List<PromptOutcome> outcomes,
+  ) async {
+    if (score > 0) {
+      _totalXp += score;
+      await _prefs.setInt(_kTotalXp, _totalXp);
+    }
+    if (outcomes.isNotEmpty) {
+      var changed = false;
+      for (final o in outcomes) {
+        final t = o.tier;
+        if (t != null) {
+          _tierCounts[t] = (_tierCounts[t] ?? 0) + 1;
+          changed = true;
+        }
+      }
+      if (changed) {
+        await _prefs.setString(
+          _kTierCounts,
+          jsonEncode(_tierCounts.map((k, v) => MapEntry(k.name, v))),
+        );
+      }
+    }
+  }
+
   Future<void> recordDailyDive({
     required DateTime date,
     required int dayIndex,
     required int score,
     required int gems,
     required bool countsForStreak,
+    List<PromptOutcome> outcomes = const [],
   }) async {
     final key = dateKeyFor(date);
     final existing = _dailyRecords[key];
@@ -202,19 +299,39 @@ class ProgressStore extends ChangeNotifier {
       await _prefs.setString(_kLastDailyDate, key);
     }
 
+    await _recordOutcomesAndXp(score, outcomes);
     notifyListeners();
   }
 
   Future<void> recordSetDive({
     required String setId,
     required int score,
+    List<PromptOutcome> outcomes = const [],
   }) async {
     final prev = _setBestScores[setId] ?? -1;
     if (score > prev) {
       _setBestScores[setId] = score;
       await _prefs.setString(_kSetBestScores, jsonEncode(_setBestScores));
-      notifyListeners();
     }
+    await _recordOutcomesAndXp(score, outcomes);
+    notifyListeners();
+  }
+
+  Future<void> recordSonarRush({
+    required int score,
+    required int hits,
+    List<PromptOutcome> outcomes = const [],
+  }) async {
+    if (score > _bestRushScore) {
+      _bestRushScore = score;
+      await _prefs.setInt(_kBestRushScore, _bestRushScore);
+    }
+    if (hits > _bestRushHits) {
+      _bestRushHits = hits;
+      await _prefs.setInt(_kBestRushHits, _bestRushHits);
+    }
+    await _recordOutcomesAndXp(score, outcomes);
+    notifyListeners();
   }
 
   Future<void> selectLook(PipLook look) async {
@@ -226,14 +343,22 @@ class ProgressStore extends ChangeNotifier {
   Future<void> resetAll() async {
     _dailyRecords.clear();
     _setBestScores.clear();
+    _tierCounts.clear();
     _currentStreak = 0;
     _bestStreak = 0;
+    _totalXp = 0;
+    _bestRushScore = 0;
+    _bestRushHits = 0;
     _lastDailyDate = null;
     _selectedLook = PipLook.classic;
     await _prefs.remove(_kDailyRecords);
     await _prefs.remove(_kSetBestScores);
+    await _prefs.remove(_kTierCounts);
     await _prefs.remove(_kCurrentStreak);
     await _prefs.remove(_kBestStreak);
+    await _prefs.remove(_kTotalXp);
+    await _prefs.remove(_kBestRushScore);
+    await _prefs.remove(_kBestRushHits);
     await _prefs.remove(_kLastDailyDate);
     await _prefs.remove(_kSelectedLook);
     notifyListeners();

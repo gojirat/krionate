@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 import '../../app/ad_service.dart';
 import '../../app/audio_service.dart';
 import '../../app/review_manager.dart';
-import '../../app/subscription_service.dart';
 import '../../core/content.dart';
+import '../../core/discoveries.dart';
 import '../../core/matcher.dart';
 import '../../core/session.dart';
 import '../../core/tiers.dart';
 import '../../data/progress.dart';
 import '../ocean_scene.dart';
 import '../theme.dart';
+import '../widgets/abyss_widgets.dart';
 import 'results_screen.dart';
 
 enum _PromptPhase {
@@ -28,7 +29,6 @@ class GameScreen extends StatefulWidget {
   final AudioService audio;
   final AdService ads;
   final ReviewManager reviews;
-  final SubscriptionService subscription;
   final int? dailyIndex;
   final bool countsForStreak;
 
@@ -42,7 +42,6 @@ class GameScreen extends StatefulWidget {
     required this.audio,
     required this.ads,
     required this.reviews,
-    required this.subscription,
     this.dailyIndex,
     this.countsForStreak = false,
   });
@@ -61,12 +60,19 @@ class _GameScreenState extends State<GameScreen> {
 
   int _index = 0;
   int _totalScore = 0;
+  int _combo = 0;
+  int _bestCombo = 0;
+  int _comboBonus = 0;
+  int _sonarPingsLeft = 2;
   int _secondsLeft = _readSeconds;
   _PromptPhase _phase = _PromptPhase.reading;
   Timer? _timer;
+  Timer? _oopsTimer;
 
   String? _feedbackText;
   Color _feedbackColor = GlimmerColors.ice;
+  SonarPingClue? _activeClue;
+  bool _showOopsAnim = false;
   PromptOutcome? _currentOutcome;
   bool _rewardUsedThisPrompt = false;
   bool _rewardAvailable = false;
@@ -82,6 +88,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _oopsTimer?.cancel();
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -91,11 +98,14 @@ class _GameScreenState extends State<GameScreen> {
 
   void _startPrompt() {
     _timer?.cancel();
+    _oopsTimer?.cancel();
     _controller.clear();
     setState(() {
       _phase = _PromptPhase.reading;
       _secondsLeft = _readSeconds;
       _feedbackText = null;
+      _activeClue = null;
+      _showOopsAnim = false;
       _currentOutcome = null;
       _rewardUsedThisPrompt = false;
       _rewardAvailable = false;
@@ -110,17 +120,45 @@ class _GameScreenState extends State<GameScreen> {
         }
       } else {
         if (_phase == _PromptPhase.reading) {
-          setState(() {
-            _phase = _PromptPhase.answering;
-            _secondsLeft = _answerSeconds;
-          });
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) _focusNode.requestFocus();
-          });
+          _enterAnsweringPhase();
         } else if (_phase == _PromptPhase.answering) {
           _onTimeout();
         }
       }
+    });
+  }
+
+  void _enterAnsweringPhase() {
+    if (_phase != _PromptPhase.reading) return;
+    setState(() {
+      _phase = _PromptPhase.answering;
+      _secondsLeft = _answerSeconds;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focusNode.requestFocus();
+    });
+  }
+
+  Future<void> _useSonarPing() async {
+    if (_phase != _PromptPhase.answering) return;
+    if (_sonarPingsLeft <= 0) {
+      final earned = await widget.ads.watchOptInRewarded(
+        context,
+        actionLabel: 'Extra Sonar Ping',
+      );
+      if (!earned || !mounted) return;
+      setState(() => _sonarPingsLeft += 1);
+    }
+
+    widget.audio.play('audio/bubble.wav');
+    widget.audio.hapticLight();
+    final deeper = _activeClue != null;
+    setState(() {
+      _sonarPingsLeft -= 1;
+      _activeClue = SonarHintEngine.generate(
+        _prompt,
+        revealLastLetter: deeper,
+      );
     });
   }
 
@@ -133,9 +171,9 @@ class _GameScreenState extends State<GameScreen> {
       timedOut: true,
     );
     _outcomes.add(outcome);
-    final rewardReady = !widget.subscription.isPremium &&
-        !_rewardUsedThisPrompt &&
-        await widget.ads.isRewardedReady();
+    _combo = 0;
+    final rewardReady =
+        !_rewardUsedThisPrompt && await widget.ads.isRewardedReady();
     if (!mounted) return;
     setState(() {
       _phase = _PromptPhase.revealed;
@@ -190,11 +228,17 @@ class _GameScreenState extends State<GameScreen> {
     switch (result) {
       case MatchHit(:final entry, :final wasFuzzy):
         _timer?.cancel();
+        _oopsTimer?.cancel();
         widget.audio.play(entry.tier.audioAsset);
         if (entry.tier == Tier.gem) {
           widget.audio.play('audio/glimmer.wav');
         }
         widget.audio.hapticMedium();
+
+        _combo += 1;
+        if (_combo > _bestCombo) _bestCombo = _combo;
+        final bonus = _combo >= 3 ? 10 : (_combo == 2 ? 5 : 0);
+        _comboBonus += bonus;
 
         final outcome = PromptOutcome(
           prompt: _prompt,
@@ -202,13 +246,15 @@ class _GameScreenState extends State<GameScreen> {
           matchedEntry: entry,
         );
         _outcomes.add(outcome);
+        final bonusTag = bonus > 0 ? ' (+$bonus combo!)' : '';
         setState(() {
-          _totalScore += entry.tier.points;
+          _showOopsAnim = false;
+          _totalScore += entry.tier.points + bonus;
           _phase = _PromptPhase.revealed;
           _currentOutcome = outcome;
           _feedbackText = wasFuzzy
-              ? 'Accepted "${entry.display}"! +${entry.tier.points} pts'
-              : '${entry.tier.label}! +${entry.tier.points} pts';
+              ? 'Accepted "${entry.display}"! +${entry.tier.points} pts$bonusTag'
+              : '${entry.tier.label}! +${entry.tier.points} pts$bonusTag';
           _feedbackColor = entry.tier.color;
         });
 
@@ -223,9 +269,14 @@ class _GameScreenState extends State<GameScreen> {
       case MatchMiss():
         widget.audio.play('audio/reject.wav');
         widget.audio.hapticLight();
+        _oopsTimer?.cancel();
         setState(() {
+          _showOopsAnim = true;
           _feedbackText = 'Not on the list — try another answer!';
           _feedbackColor = GlimmerColors.coral;
+        });
+        _oopsTimer = Timer(const Duration(milliseconds: 950), () {
+          if (mounted) setState(() => _showOopsAnim = false);
         });
         _controller.clear();
     }
@@ -240,12 +291,19 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     widget.audio.play('audio/results.wav');
+    final beforeIds = ReefDiscovery.catalog
+        .where((d) => d.isUnlocked(widget.progress))
+        .map((d) => d.id)
+        .toSet();
+
     final summary = DiveSummary(
       mode: widget.mode,
       setId: widget.setId,
       title: widget.title,
       totalScore: _totalScore,
       maxScore: widget.prompts.length * 100,
+      comboBonus: _comboBonus,
+      bestCombo: _bestCombo,
       outcomes: List.unmodifiable(_outcomes),
       completedAt: DateTime.now(),
     );
@@ -257,18 +315,24 @@ class _GameScreenState extends State<GameScreen> {
         score: _totalScore,
         gems: summary.gemsCount,
         countsForStreak: widget.countsForStreak,
+        outcomes: _outcomes,
       );
     } else {
       await widget.progress.recordSetDive(
         setId: widget.setId,
         score: _totalScore,
+        outcomes: _outcomes,
       );
     }
 
+    final newDiscoveries = ReefDiscovery.catalog
+        .where(
+          (d) => !beforeIds.contains(d.id) && d.isUnlocked(widget.progress),
+        )
+        .toList();
+
     if (!mounted) return;
-    if (!widget.subscription.isPremium) {
-      await widget.ads.showInterstitialIfReady();
-    }
+    await widget.ads.showInterstitialIfReady();
     if (!mounted) return;
     await Navigator.pushReplacement(
       context,
@@ -277,23 +341,18 @@ class _GameScreenState extends State<GameScreen> {
           summary: summary,
           totalDivesCompleted: widget.progress.totalDivesCompleted,
           reviews: widget.reviews,
+          newDiscoveries: newDiscoveries,
         ),
       ),
     );
   }
 
-  String _pipAsset() {
-    if (_phase == _PromptPhase.reading) {
-      return 'assets/art/characters/pip/anim/pip_thinking.gif';
-    }
+  Color _haloColor() {
+    if (_phase == _PromptPhase.reading) return GlimmerColors.sky;
     if (_phase == _PromptPhase.answering) {
-      return widget.progress.selectedLook.idleGifAsset;
+      return _showOopsAnim ? GlimmerColors.coral : GlimmerColors.cyanBright;
     }
-    final outcome = _currentOutcome;
-    if (outcome == null || !outcome.isHit) {
-      return 'assets/art/characters/pip/anim/pip_out_of_air.gif';
-    }
-    return 'assets/art/characters/pip/anim/pip_celebrate.gif';
+    return _currentOutcome?.tier?.color ?? GlimmerColors.coral;
   }
 
   @override
@@ -309,13 +368,14 @@ class _GameScreenState extends State<GameScreen> {
         depthMeters: depthMeters,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
                     IconButton(
+                      visualDensity: VisualDensity.compact,
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.close_rounded),
                     ),
@@ -324,35 +384,37 @@ class _GameScreenState extends State<GameScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            'Prompt ${_index + 1} of ${widget.prompts.length}',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          Text(
                             '$depthMeters m • ${zone.name}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: GlimmerColors.sky,
-                            ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(color: GlimmerColors.cyanBright),
+                          ),
+                          const SizedBox(height: 4),
+                          _SonarProgressStrip(
+                            total: widget.prompts.length,
+                            currentIndex: _index,
+                            outcomes: _outcomes,
                           ),
                         ],
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: GlimmerColors.trench.withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Text(
-                        '$_totalScore pts',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        GlowPill(
+                          label: '$_totalScore pts',
                           color: GlimmerColors.gold,
                         ),
-                      ),
+                        if (_combo >= 2) ...[
+                          const SizedBox(height: 4),
+                          GlowPill(
+                            icon: Icons.bolt_rounded,
+                            label: '${_combo}x Current',
+                            color: GlimmerColors.amber,
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),
@@ -364,12 +426,12 @@ class _GameScreenState extends State<GameScreen> {
                       children: [
                         if (_phase != _PromptPhase.revealed) ...[
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(10),
                             child: LinearProgressIndicator(
                               value: fraction,
-                              minHeight: 10,
+                              minHeight: 11,
                               backgroundColor:
-                                  GlimmerColors.abyss.withValues(alpha: 0.6),
+                                  GlimmerColors.abyss.withValues(alpha: 0.72),
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 _phase == _PromptPhase.reading
                                     ? GlimmerColors.sky
@@ -380,54 +442,135 @@ class _GameScreenState extends State<GameScreen> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          Text(
-                            _phase == _PromptPhase.reading
-                                ? 'Read the prompt… $_secondsLeft s'
-                                : '$_secondsLeft seconds left',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: GlimmerColors.foam,
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                _phase == _PromptPhase.reading
+                                    ? Icons.visibility_rounded
+                                    : Icons.air_rounded,
+                                size: 15,
+                                color: _secondsLeft <= 5 &&
+                                        _phase == _PromptPhase.answering
+                                    ? GlimmerColors.coral
+                                    : GlimmerColors.foam,
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                _phase == _PromptPhase.reading
+                                    ? 'Scanning prompt… $_secondsLeft s'
+                                    : '$_secondsLeft s oxygen remaining',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w800,
+                                  color: _secondsLeft <= 5 &&
+                                          _phase == _PromptPhase.answering
+                                      ? GlimmerColors.coral
+                                      : GlimmerColors.foam,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         Center(
-                          child: Image.asset(
-                            _pipAsset(),
-                            width: 96,
-                            height: 96,
-                            filterQuality: FilterQuality.none,
+                          child: SonarHalo(
+                            size: 108,
+                            color: _haloColor(),
+                            child: AppIconMedallion(
+                              size: 80,
+                              borderColor: _haloColor(),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(18),
-                            child: Column(
-                              children: [
-                                Text(
-                                  _prompt.theme.toUpperCase(),
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    letterSpacing: 1.2,
-                                    fontWeight: FontWeight.w800,
+                        const SizedBox(height: 10),
+                        AbyssGlassCard(
+                          elevatedGlow: true,
+                          padding: const EdgeInsets.all(18),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  GlowPill(
+                                    label: _prompt.theme.toUpperCase(),
                                     color: GlimmerColors.cyanBright,
                                   ),
+                                  const SizedBox(width: 8),
+                                  GlowPill(
+                                    label:
+                                        'Prompt ${_index + 1}/${widget.prompts.length}',
+                                    color: GlimmerColors.sky,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                _prompt.text,
+                                textAlign: TextAlign.center,
+                                style:
+                                    Theme.of(context).textTheme.headlineSmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_phase == _PromptPhase.reading) ...[
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            onPressed: _enterAnsweringPhase,
+                            icon: const Icon(Icons.fast_forward_rounded),
+                            label: const Text("I'm Ready — Answer Now"),
+                          ),
+                        ],
+                        if (_activeClue != null &&
+                            _phase == _PromptPhase.answering) ...[
+                          const SizedBox(height: 10),
+                          AbyssGlassCard(
+                            accentColor: _activeClue!.targetTier.color,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.radar_rounded,
+                                  color: _activeClue!.targetTier.color,
+                                  size: 20,
                                 ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  _prompt.text,
-                                  textAlign: TextAlign.center,
-                                  style:
-                                      Theme.of(context).textTheme.headlineSmall,
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'SONAR PING • ${_activeClue!.targetTier.label.toUpperCase()} (+${_activeClue!.targetTier.points} pts)',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 1.0,
+                                          color: _activeClue!.targetTier.color,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        '${_activeClue!.maskedPattern}  (${_activeClue!.letterCount} letters)',
+                                        style: const TextStyle(
+                                          fontFamily: 'Fredoka',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                          color: GlimmerColors.ice,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
+                        ],
+                        const SizedBox(height: 10),
                         if (_feedbackText != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10),
@@ -448,100 +591,134 @@ class _GameScreenState extends State<GameScreen> {
                             textInputAction: TextInputAction.send,
                             onSubmitted: (_) => _submit(),
                             decoration: InputDecoration(
-                              hintText: 'Type your answer…',
+                              hintText: 'Type the rarest answer you know…',
                               filled: true,
                               fillColor:
-                                  GlimmerColors.abyss.withValues(alpha: 0.75),
+                                  GlimmerColors.abyss.withValues(alpha: 0.85),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(18),
                                 borderSide: const BorderSide(
                                   color: GlimmerColors.cyanBright,
                                 ),
                               ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(18),
+                                borderSide: BorderSide(
+                                  color: GlimmerColors.cyanBright
+                                      .withValues(alpha: 0.45),
+                                ),
+                              ),
                               suffixIcon: IconButton(
                                 onPressed: _submit,
-                                icon: const Icon(Icons.send_rounded),
+                                icon: const Icon(
+                                  Icons.send_rounded,
+                                  color: GlimmerColors.cyanBright,
+                                ),
                               ),
                             ),
                           ),
                           const SizedBox(height: 10),
-                          ElevatedButton(
-                            onPressed: _submit,
-                            child: const Text('Submit Answer'),
+                          Row(
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: _useSonarPing,
+                                icon: Icon(
+                                  _sonarPingsLeft > 0
+                                      ? Icons.radar_rounded
+                                      : Icons.play_circle_outline_rounded,
+                                  size: 18,
+                                ),
+                                label: Text(
+                                  _sonarPingsLeft > 0
+                                      ? 'Ping ($_sonarPingsLeft)'
+                                      : '+1 Ping (Ad)',
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: ElevatedButton(
+                                  onPressed: _submit,
+                                  child: const Text('Submit Answer'),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                         if (_phase == _PromptPhase.revealed &&
                             _currentOutcome != null)
-                          Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                children: [
-                                  if (_currentOutcome!.tier != null) ...[
-                                    Image.asset(
-                                      _currentOutcome!.tier!.badgeAsset,
-                                      width: 64,
-                                      height: 64,
-                                      filterQuality: FilterQuality.none,
-                                    ),
-                                    const SizedBox(height: 8),
-                                  ],
-                                  const Text(
-                                    'THE GEM OF THIS PROMPT',
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      letterSpacing: 1.1,
-                                      fontWeight: FontWeight.w800,
-                                      color: GlimmerColors.gold,
-                                    ),
+                          AbyssGlassCard(
+                            elevatedGlow: _currentOutcome!.tier == Tier.gem,
+                            accentColor: _currentOutcome!.tier?.color ??
+                                GlimmerColors.gold,
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                if (_currentOutcome!.tier != null) ...[
+                                  Image.asset(
+                                    _currentOutcome!.tier!.badgeAsset,
+                                    width: 64,
+                                    height: 64,
+                                    filterQuality: FilterQuality.none,
                                   ),
-                                  const SizedBox(height: 4),
+                                  const SizedBox(height: 8),
+                                ],
+                                const Text(
+                                  'THE GEM OF THIS PROMPT',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    letterSpacing: 1.1,
+                                    fontWeight: FontWeight.w800,
+                                    color: GlimmerColors.gold,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _prompt.gem.display,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleLarge
+                                      ?.copyWith(color: GlimmerColors.gold),
+                                ),
+                                if (_prompt.fact.isNotEmpty) ...[
+                                  const SizedBox(height: 6),
                                   Text(
-                                    _prompt.gem.display,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge
-                                        ?.copyWith(color: GlimmerColors.gold),
-                                  ),
-                                  if (_prompt.fact.isNotEmpty) ...[
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      _prompt.fact,
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        color: GlimmerColors.sky,
-                                      ),
-                                    ),
-                                  ],
-                                  const SizedBox(height: 16),
-                                  if (_currentOutcome!.timedOut &&
-                                      _rewardAvailable) ...[
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: OutlinedButton.icon(
-                                        onPressed: _useExtraAirReward,
-                                        icon: const Icon(
-                                            Icons.play_circle_outline_rounded),
-                                        label: const Text(
-                                            'Watch Ad for +15s Extra Air'),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
-                                  ],
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: ElevatedButton(
-                                      onPressed: _next,
-                                      child: Text(
-                                        _index + 1 < widget.prompts.length
-                                            ? 'Next Prompt'
-                                            : 'See Dive Results',
-                                      ),
+                                    _prompt.fact,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: GlimmerColors.sky,
                                     ),
                                   ),
                                 ],
-                              ),
+                                const SizedBox(height: 16),
+                                if (_currentOutcome!.timedOut &&
+                                    _rewardAvailable) ...[
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: OutlinedButton.icon(
+                                      onPressed: _useExtraAirReward,
+                                      icon: const Icon(
+                                        Icons.play_circle_outline_rounded,
+                                      ),
+                                      label: const Text(
+                                        'Watch Ad for +15s Extra Air',
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                ],
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    onPressed: _next,
+                                    child: Text(
+                                      _index + 1 < widget.prompts.length
+                                          ? 'Dive to Next Prompt'
+                                          : 'See Dive Results',
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                       ],
@@ -553,6 +730,42 @@ class _GameScreenState extends State<GameScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SonarProgressStrip extends StatelessWidget {
+  final int total;
+  final int currentIndex;
+  final List<PromptOutcome> outcomes;
+
+  const _SonarProgressStrip({
+    required this.total,
+    required this.currentIndex,
+    required this.outcomes,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < total; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 240),
+            margin: const EdgeInsets.symmetric(horizontal: 2.5),
+            width: i == currentIndex ? 22 : 11,
+            height: 7,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              color: i < outcomes.length
+                  ? (outcomes[i].tier?.color ?? GlimmerColors.coral)
+                  : i == currentIndex
+                      ? GlimmerColors.cyanBright
+                      : GlimmerColors.sky.withValues(alpha: 0.25),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -6,6 +6,7 @@ enum DiveMode {
   archive,
   endless,
   theme,
+  sonarRush,
 }
 
 class PromptOutcome {
@@ -32,6 +33,8 @@ class DiveSummary {
   final String title;
   final int totalScore;
   final int maxScore;
+  final int comboBonus;
+  final int bestCombo;
   final List<PromptOutcome> outcomes;
   final DateTime completedAt;
 
@@ -41,6 +44,8 @@ class DiveSummary {
     required this.title,
     required this.totalScore,
     required this.maxScore,
+    this.comboBonus = 0,
+    this.bestCombo = 0,
     required this.outcomes,
     required this.completedAt,
   });
@@ -48,4 +53,23 @@ class DiveSummary {
   int get depthMeters => totalScore * 10;
   int get hitsCount => outcomes.where((o) => o.isHit).length;
   int get gemsCount => outcomes.where((o) => o.tier == Tier.gem).length;
+
+  /// Generates a clean Wordle-style emoji dive card for clipboard sharing.
+  String buildShareText() {
+    final icons = outcomes.map((o) {
+      return switch (o.tier) {
+        Tier.gem => '💎',
+        Tier.abyssal => '🟣',
+        Tier.pearl => '🔮',
+        Tier.shoal => '🐟',
+        Tier.herring => '🦐',
+        Tier.bubble => '🫧',
+        null => '⬛',
+      };
+    }).join('');
+    final zone = OceanZone.forDepth(depthMeters).name;
+    return 'Krakion — $title\n'
+        '$depthMeters m ($totalScore pts) • $zone\n'
+        '$icons';
+  }
 }

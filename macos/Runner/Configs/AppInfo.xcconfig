@@ -8,7 +8,7 @@
 PRODUCT_NAME = glimmer_deep
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.glimmerdeep.glimmerDeep
+PRODUCT_BUNDLE_IDENTIFIER = dive.krion
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.glimmerdeep. All rights reserved.

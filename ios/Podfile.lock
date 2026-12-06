@@ -1,0 +1,149 @@
+PODS:
+  - Ads-Global (8.4.0.8):
+    - Ads-Global/BUAdSDK (= 8.4.0.8)
+  - Ads-Global/BUAdSDK (8.4.0.8):
+    - Ads-Global/PangleSDK
+    - Ads-Global/TikTokBusinessSDK
+  - Ads-Global/PangleSDK (8.4.0.8)
+  - Ads-Global/TikTokBusinessSDK (8.4.0.8)
+  - audioplayers_darwin (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - BidMachine (3.8.2):
+    - BidMachine/Static (= 3.8.2)
+  - BidMachine/Static (3.8.2):
+    - OMSDK_Appodeal/Static (= 1.6.3.1)
+  - FBAudienceNetwork (6.22.1)
+  - Flutter (1.0.0)
+  - Fyber_Marketplace_SDK (8.5.2)
+  - Google-Mobile-Ads-SDK (13.13.0):
+    - GoogleUserMessagingPlatform (>= 1.1)
+  - GoogleMobileAdsMediationBidMachine (3.8.2.0):
+    - BidMachine (= 3.8.2)
+    - Google-Mobile-Ads-SDK (~> 13.3)
+  - GoogleMobileAdsMediationFacebook (6.22.1.0):
+    - FBAudienceNetwork (= 6.22.1)
+    - Google-Mobile-Ads-SDK (~> 13.3)
+  - GoogleMobileAdsMediationFyber (8.5.2.0):
+    - Fyber_Marketplace_SDK (= 8.5.2)
+    - Google-Mobile-Ads-SDK (~> 13.3)
+  - GoogleMobileAdsMediationInMobi (11.5.0.0):
+    - Google-Mobile-Ads-SDK (~> 13.3)
+    - InMobiSDK (= 11.5.0)
+  - GoogleMobileAdsMediationPangle (8.4.0.8.0):
+    - Ads-Global (= 8.4.0.8)
+    - Google-Mobile-Ads-SDK (~> 13.6)
+  - GoogleMobileAdsMediationUnity (4.22.0.0):
+    - Google-Mobile-Ads-SDK (~> 13.3)
+    - UnityAds (= 4.22.0)
+  - GoogleMobileAdsMediationVungle (7.8.0.0):
+    - Google-Mobile-Ads-SDK (~> 13.3)
+    - VungleAds (= 7.8.0)
+  - GoogleUserMessagingPlatform (3.1.0)
+  - in_app_review (2.0.0):
+    - Flutter
+  - InMobiSDK (11.5.0)
+  - OMSDK_Appodeal/Static (1.6.3.1)
+  - path_provider_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - UnityAds (4.22.0):
+    - UnityCoherenceLib (~> 0.3.0)
+  - UnityCoherenceLib (0.3.1)
+  - url_launcher_ios (0.0.1):
+    - Flutter
+  - VungleAds (7.8.0)
+  - wortise (1.8.0):
+    - Flutter
+    - WortiseSDK (= 1.8.1)
+  - WortiseSDK (1.8.1):
+    - Google-Mobile-Ads-SDK (~> 13.8)
+    - GoogleMobileAdsMediationBidMachine
+    - GoogleMobileAdsMediationFacebook
+    - GoogleMobileAdsMediationFyber
+    - GoogleMobileAdsMediationInMobi
+    - GoogleMobileAdsMediationPangle
+    - GoogleMobileAdsMediationUnity
+    - GoogleMobileAdsMediationVungle
+
+DEPENDENCIES:
+  - audioplayers_darwin (from `.symlinks/plugins/audioplayers_darwin/darwin`)
+  - Flutter (from `Flutter`)
+  - in_app_review (from `.symlinks/plugins/in_app_review/ios`)
+  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
+  - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
+  - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
+  - wortise (from `.symlinks/plugins/wortise/ios`)
+
+SPEC REPOS:
+  trunk:
+    - Ads-Global
+    - BidMachine
+    - FBAudienceNetwork
+    - Fyber_Marketplace_SDK
+    - Google-Mobile-Ads-SDK
+    - GoogleMobileAdsMediationBidMachine
+    - GoogleMobileAdsMediationFacebook
+    - GoogleMobileAdsMediationFyber
+    - GoogleMobileAdsMediationInMobi
+    - GoogleMobileAdsMediationPangle
+    - GoogleMobileAdsMediationUnity
+    - GoogleMobileAdsMediationVungle
+    - GoogleUserMessagingPlatform
+    - InMobiSDK
+    - OMSDK_Appodeal
+    - UnityAds
+    - UnityCoherenceLib
+    - VungleAds
+    - WortiseSDK
+
+EXTERNAL SOURCES:
+  audioplayers_darwin:
+    :path: ".symlinks/plugins/audioplayers_darwin/darwin"
+  Flutter:
+    :path: Flutter
+  in_app_review:
+    :path: ".symlinks/plugins/in_app_review/ios"
+  path_provider_foundation:
+    :path: ".symlinks/plugins/path_provider_foundation/darwin"
+  shared_preferences_foundation:
+    :path: ".symlinks/plugins/shared_preferences_foundation/darwin"
+  url_launcher_ios:
+    :path: ".symlinks/plugins/url_launcher_ios/ios"
+  wortise:
+    :path: ".symlinks/plugins/wortise/ios"
+
+SPEC CHECKSUMS:
+  Ads-Global: 7520250af380ae2f06b349a010041bd870c21061
+  audioplayers_darwin: 835ced6edd4c9fc8ebb0a7cc9e294a91d99917d5
+  BidMachine: 635d477279887bf672eb4ea10bb9a4fe5bc3039b
+  FBAudienceNetwork: 983cf7f3fcb37c3cf22125fe7ed74adf61c5ecce
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  Fyber_Marketplace_SDK: 0c0bd76419751aa4b2d88bcebff7ec6dd34773eb
+  Google-Mobile-Ads-SDK: 868e0a62cf09e990ce7ac0a593072857a1ba83a3
+  GoogleMobileAdsMediationBidMachine: 21dc910e23685299c2d9694902af123ea25ea6ae
+  GoogleMobileAdsMediationFacebook: a48700800d2c3a7fe4fb51d8dca14dc564b49c45
+  GoogleMobileAdsMediationFyber: be807720320be897dd3206e0c5509381d2c65feb
+  GoogleMobileAdsMediationInMobi: cd21b189aa7f72945482fd990914fc5705a083d6
+  GoogleMobileAdsMediationPangle: 384f9f68004e3831c25c06f20eb4d45439c89127
+  GoogleMobileAdsMediationUnity: 1f079c6d1cdeb349ecf57df229c53d0716493efc
+  GoogleMobileAdsMediationVungle: cd14acdd9109dec7e10b3728f8ef68ce09afa419
+  GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
+  in_app_review: 7dd1ea365263f834b8464673f9df72c80c17c937
+  InMobiSDK: ee7350ea87b96ace338bf4443a0fcb8f9b7b0af3
+  OMSDK_Appodeal: a8140ec3e79872f39a3e52d3f279122fa9dfb245
+  path_provider_foundation: bb55f6dbba17d0dccd6737fe6f7f34fbd0376880
+  shared_preferences_foundation: 7036424c3d8ec98dfe75ff1667cb0cd531ec82bb
+  UnityAds: 6fcd95d75bfc73806829055e970809f98c1b0758
+  UnityCoherenceLib: 50b24a9d9dc2f985e9b370f46a2b9bbaa607a157
+  url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
+  VungleAds: ae45e67efc4930498b5ce0f6bd635a33fb5ff397
+  wortise: 2e33f925a42a19d544d366f778ff4c1a518525bc
+  WortiseSDK: 899a03b00d977218a12006a0d31f2f01c814eaf2
+
+PODFILE CHECKSUM: 839b76e96b48056e02702c1114a82cc076ec77ed
+
+COCOAPODS: 1.17.0

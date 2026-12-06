@@ -1,4 +1,4 @@
-package com.glimmerdeep.glimmer_deep
+package dive.krion
 
 import io.flutter.embedding.android.FlutterActivity
 

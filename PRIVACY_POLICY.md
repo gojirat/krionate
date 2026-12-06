@@ -1,65 +1,106 @@
-# Privacy Policy for Krakio: Rare Krill Trivia Dive
+# Privacy Policy for Krakion: Daily Word Trivia
 
-**Effective Date:** December 5, 2026  
-**App Name:** Krakio: Rare Krill Trivia Dive  
-**Bundle Identifier:** `krakion.trivia`  
-**Apple App ID:** `6843434215`
-
-This Privacy Policy explains how **Krakio: Rare Krill Trivia Dive** ("Krakio", "we", "our", or "us") handles information when you use our mobile application on iOS.
+**Effective Date:** December 6, 2026  
+**App Name:** Krakion: Daily Word Trivia  
+**Bundle Identifier:** `dive.krion`  
+**Contact Email:** [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk)
 
 ---
 
-## 1. Gameplay Data & Local Storage
-* **Offline Game Content:** All trivia prompts, Daily Dives, Endless sets, Theme categories, and Archive dives are bundled directly inside the app.
-* **Local-Only Progress:** Your typed trivia answers, dive scores, daily streaks, Endless/Theme best scores, Pip wardrobe selections, and sound/haptics preferences are stored **locally on your device**. We do **not** operate a backend server to collect, store, or sell your gameplay answers or personal profile.
-* **Deleting Local Data:** You can clear your local streaks, scores, and dive history at any time via **Settings → Reset Local Progress**, or by uninstalling the app.
+## 1. Overview
+
+Thank you for playing **Krakion: Daily Word Trivia** ("the App", "we", "us", or "our"). We respect your privacy and are committed to transparency about how information is handled when you use the App.
+
+The App does **not** require user registration, accounts, or logins, and we do **not** operate backend servers that collect or store your personal information. All gameplay progress is stored locally on your device. To keep the App free to play, we display advertisements through the **Wortise SDK** and its mediated advertising partners.
 
 ---
 
-## 2. Advertising (CAS.AI Mediation)
-If you use the free, ad-supported version of Krakio, the app displays banner, interstitial, and optional rewarded video ads through **CAS.AI (Clever Ads Solutions)** and its mediated advertising partners (including Google AdMob, AppLovin, Unity Ads, Meta Audience Network, ironSource, Liftoff/Vungle, InMobi, Mintegral, Pangle, Moloco, Bigo, Chartboost, DT Exchange, HyprMX, Kidoz, Maticoo, Ogury, Prado, PubMatic, Smaato, Start.io, SuperAwesome, Verve, Yango Ads, Yso Network, Bidease, BlueSea, Display.io, and Monetrix).
+## 2. Information Stored Locally on Your Device
 
-* **Data Collected by Ad Partners:** To deliver, cap frequency, prevent fraud, and measure ad performance, CAS.AI and its ad partners may automatically process technical and device data such as:
-  * Device model, OS version, language, and screen size
-  * IP address (used to infer approximate region/country)
-  * Advertising identifier (**IDFA**), only if you allow tracking via Apple's App Tracking Transparency prompt
-  * Ad impressions, clicks, and video completion events
-* **Consent & Choices:** Where required by law (such as the EEA/UK), CAS.AI presents a consent form before serving personalized ads.
-* **Ad-Free Subscribers:** Users with an active **Krakio Premium** subscription receive an **ad-free** experience and no banner, interstitial, or rewarded ads are requested.
+To provide core game functionality, the App saves non-personal gameplay data strictly on your device using local storage (`SharedPreferences`):
 
----
+- Daily Dive scores, streaks, and completion records
+- Endless Expedition, Theme Atlas, and Sonar Rush Blitz best scores
+- Diver Rank XP, Answer Rarity Mastery counts, and unlocked Reef Discoveries
+- Selected Krill Aura, sound effects, haptics, and onboarding preferences
+- Local timestamps used to respect rating prompt cooldowns
 
-## 3. In-App Purchases & Subscriptions (Apple StoreKit)
-Krakio offers an optional auto-renewable weekly subscription (**Weekly Pass** — `$9.99/week`, Product ID: `krakion.trivia.weekly`) processed exclusively through **Apple App Store (StoreKit)**.
-
-* **Billing Information:** All payments, renewals, cancellations, and refunds are handled directly by Apple. We never receive or store your Apple ID, payment card, or billing address.
-* **Entitlement Status:** StoreKit provides the app with transaction/entitlement verification and supports **Restore Purchases** so your subscription status can be unlocked on your device.
+This local data never leaves your device and is never uploaded to our servers. You can erase it at any time inside the App via **Settings → Reset Local Progress**, or by uninstalling the App.
 
 ---
 
-## 4. App Store Ratings & Reviews
-Krakio uses Apple's native **SKStoreReviewController** in-app review prompt and a direct link to the App Store listing in Settings. We do not collect or transmit personal data to third parties for review prompts.
+## 3. Advertising & Third-Party Ad Partners (Wortise SDK)
+
+The App is ad-supported and uses the **Wortise SDK** to serve Banner, Interstitial, Rewarded Video (used to optionally unlock extra sets, extra oxygen, or extra Sonar Pings), and App Open ads.
+
+Wortise and its integrated mediation partners may collect and process certain device and usage information automatically, subject to your consent choices and platform settings:
+
+- **Device & Advertising Identifiers:** Apple IDFA (only if you grant permission via Apple's App Tracking Transparency prompt) or Android Advertising ID (AAID), plus vendor/app-scoped identifiers.
+- **Device & Technical Information:** Device model, operating system version, language, screen dimensions, network type, and coarse/approximate location derived from IP address.
+- **Ad Interaction & Diagnostic Data:** Ad impressions, views, clicks, reward completions, crash/error diagnostics, and fraud-prevention signals.
+
+### Mediated Advertising Partners & Privacy Policies
+The Wortise SDK mediates demand from the following advertising networks. Please review their respective privacy policies for details on how each partner processes data:
+
+- **Wortise:** https://wortise.com/privacy-policy
+- **Google AdMob & Google User Messaging Platform (UMP):** https://policies.google.com/privacy
+- **Meta Audience Network:** https://www.facebook.com/privacy/policy/
+- **BidMachine:** https://bidmachine.io/privacy-policy/
+- **DT Exchange (Digital Turbine / Fyber):** https://www.digitalturbine.com/privacy-policy/
+- **InMobi:** https://www.inmobi.com/privacy-policy/
+- **Pangle:** https://www.pangleglobal.com/privacy
+- **Unity Ads:** https://unity.com/legal/privacy-policy
+- **Liftoff Monetize (Vungle):** https://liftoff.io/privacy-policy/
 
 ---
 
-## 5. Device Permissions
-Krakio requests only the minimum permissions needed for its features:
-* **App Tracking Transparency (`NSUserTrackingUsageDescription`):** Asked on iOS to let you choose whether to allow personalized advertising across apps and websites. If you decline ("Ask App Not to Track"), you can still use all features of the app, and only non-personalized ads will be shown (for free users).
-* **Network Access:** Used to load ads (for free users), process StoreKit purchases/restores, and open App Store links.
-* **No Sensitive Hardware/Data Permissions:** Krakio does **not** access your camera, microphone, precise GPS location, contacts, photos, calendar, or health data.
+## 4. Your Privacy Choices & Consent Controls
+
+### Apple App Tracking Transparency (iOS)
+On iOS, before accessing the Identifier for Advertisers (IDFA), the App presents Apple's native **App Tracking Transparency (ATT)** prompt.
+- If you choose **"Ask App Not to Track"**, the App will not access your IDFA and will only serve non-personalized/contextual ads.
+- You can change your choice at any time in **iOS Settings → Privacy & Security → Tracking**.
+
+### GDPR / UK GDPR / EEA Consent (UMP / CMP)
+If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland, the App displays a Consent Management Platform (CMP) form via Wortise / Google UMP before loading ads so you can grant, manage, or withdraw consent for personalized advertising.
+
+### California & US State Privacy Rights (CCPA / CPRA)
+Residents of California and other US states with privacy laws may opt out of personalized advertising ("sharing" for cross-context behavioral advertising) by declining tracking in the iOS ATT prompt, disabling ad personalization in your device settings (Android **Settings → Google → Ads → Delete advertising ID**), or contacting us at [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk).
 
 ---
 
-## 6. Children's Privacy
-Krakio is a general-audience trivia game and does not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction). If you believe a child has provided personal information through an ad partner, please contact us so we can assist.
+## 5. App Store Ratings & Reviews
+
+The App uses Apple's native `SKStoreReviewController` (and Google Play In-App Review on Android) to invite occasional ratings after completed gameplay milestones. Any rating or review you submit is processed directly by Apple or Google under their own privacy policies; we do not receive personal identifiers from those prompts.
 
 ---
 
-## 7. Changes to This Policy
-We may update this Privacy Policy from time to time. Any updates will be reflected with a new **Effective Date** at the top of this document.
+## 6. Payments & In-App Purchases
+
+The App does **not** process payments, subscriptions, or in-app purchases and does not collect financial or billing information.
 
 ---
 
-## 8. Contact Us
-If you have questions about this Privacy Policy or your privacy choices, contact us at:  
-**Email:** `admin@orderedltd.com`
+## 7. Children's Privacy
+
+**Krakion: Daily Word Trivia** is designed for a general audience and is not directed to children under the age of 13 (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has provided personal data through a third-party ad partner, please contact us at [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk) so we can assist promptly.
+
+---
+
+## 8. Data Security & Retention
+
+Because we do not store personal data on external servers, your gameplay data remains secured on your device under your operating system's sandboxing protections. Any data processed by Wortise and its mediated ad partners is retained according to their respective retention schedules and privacy policies linked above.
+
+---
+
+## 9. Changes to This Privacy Policy
+
+We may update this Privacy Policy from time to time to reflect changes in our practices, SDK integrations, or applicable laws. Any updates will be reflected by the **Effective Date** at the top of this policy.
+
+---
+
+## 10. Contact Us
+
+If you have any questions, privacy requests, or concerns regarding this Privacy Policy or **Krakion: Daily Word Trivia**, please contact us at:
+
+**Email:** [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk)

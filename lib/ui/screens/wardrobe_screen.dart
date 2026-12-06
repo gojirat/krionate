@@ -3,6 +3,7 @@ import '../../app/audio_service.dart';
 import '../../data/progress.dart';
 import '../ocean_scene.dart';
 import '../theme.dart';
+import '../widgets/abyss_widgets.dart';
 
 class WardrobeScreen extends StatelessWidget {
   final ProgressStore progress;
@@ -18,7 +19,7 @@ class WardrobeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: OceanScene(
-        depthMeters: 1200,
+        depthMeters: 1500,
         child: SafeArea(
           child: AnimatedBuilder(
             animation: progress,
@@ -26,34 +27,32 @@ class WardrobeScreen extends StatelessWidget {
               return Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(10, 10, 16, 8),
                     child: Row(
                       children: [
                         IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.arrow_back_rounded),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 4),
                         Text(
-                          'Wardrobe',
+                          'Krill Auras',
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                         const Spacer(),
-                        Text(
-                          'Best streak: ${progress.bestStreak}d',
-                          style: const TextStyle(
-                            color: GlimmerColors.gold,
-                            fontWeight: FontWeight.w800,
-                          ),
+                        GlowPill(
+                          icon: Icons.local_fire_department_rounded,
+                          label: 'Best ${progress.bestStreak}d',
+                          color: GlimmerColors.gold,
                         ),
                       ],
                     ),
                   ),
                   const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    padding: EdgeInsets.symmetric(horizontal: 18),
                     child: Text(
-                      'Play the Daily Dive each day to build a streak. Long streaks unlock new looks for Pip.',
-                      style: TextStyle(color: GlimmerColors.sky),
+                      'Play the Daily Dive each day to build your streak and unlock glowing deep-sea auras for your Krakion icon.',
+                      style: TextStyle(color: GlimmerColors.sky, fontSize: 13),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -104,59 +103,43 @@ class _LookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(
-          width: selected ? 2.5 : 1,
-          color: selected
-              ? GlimmerColors.gold
-              : GlimmerColors.cyanBright.withValues(alpha: 0.25),
-        ),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: unlocked ? onTap : null,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Opacity(
-                opacity: unlocked ? 1.0 : 0.35,
-                child: Image.asset(
-                  look.previewAsset,
-                  width: 80,
-                  height: 80,
-                  filterQuality: FilterQuality.none,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                look.label,
-                style: Theme.of(context).textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                selected
-                    ? 'Equipped'
-                    : unlocked
-                        ? 'Tap to equip'
-                        : '${look.requiredStreak}-day streak',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: selected
-                      ? GlimmerColors.gold
-                      : unlocked
-                          ? GlimmerColors.cyanBright
-                          : GlimmerColors.sky,
-                ),
-              ),
-            ],
+    return AbyssGlassCard(
+      elevatedGlow: selected,
+      accentColor: selected
+          ? GlimmerColors.gold
+          : (unlocked ? GlimmerColors.cyanBright : GlimmerColors.sky),
+      padding: const EdgeInsets.all(12),
+      onTap: unlocked ? onTap : null,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Opacity(
+            opacity: unlocked ? 1.0 : 0.35,
+            child: AppIconMedallion(
+              size: 76,
+              borderColor: look.auraColor,
+            ),
           ),
-        ),
+          const SizedBox(height: 10),
+          Text(
+            look.label,
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 6),
+          GlowPill(
+            label: selected
+                ? 'Equipped'
+                : unlocked
+                    ? 'Tap to equip'
+                    : '${look.requiredStreak}-day streak',
+            color: selected
+                ? GlimmerColors.gold
+                : unlocked
+                    ? GlimmerColors.cyanBright
+                    : GlimmerColors.sky,
+          ),
+        ],
       ),
     );
   }
