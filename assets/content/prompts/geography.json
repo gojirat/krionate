@@ -1,97 +1,198 @@
 [
- {
-  "id": "g-borders-germany",
-  "theme": "geography",
-  "text": "Name a country that borders Germany.",
-  "gem": "Denmark",
-  "fact": "Germany's only land neighbour to the north.",
-  "tiers": {
-   "bubble": "France",
-   "shoal": "Netherlands|Holland|The Netherlands; Poland",
-   "pearl": "Switzerland; Belgium",
-   "abyssal": "Austria; Luxembourg; Czechia|Czech Republic"
+  {
+    "id": "g-capital",
+    "theme": "geography",
+    "text": "Name a national capital city.",
+    "gem": "Thimphu",
+    "fact": "The only capital city in the world with no traffic lights.",
+    "tiers": {
+      "common": "Paris; London; Tokyo",
+      "decoy": "Rome; Madrid; Berlin",
+      "masked": "Ottawa; Canberra; Lisbon",
+      "cipher": "Reykjavik; Tallinn; Doha",
+      "phantom": "Gaborone; Ashgabat; Belmopan"
+    }
   },
-  "never": [
-   "Prussia"
-  ]
- },
- {
-  "id": "g-south-america",
-  "theme": "geography",
-  "text": "Name a country in South America.",
-  "gem": "Suriname|Surinam",
-  "fact": "South America's smallest country by area and population, and the only one where Dutch is official.",
-  "tiers": {
-   "bubble": "Brazil",
-   "shoal": "Argentina; Chile",
-   "pearl": "Colombia; Venezuela; Peru",
-   "abyssal": "Uruguay; Ecuador; Bolivia; Guyana; Paraguay"
+  {
+    "id": "g-river",
+    "theme": "geography",
+    "text": "Name a major river.",
+    "gem": "Okavango",
+    "fact": "Flows into Botswana's Kalahari Basin instead of reaching any ocean.",
+    "tiers": {
+      "common": "Nile; Amazon; Mississippi",
+      "decoy": "Danube; Thames; Rhine",
+      "masked": "Ganges; Yangtze; Mekong",
+      "cipher": "Zambezi; Volga; Congo",
+      "phantom": "Irrawaddy; Magdalena; Orinoco"
+    }
+  },
+  {
+    "id": "g-island",
+    "theme": "geography",
+    "text": "Name a real island.",
+    "gem": "Socotra",
+    "fact": "An Arabian Sea island famed for alien-looking dragon's blood trees.",
+    "tiers": {
+      "common": "Hawaii; Greenland; Iceland",
+      "decoy": "Madagascar; Cuba; Jamaica",
+      "masked": "Bali; Sicily; Borneo",
+      "cipher": "Tasmania; Corsica; Cyprus",
+      "phantom": "Faroe; Reunion; Zanzibar"
+    }
+  },
+  {
+    "id": "g-desert",
+    "theme": "geography",
+    "text": "Name a desert.",
+    "gem": "Namib",
+    "fact": "Stretches along Africa's Atlantic coast and is over 55 million years old.",
+    "tiers": {
+      "common": "Sahara; Gobi; Mojave",
+      "decoy": "Arabian; Kalahari; Atacama",
+      "masked": "Antarctic; Arctic; Sonoran",
+      "cipher": "Thar; Patagonian; Karakum",
+      "phantom": "Taklamakan; Kyzylkum; Gibson"
+    }
+  },
+  {
+    "id": "g-lake",
+    "theme": "geography",
+    "text": "Name a lake.",
+    "gem": "Baikal",
+    "fact": "Contains roughly 20 percent of the world's unfrozen fresh surface water.",
+    "tiers": {
+      "common": "Michigan; Superior; Victoria",
+      "decoy": "Tahoe; Geneva; Como",
+      "masked": "Titicaca; Tanganyika; Dead Sea",
+      "cipher": "Malawi; Crater Lake; Huron",
+      "phantom": "Peyto; Bled; Issyk-Kul"
+    }
+  },
+  {
+    "id": "g-country-a",
+    "theme": "geography",
+    "text": "Name a country starting with the letter A.",
+    "gem": "Andorra",
+    "fact": "A tiny Pyrenees microstate co-ruled by the President of France and a bishop.",
+    "tiers": {
+      "common": "Australia; Argentina; Austria",
+      "decoy": "Algeria; Albania; Armenia",
+      "masked": "Afghanistan; Angola; Azerbaijan",
+      "cipher": "Antigua|Antigua and Barbuda",
+      "phantom": "Andorra"
+    }
+  },
+  {
+    "id": "g-strait",
+    "theme": "geography",
+    "text": "Name a sea strait or channel.",
+    "gem": "Hormuz",
+    "fact": "A narrow Persian Gulf waterway vital to global energy shipping.",
+    "tiers": {
+      "common": "Gibraltar; English Channel; Bering",
+      "decoy": "Bosphorus; Magellan; Malacca",
+      "masked": "Dover; Panama Canal; Suez",
+      "cipher": "Bass Strait; Cook Strait; Torres",
+      "phantom": "Bab-el-Mandeb; Kerch; Skagerrak"
+    }
+  },
+  {
+    "id": "g-mtn",
+    "theme": "geography",
+    "text": "Name a mountain range.",
+    "gem": "Drakensberg",
+    "fact": "Southern Africa's dramatic escarpment reaching over 3,480 meters.",
+    "tiers": {
+      "common": "Alps; Himalayas; Andes",
+      "decoy": "Rockies|Rocky Mountains; Pyrenees; Urals",
+      "masked": "Appalachians; Atlas; Caucasus",
+      "cipher": "Carpathians; Sierra Nevada; Cascades",
+      "phantom": "Kunlun; Tien Shan; Zagros"
+    }
+  },
+  {
+    "id": "g-landlock",
+    "theme": "geography",
+    "text": "Name a landlocked country.",
+    "gem": "Lesotho",
+    "fact": "Completely surrounded by South Africa, sitting entirely above 1,400 meters.",
+    "tiers": {
+      "common": "Switzerland; Austria; Nepal",
+      "decoy": "Bolivia; Paraguay; Mongolia",
+      "masked": "Hungary; Czechia|Czech Republic; Slovakia",
+      "cipher": "Bhutan; Armenia; Rwanda",
+      "phantom": "Liechtenstein; Kyrgyzstan; Eswatini"
+    }
+  },
+  {
+    "id": "g-currency",
+    "theme": "geography",
+    "text": "Name a national currency.",
+    "gem": "Ngultrum",
+    "fact": "Bhutan's currency, pegged at parity with the Indian rupee.",
+    "tiers": {
+      "common": "Dollar; Euro; Pound",
+      "decoy": "Yen; Peso; Rupee",
+      "masked": "Franc; Lira; Won",
+      "cipher": "Baht; Ringgit; Dirham",
+      "phantom": "Kwacha; Tugrik; Balboa"
+    }
+  },
+  {
+    "id": "g-sea",
+    "theme": "geography",
+    "text": "Name a sea.",
+    "gem": "Sargasso",
+    "fact": "The only named sea with no land boundaries, defined by ocean currents.",
+    "tiers": {
+      "common": "Mediterranean; Red Sea; Black Sea",
+      "decoy": "Caribbean; Baltic; North Sea",
+      "masked": "Dead Sea; Caspian; Arabian Sea",
+      "cipher": "Adriatic; Aegean; Coral Sea",
+      "phantom": "Weddell; Beaufort; Banda"
+    }
+  },
+  {
+    "id": "g-peninsula",
+    "theme": "geography",
+    "text": "Name a peninsula.",
+    "gem": "Kamchatka",
+    "fact": "A volcanic Russian peninsula dotted with over 150 volcanoes and geysers.",
+    "tiers": {
+      "common": "Florida; Iberian; Italian",
+      "decoy": "Arabian; Korean; Balkan",
+      "masked": "Scandinavian; Yucatan; Malay",
+      "cipher": "Baja; Crimean; Sinai",
+      "phantom": "Kola; Jutland; Peloponnese"
+    }
+  },
+  {
+    "id": "g-city-s",
+    "theme": "geography",
+    "text": "Name a city starting with the letter S.",
+    "gem": "Samarkand",
+    "fact": "An ancient Silk Road crossroads celebrated for turquoise tile domes.",
+    "tiers": {
+      "common": "Sydney; Seoul; San Francisco",
+      "decoy": "Seattle; Singapore; Stockholm",
+      "masked": "Sofia; Santiago; Seville",
+      "cipher": "Salzburg; Strasbourg; Sarasota",
+      "phantom": "Sapporo; Split; Shiraz"
+    }
+  },
+  {
+    "id": "g-port",
+    "theme": "geography",
+    "text": "Name a major coastal port city.",
+    "gem": "Rotterdam",
+    "fact": "Europe's largest seaport, stretching along the Rhine-Meuse delta.",
+    "tiers": {
+      "common": "New York; Los Angeles; Miami",
+      "decoy": "Hong Kong; Singapore; Shanghai",
+      "masked": "Hamburg; Marseille; Lisbon",
+      "cipher": "Busan; Antwerp; Valencia",
+      "phantom": "Gdansk; Genoa; Santos"
+    }
   }
- },
- {
-  "id": "g-us-states",
-  "theme": "geography",
-  "text": "Name a US state.",
-  "gem": "Delaware",
-  "fact": "'The First State': the first to ratify the US Constitution, in 1787.",
-  "tiers": {
-   "bubble": "Washington; California; Texas",
-   "shoal": "Florida; Virginia; Ohio; Michigan; Georgia; Colorado; Illinois; Pennsylvania; Arizona; Kansas; Wisconsin",
-   "pearl": "Iowa; New York; Massachusetts; Minnesota; Indiana; Oregon; Kentucky; Oklahoma; Maryland; Alabama; Missouri; Utah; Hawaii; Tennessee; Alaska",
-   "abyssal": "Louisiana; Mississippi; Maine; Connecticut; Montana; Arkansas; Nevada; Nebraska; Idaho; Vermont; Wyoming; New Mexico; New Jersey; West Virginia; South Carolina; North Carolina; South Dakota; North Dakota; New Hampshire; Rhode Island"
-  }
- },
- {
-  "id": "g-african-rivers",
-  "theme": "geography",
-  "text": "Name a river in Africa.",
-  "gem": "Okavango",
-  "fact": "It never reaches the sea: it fans out into a huge inland delta in Botswana.",
-  "tiers": {
-   "bubble": "Congo; Nile; Niger; Zambezi",
-   "shoal": "Orange River|Orange; Volta; Tana; Juba; Blue Nile; White Nile; Great Fish River; Limpopo",
-   "pearl": "Benue; Vaal; Senegal River|Senegal; Sabi|Save; Kasai; Chari|Shari; Gambia River|Gambia; Black Volta; White Volta; Luangwa; Kafue; Atbara; Ubangi",
-   "abyssal": "Sobat; Kagera; Draa; Lualaba; Rufiji; Akagera; Sanaga; Cunene|Kunene; Komati; Shebelle; Cuanza|Kwanza; Ogooue|Ogowe; Sebou; Medjerda; Uele; Ruvuma; Moulouya; Ruzizi"
-  }
- },
- {
-  "id": "g-europe-capitals",
-  "theme": "geography",
-  "text": "Name the capital city of a European country.",
-  "gem": "Valletta",
-  "fact": "Malta's capital is the smallest capital city in the European Union by area.",
-  "tiers": {
-   "bubble": "London; Paris; Rome",
-   "shoal": "Moscow; Berlin; Madrid; Edinburgh; Dublin; Amsterdam; Brussels; Vienna; Athens; Cardiff; Belfast; Stockholm",
-   "pearl": "Sofia; Copenhagen; Warsaw; Prague; Monaco; Lisbon; Luxembourg|Luxembourg City; Budapest; Oslo; Helsinki; Ankara; Belgrade; Bucharest; Bern; Minsk; Sarajevo",
-   "abyssal": "Kyiv|Kiev; Baku; Riga; Zagreb; Vilnius; Tbilisi; Reykjavik; Vatican City|Vatican; Tallinn; Astana; Bratislava; Yerevan; Skopje; Ljubljana; Nicosia; Tirana; Pristina; San Marino; Chisinau; Podgorica; Vaduz; Andorra la Vella"
-  }
- },
- {
-  "id": "g-mountain-ranges",
-  "theme": "geography",
-  "text": "Name a mountain range.",
-  "gem": "Rwenzori|Ruwenzori|Rwenzori Mountains",
-  "fact": "Africa's 'Mountains of the Moon', with glaciers almost on the equator.",
-  "tiers": {
-   "bubble": "Alps; Rockies|Rocky Mountains; Andes; Himalayas",
-   "shoal": "Black Forest; Caucasus; Alaska Range; Brooks Range; Cascades|Cascade Range; Pyrenees; Sierra Nevada; Atlas Mountains|Atlas; Scottish Highlands|Highlands; Jura; Southern Alps",
-   "pearl": "Urals|Ural Mountains; Ozarks; Annapurna; Rif; Snowdonia; Dolomites; Appalachians|Appalachian Mountains; Scandinavian Mountains; Catskills; Adirondacks; Altai; Pennines; Smoky Mountains|Great Smoky Mountains; Ethiopian Highlands; Vosges; Taurus Mountains",
-   "abyssal": "Balkan Mountains|Balkans; Carpathians; Apennines; Hindu Kush; Karakoram; Blue Ridge Mountains; Harz; Drakensberg; Sierra Madre; Tian Shan; Kunlun; Zagros; Tatras|Tatra Mountains; Great Dividing Range; Pamirs|Pamir; Elburz|Alborz; Ahaggar|Hoggar; Sierra Madre Oriental; Cantabrian Mountains; Simien Mountains; Sierra Madre Occidental; Transantarctic Mountains; Dinaric Alps; Hengduan"
-  }
- },
- {
-  "id": "g-island-nations",
-  "theme": "geography",
-  "text": "Name a country that is made up of islands.",
-  "gem": "Nauru",
-  "fact": "The world's smallest island country, about 21 square kilometres.",
-  "tiers": {
-   "bubble": "Japan; Ireland; Singapore",
-   "herring": "Australia",
-   "shoal": "Philippines; Indonesia; Cuba; Taiwan; Jamaica; Iceland; Haiti; Cyprus; Fiji; Bahrain",
-   "pearl": "United Kingdom|UK|Britain|Great Britain; Malta; Bahamas; Barbados; New Zealand; Madagascar; Samoa; Maldives; Mauritius; Brunei; Tonga; Marshall Islands; Grenada; Dominica",
-   "abyssal": "Seychelles; Vanuatu; Solomon Islands; Sri Lanka; Palau; Micronesia; Dominican Republic; Kiribati; Saint Lucia|St Lucia; Comoros; Tuvalu; East Timor|Timor-Leste; Cape Verde|Cabo Verde; Trinidad and Tobago; Papua New Guinea; Antigua and Barbuda; Saint Vincent and the Grenadines; Saint Kitts and Nevis; Sao Tome and Principe|São Tomé and Príncipe"
-  }
- }
 ]

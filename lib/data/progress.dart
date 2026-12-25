@@ -5,55 +5,35 @@ import '../core/session.dart';
 import '../core/tiers.dart';
 import '../ui/theme.dart';
 
-enum PipLook {
-  classic,
-  reef,
-  lantern,
-  pearl,
-  gilded;
+enum EmblemTheme {
+  emerald,
+  volt,
+  violet,
+  coral,
+  apexGold;
 
   String get label => switch (this) {
-        PipLook.classic => 'Classic Krill',
-        PipLook.reef => 'Reef Aura',
-        PipLook.lantern => 'Lantern Aura',
-        PipLook.pearl => 'Pearl Aura',
-        PipLook.gilded => 'Gilded Aura',
+        EmblemTheme.emerald => 'Emerald Core',
+        EmblemTheme.volt => 'Volt Pulse',
+        EmblemTheme.violet => 'Ultraviolet',
+        EmblemTheme.coral => 'Coral Surge',
+        EmblemTheme.apexGold => 'Apex Gold',
       };
 
   Color get auraColor => switch (this) {
-        PipLook.classic => GlimmerColors.cyanBright,
-        PipLook.reef => GlimmerColors.foam,
-        PipLook.lantern => GlimmerColors.amber,
-        PipLook.pearl => GlimmerColors.violet,
-        PipLook.gilded => GlimmerColors.gold,
+        EmblemTheme.emerald => VaultColors.emerald,
+        EmblemTheme.volt => VaultColors.cyanPulse,
+        EmblemTheme.violet => VaultColors.violet,
+        EmblemTheme.coral => VaultColors.coral,
+        EmblemTheme.apexGold => VaultColors.gold,
       };
 
   int get requiredStreak => switch (this) {
-        PipLook.classic => 0,
-        PipLook.reef => 3,
-        PipLook.lantern => 7,
-        PipLook.pearl => 14,
-        PipLook.gilded => 30,
-      };
-
-  String get idleGifAsset => switch (this) {
-        PipLook.classic => 'assets/art/characters/pip/anim/pip_idle.gif',
-        PipLook.reef => 'assets/art/characters/pip/anim/pip_look_reef_idle.gif',
-        PipLook.lantern =>
-          'assets/art/characters/pip/anim/pip_look_lantern_idle.gif',
-        PipLook.pearl =>
-          'assets/art/characters/pip/anim/pip_look_pearl_idle.gif',
-        PipLook.gilded =>
-          'assets/art/characters/pip/anim/pip_look_gilded_idle.gif',
-      };
-
-  String get previewAsset => switch (this) {
-        PipLook.classic => 'assets/art/characters/pip/pip_hero_idle.png',
-        PipLook.reef => 'assets/art/characters/pip/looks/pip_look_reef.png',
-        PipLook.lantern =>
-          'assets/art/characters/pip/looks/pip_look_lantern.png',
-        PipLook.pearl => 'assets/art/characters/pip/looks/pip_look_pearl.png',
-        PipLook.gilded => 'assets/art/characters/pip/looks/pip_look_gilded.png',
+        EmblemTheme.emerald => 0,
+        EmblemTheme.volt => 3,
+        EmblemTheme.violet => 7,
+        EmblemTheme.coral => 14,
+        EmblemTheme.apexGold => 30,
       };
 }
 
@@ -61,41 +41,41 @@ class DailyRecord {
   final String dateKey;
   final int dayIndex;
   final int score;
-  final int gems;
+  final int apexKeys;
 
   const DailyRecord({
     required this.dateKey,
     required this.dayIndex,
     required this.score,
-    required this.gems,
+    required this.apexKeys,
   });
 
   Map<String, dynamic> toJson() => {
         'dateKey': dateKey,
         'dayIndex': dayIndex,
         'score': score,
-        'gems': gems,
+        'apexKeys': apexKeys,
       };
 
   factory DailyRecord.fromJson(Map<String, dynamic> json) => DailyRecord(
         dateKey: json['dateKey'] as String,
         dayIndex: json['dayIndex'] as int,
         score: json['score'] as int,
-        gems: json['gems'] as int? ?? 0,
+        apexKeys: json['apexKeys'] as int? ?? json['gems'] as int? ?? 0,
       );
 }
 
 class ProgressStore extends ChangeNotifier {
-  static const _kDailyRecords = 'gd_daily_records';
-  static const _kSetBestScores = 'gd_set_best_scores';
-  static const _kCurrentStreak = 'gd_current_streak';
-  static const _kBestStreak = 'gd_best_streak';
-  static const _kLastDailyDate = 'gd_last_daily_date';
-  static const _kSelectedLook = 'gd_selected_look';
-  static const _kTotalXp = 'gd_total_xp';
-  static const _kTierCounts = 'gd_tier_counts';
-  static const _kBestRushScore = 'gd_best_rush_score';
-  static const _kBestRushHits = 'gd_best_rush_hits';
+  static const _kDailyRecords = 'nv_daily_records';
+  static const _kSetBestScores = 'nv_set_best_scores';
+  static const _kCurrentStreak = 'nv_current_streak';
+  static const _kBestStreak = 'nv_best_streak';
+  static const _kLastDailyDate = 'nv_last_daily_date';
+  static const _kSelectedEmblem = 'nv_selected_emblem';
+  static const _kTotalXp = 'nv_total_xp';
+  static const _kTierCounts = 'nv_tier_counts';
+  static const _kBestRushScore = 'nv_best_rush_score';
+  static const _kBestRushHits = 'nv_best_rush_hits';
 
   final SharedPreferences _prefs;
 
@@ -108,7 +88,7 @@ class ProgressStore extends ChangeNotifier {
   int _bestRushScore = 0;
   int _bestRushHits = 0;
   String? _lastDailyDate;
-  PipLook _selectedLook = PipLook.classic;
+  EmblemTheme _selectedEmblem = EmblemTheme.emerald;
 
   ProgressStore(this._prefs) {
     _load();
@@ -122,22 +102,22 @@ class ProgressStore extends ChangeNotifier {
   int get totalXp => _totalXp;
   int get bestRushScore => _bestRushScore;
   int get bestRushHits => _bestRushHits;
-  PipLook get selectedLook => _selectedLook;
+  EmblemTheme get selectedEmblem => _selectedEmblem;
 
-  int get totalDivesCompleted =>
+  int get totalRunsCompleted =>
       _dailyRecords.length + _setBestScores.length;
 
-  int get totalGemsFound {
+  int get totalApexFound {
     var total = 0;
     for (final r in _dailyRecords.values) {
-      total += r.gems;
+      total += r.apexKeys;
     }
     return total;
   }
 
-  int get totalGemsAllModes {
+  int get totalApexAllModes {
     final fromTiers = _tierCounts[Tier.gem] ?? 0;
-    return fromTiers > totalGemsFound ? fromTiers : totalGemsFound;
+    return fromTiers > totalApexFound ? fromTiers : totalApexFound;
   }
 
   int get rareHitsCount =>
@@ -147,7 +127,7 @@ class ProgressStore extends ChangeNotifier {
 
   int countForTier(Tier tier) => _tierCounts[tier] ?? 0;
 
-  int get deepestMeters {
+  int get deepestBlocks {
     var best = _bestRushScore * 10;
     for (final r in _dailyRecords.values) {
       if (r.score * 10 > best) best = r.score * 10;
@@ -158,7 +138,7 @@ class ProgressStore extends ChangeNotifier {
     return best;
   }
 
-  bool isLookUnlocked(PipLook look) => _bestStreak >= look.requiredStreak;
+  bool isEmblemUnlocked(EmblemTheme theme) => _bestStreak >= theme.requiredStreak;
 
   static String dateKeyFor(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -209,29 +189,18 @@ class ProgressStore extends ChangeNotifier {
 
     _currentStreak = _prefs.getInt(_kCurrentStreak) ?? 0;
     _bestStreak = _prefs.getInt(_kBestStreak) ?? 0;
-    _totalXp = _prefs.getInt(_kTotalXp) ?? _estimateLegacyXp();
+    _totalXp = _prefs.getInt(_kTotalXp) ?? 0;
     _bestRushScore = _prefs.getInt(_kBestRushScore) ?? 0;
     _bestRushHits = _prefs.getInt(_kBestRushHits) ?? 0;
     _lastDailyDate = _prefs.getString(_kLastDailyDate);
 
-    final lookName = _prefs.getString(_kSelectedLook);
-    if (lookName != null) {
-      _selectedLook = PipLook.values.firstWhere(
-        (e) => e.name == lookName,
-        orElse: () => PipLook.classic,
+    final emblemName = _prefs.getString(_kSelectedEmblem);
+    if (emblemName != null) {
+      _selectedEmblem = EmblemTheme.values.firstWhere(
+        (e) => e.name == emblemName,
+        orElse: () => EmblemTheme.emerald,
       );
     }
-  }
-
-  int _estimateLegacyXp() {
-    var sum = 0;
-    for (final r in _dailyRecords.values) {
-      sum += r.score;
-    }
-    for (final s in _setBestScores.values) {
-      sum += s;
-    }
-    return sum;
   }
 
   Future<void> _recordOutcomesAndXp(
@@ -260,11 +229,11 @@ class ProgressStore extends ChangeNotifier {
     }
   }
 
-  Future<void> recordDailyDive({
+  Future<void> recordDailyRun({
     required DateTime date,
     required int dayIndex,
     required int score,
-    required int gems,
+    required int apexKeys,
     required bool countsForStreak,
     List<PromptOutcome> outcomes = const [],
   }) async {
@@ -275,7 +244,7 @@ class ProgressStore extends ChangeNotifier {
         dateKey: key,
         dayIndex: dayIndex,
         score: score,
-        gems: gems,
+        apexKeys: apexKeys,
       );
       await _prefs.setString(
         _kDailyRecords,
@@ -303,7 +272,7 @@ class ProgressStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> recordSetDive({
+  Future<void> recordSetRun({
     required String setId,
     required int score,
     List<PromptOutcome> outcomes = const [],
@@ -317,7 +286,7 @@ class ProgressStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> recordSonarRush({
+  Future<void> recordOverclockRush({
     required int score,
     required int hits,
     List<PromptOutcome> outcomes = const [],
@@ -334,9 +303,9 @@ class ProgressStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> selectLook(PipLook look) async {
-    _selectedLook = look;
-    await _prefs.setString(_kSelectedLook, look.name);
+  Future<void> selectEmblem(EmblemTheme theme) async {
+    _selectedEmblem = theme;
+    await _prefs.setString(_kSelectedEmblem, theme.name);
     notifyListeners();
   }
 
@@ -350,7 +319,7 @@ class ProgressStore extends ChangeNotifier {
     _bestRushScore = 0;
     _bestRushHits = 0;
     _lastDailyDate = null;
-    _selectedLook = PipLook.classic;
+    _selectedEmblem = EmblemTheme.emerald;
     await _prefs.remove(_kDailyRecords);
     await _prefs.remove(_kSetBestScores);
     await _prefs.remove(_kTierCounts);
@@ -360,7 +329,7 @@ class ProgressStore extends ChangeNotifier {
     await _prefs.remove(_kBestRushScore);
     await _prefs.remove(_kBestRushHits);
     await _prefs.remove(_kLastDailyDate);
-    await _prefs.remove(_kSelectedLook);
+    await _prefs.remove(_kSelectedEmblem);
     notifyListeners();
   }
 }

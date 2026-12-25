@@ -1,8 +1,10 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../core/tiers.dart';
 import '../theme.dart';
 
-/// Bioluminescent glassmorphic container with subtle top-lit sheen and glow border.
-class AbyssGlassCard extends StatelessWidget {
+/// Sleek cyber-noir glass card with neon rim border and subtle depth shadow.
+class VaultGlassCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
   final Color? accentColor;
@@ -10,7 +12,7 @@ class AbyssGlassCard extends StatelessWidget {
   final VoidCallback? onTap;
   final bool elevatedGlow;
 
-  const AbyssGlassCard({
+  const VaultGlassCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
@@ -22,26 +24,26 @@ class AbyssGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderAccent = accentColor ?? GlimmerColors.cyanBright;
-    final box = Container(
+    final borderAccent = accentColor ?? VaultColors.emerald;
+    return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            GlimmerColors.surfaceGlass.withValues(alpha: 0.88),
-            GlimmerColors.trench.withValues(alpha: 0.86),
-            GlimmerColors.abyss.withValues(alpha: 0.90),
+            VaultColors.glass.withValues(alpha: 0.90),
+            VaultColors.panel.withValues(alpha: 0.88),
+            VaultColors.voidBg.withValues(alpha: 0.92),
           ],
         ),
         border: Border.all(
-          color: borderAccent.withValues(alpha: elevatedGlow ? 0.55 : 0.28),
+          color: borderAccent.withValues(alpha: elevatedGlow ? 0.58 : 0.28),
           width: elevatedGlow ? 1.5 : 1.0,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.34),
+            color: Colors.black.withValues(alpha: 0.42),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -66,43 +68,42 @@ class AbyssGlassCard extends StatelessWidget {
         ),
       ),
     );
-    return box;
   }
 }
 
-/// Animated concentric sonar ring behind hero mascots or badges.
-class SonarHalo extends StatefulWidget {
+/// Rotating cryptographic halo behind the app emblem or result badge.
+class CipherHalo extends StatefulWidget {
   final Widget child;
   final Color color;
   final double size;
 
-  const SonarHalo({
+  const CipherHalo({
     super.key,
     required this.child,
-    this.color = GlimmerColors.cyanBright,
+    this.color = VaultColors.emerald,
     this.size = 112,
   });
 
   @override
-  State<SonarHalo> createState() => _SonarHaloState();
+  State<CipherHalo> createState() => _CipherHaloState();
 }
 
-class _SonarHaloState extends State<SonarHalo>
+class _CipherHaloState extends State<CipherHalo>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse;
+  late final AnimationController _spin;
 
   @override
   void initState() {
     super.initState();
-    _pulse = AnimationController(
+    _spin = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2400),
+      duration: const Duration(seconds: 9),
     )..repeat();
   }
 
   @override
   void dispose() {
-    _pulse.dispose();
+    _spin.dispose();
     super.dispose();
   }
 
@@ -112,39 +113,28 @@ class _SonarHaloState extends State<SonarHalo>
       width: widget.size,
       height: widget.size,
       child: AnimatedBuilder(
-        animation: _pulse,
+        animation: _spin,
         builder: (context, child) {
-          final v = _pulse.value;
           return Stack(
             alignment: Alignment.center,
             children: [
-              Transform.scale(
-                scale: 0.72 + v * 0.36,
-                child: Container(
-                  width: widget.size,
-                  height: widget.size,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: widget.color.withValues(alpha: (1 - v) * 0.45),
-                      width: 2,
-                    ),
-                  ),
+              Transform.rotate(
+                angle: _spin.value * math.pi * 2,
+                child: CustomPaint(
+                  size: Size(widget.size, widget.size),
+                  painter: _DashedRingPainter(color: widget.color),
                 ),
               ),
               Container(
-                width: widget.size * 0.82,
-                height: widget.size * 0.82,
+                width: widget.size * 0.84,
+                height: widget.size * 0.84,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      widget.color.withValues(alpha: 0.28),
-                      widget.color.withValues(alpha: 0.04),
+                      widget.color.withValues(alpha: 0.25),
+                      widget.color.withValues(alpha: 0.03),
                     ],
-                  ),
-                  border: Border.all(
-                    color: widget.color.withValues(alpha: 0.32),
                   ),
                 ),
               ),
@@ -158,15 +148,39 @@ class _SonarHaloState extends State<SonarHalo>
   }
 }
 
-/// Circular framed medallion displaying the 3D vinyl Krakion app icon.
-class AppIconMedallion extends StatelessWidget {
+class _DashedRingPainter extends CustomPainter {
+  final Color color;
+  const _DashedRingPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+    final rect = Rect.fromLTWH(3, 3, size.width - 6, size.height - 6);
+    const segments = 8;
+    const sweep = (math.pi * 2 / segments) * 0.56;
+    for (var i = 0; i < segments; i++) {
+      final start = i * (math.pi * 2 / segments);
+      canvas.drawArc(rect, start, sweep, false, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRingPainter old) => old.color != color;
+}
+
+/// Circular glowing emblem displaying the user's kept 3D vinyl shrimp icon.
+class VaultEmblem extends StatelessWidget {
   final double size;
   final Color borderColor;
 
-  const AppIconMedallion({
+  const VaultEmblem({
     super.key,
-    this.size = 92,
-    this.borderColor = GlimmerColors.cyanBright,
+    this.size = 86,
+    this.borderColor = VaultColors.emerald,
   });
 
   @override
@@ -177,7 +191,7 @@ class AppIconMedallion extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: borderColor.withValues(alpha: 0.85),
+          color: borderColor.withValues(alpha: 0.88),
           width: 2.5,
         ),
         boxShadow: [
@@ -201,17 +215,58 @@ class AppIconMedallion extends StatelessWidget {
   }
 }
 
-/// Pill-shaped glowing badge used for depth, rank, combo, and status indicators.
-class GlowPill extends StatelessWidget {
+/// Crisp vector badge representing a rarity tier (replaces old pixel-art PNGs).
+class TierBadgeIcon extends StatelessWidget {
+  final Tier tier;
+  final double size;
+
+  const TierBadgeIcon({
+    super.key,
+    required this.tier,
+    this.size = 34,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: tier.color.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(size * 0.32),
+        border: Border.all(
+          color: tier.color.withValues(alpha: 0.65),
+          width: 1.4,
+        ),
+        boxShadow: tier == Tier.gem
+            ? [
+                BoxShadow(
+                  color: tier.color.withValues(alpha: 0.32),
+                  blurRadius: 12,
+                ),
+              ]
+            : null,
+      ),
+      child: Icon(
+        tier.icon,
+        color: tier.color,
+        size: size * 0.56,
+      ),
+    );
+  }
+}
+
+/// Ellipsis-safe glowing pill badge used for status, combos, and metadata.
+class SignalPill extends StatelessWidget {
   final IconData? icon;
   final String label;
   final Color color;
 
-  const GlowPill({
+  const SignalPill({
     super.key,
     this.icon,
     required this.label,
-    this.color = GlimmerColors.cyanBright,
+    this.color = VaultColors.emerald,
   });
 
   @override
@@ -248,13 +303,13 @@ class GlowPill extends StatelessWidget {
   }
 }
 
-/// Floating glassmorphic bottom dock navigation bar.
-class AbyssDockBar extends StatelessWidget {
+/// Floating neon-glass bottom dock navigation bar.
+class VaultDockBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelect;
   final List<({IconData icon, String label})> items;
 
-  const AbyssDockBar({
+  const VaultDockBar({
     super.key,
     required this.selectedIndex,
     required this.onSelect,
@@ -270,14 +325,14 @@ class AbyssDockBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            color: GlimmerColors.trench.withValues(alpha: 0.94),
+            color: VaultColors.panel.withValues(alpha: 0.96),
             borderRadius: BorderRadius.circular(26),
             border: Border.all(
-              color: GlimmerColors.cyanBright.withValues(alpha: 0.28),
+              color: VaultColors.emerald.withValues(alpha: 0.28),
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.45),
+                color: Colors.black.withValues(alpha: 0.48),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -299,13 +354,13 @@ class AbyssDockBar extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: i == selectedIndex
-                            ? GlimmerColors.cyanBright.withValues(alpha: 0.18)
+                            ? VaultColors.emerald.withValues(alpha: 0.16)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(20),
                         border: i == selectedIndex
                             ? Border.all(
-                                color: GlimmerColors.cyanBright
-                                    .withValues(alpha: 0.45),
+                                color: VaultColors.emerald
+                                    .withValues(alpha: 0.48),
                               )
                             : null,
                       ),
@@ -316,8 +371,8 @@ class AbyssDockBar extends StatelessWidget {
                             items[i].icon,
                             size: 22,
                             color: i == selectedIndex
-                                ? GlimmerColors.cyanBright
-                                : GlimmerColors.sky.withValues(alpha: 0.72),
+                                ? VaultColors.emerald
+                                : VaultColors.slateLight.withValues(alpha: 0.72),
                           ),
                           const SizedBox(height: 2),
                           Text(
@@ -329,8 +384,9 @@ class AbyssDockBar extends StatelessWidget {
                                   ? FontWeight.w800
                                   : FontWeight.w600,
                               color: i == selectedIndex
-                                  ? GlimmerColors.ice
-                                  : GlimmerColors.sky.withValues(alpha: 0.75),
+                                  ? VaultColors.ice
+                                  : VaultColors.slateLight
+                                      .withValues(alpha: 0.75),
                             ),
                           ),
                         ],

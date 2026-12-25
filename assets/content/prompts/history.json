@@ -1,101 +1,198 @@
 [
- {
-  "id": "h-us-presidents",
-  "theme": "history",
-  "text": "Name a US president (surname is enough).",
-  "gem": "Harrison|William Henry Harrison|Benjamin Harrison",
-  "fact": "William Henry Harrison served just 31 days, the shortest presidency in US history.",
-  "tiers": {
-   "bubble": "Washington|George Washington; Trump|Donald Trump",
-   "shoal": "Obama|Barack Obama; Johnson|Lyndon Johnson|Andrew Johnson|LBJ; Grant|Ulysses S. Grant|Ulysses Grant; Taylor|Zachary Taylor; Jackson|Andrew Jackson; Clinton|Bill Clinton; Wilson|Woodrow Wilson; Ford|Gerald Ford; Bush|George Bush|George W. Bush|George H. W. Bush",
-   "pearl": "Arthur|Chester Arthur|Chester A. Arthur; Carter|Jimmy Carter; Lincoln|Abraham Lincoln; Kennedy|John F. Kennedy|JFK; Cleveland|Grover Cleveland; Adams|John Adams|John Quincy Adams; Madison|James Madison; Tyler|John Tyler; Jefferson|Thomas Jefferson; Reagan|Ronald Reagan; Pierce|Franklin Pierce; Nixon|Richard Nixon",
-   "abyssal": "Roosevelt|Franklin Roosevelt|Theodore Roosevelt|FDR|Teddy Roosevelt; Monroe|James Monroe; Hayes|Rutherford B. Hayes|Rutherford Hayes; Biden|Joe Biden; Truman|Harry Truman; Hoover|Herbert Hoover; Buchanan|James Buchanan; Harding|Warren Harding; Eisenhower|Dwight Eisenhower|Ike; Garfield|James Garfield; Taft|William Howard Taft; Polk|James K. Polk|James Polk; McKinley|William McKinley; Coolidge|Calvin Coolidge; Fillmore|Millard Fillmore; Van Buren|Martin Van Buren"
-  }
- },
- {
-  "id": "h-roman-emperors",
-  "theme": "history",
-  "text": "Name a Roman emperor.",
-  "gem": "Romulus Augustulus",
-  "fact": "The last emperor of the Western Roman Empire, deposed in 476 AD as a teenager.",
-  "tiers": {
-   "bubble": "Augustus|Caesar Augustus|Octavian; Nero; Constantine|Constantine the Great; Caligula",
-   "shoal": "Titus; Claudius; Tiberius; Hadrian; Justinian|Justinian I; Tacitus; Basil II; Valerian; Trajan; Theodosius|Theodosius I; Diocletian; Vespasian; Commodus",
-   "pearl": "Julian|Julian the Apostate; Philip the Arab; Constantine XI; Valens; Otho; Domitian; Gordian|Gordian III; Honorius; Jovian; Geta; Constantius|Constantius Chlorus|Constantius II; Nerva; Caracalla; Valentinian|Valentinian I; Galba; Aurelian; Licinius; Decius; Carus; Gratian; Heraclius; Vitellius",
-   "abyssal": "Probus; Marcus Aurelius; Severus Alexander; Constans; Arcadius; Maxentius; Maximian; Galerius; Pertinax; Gallienus; Elagabalus; Avitus; Antoninus Pius; Petronius Maximus; Macrinus; Anthemius; Septimius Severus; Lucius Verus; Julius Nepos; Maximinus Thrax; Carinus; Numerian; Majorian; Olybrius; Glycerius; Magnentius; Didius Julianus; Claudius Gothicus; Libius Severus"
+  {
+    "id": "h-empire",
+    "theme": "history",
+    "text": "Name an ancient empire or civilization.",
+    "gem": "Axum",
+    "fact": "A wealthy East African trading kingdom that minted its own gold coins.",
+    "tiers": {
+      "common": "Roman; Egyptian; Greek",
+      "decoy": "Mayan; Aztec; Inca",
+      "masked": "Persian; Ottoman; Mongol",
+      "cipher": "Babylonian; Phoenician; Hittite",
+      "phantom": "Carthaginian; Kush; Khmer"
+    }
   },
-  "never": [
-   "Julius Caesar",
-   "Caesar"
-  ]
- },
- {
-  "id": "h-ancient-wonders",
-  "theme": "history",
-  "text": "Name one of the Seven Wonders of the Ancient World.",
-  "gem": "Mausoleum at Halicarnassus|Mausoleum|Tomb of Mausolus",
-  "fact": "The tomb of King Mausolus, and the reason we call grand tombs mausoleums.",
-  "tiers": {
-   "bubble": "Colossus of Rhodes|Colossus; Hanging Gardens of Babylon|Hanging Gardens; Great Pyramid of Giza|Great Pyramid|Pyramids|Pyramids of Giza",
-   "shoal": "Lighthouse of Alexandria|Pharos|Pharos of Alexandria; Temple of Artemis|Temple of Artemis at Ephesus",
-   "abyssal": "Statue of Zeus at Olympia|Statue of Zeus"
+  {
+    "id": "h-invent",
+    "theme": "history",
+    "text": "Name a famous historical invention.",
+    "gem": "Astrolabe",
+    "fact": "An ancient brass analog computer used to track stars and tell time.",
+    "tiers": {
+      "common": "Wheel; Printing Press; Telephone",
+      "decoy": "Lightbulb; Compass; Steam Engine",
+      "masked": "Paper; Gunpowder; Telegraph",
+      "cipher": "Aqueduct; Sundial; Seismoscope",
+      "phantom": "Antikythera; Voltaic Pile; Daguerreotype"
+    }
   },
-  "never": [
-   "Colosseum",
-   "Great Wall of China",
-   "Stonehenge"
-  ]
- },
- {
-  "id": "h-british-monarchs",
-  "theme": "history",
-  "text": "Name an English or British monarch since 1066 (with number if needed).",
-  "gem": "Lady Jane Grey|Jane Grey|Queen Jane",
-  "fact": "Proclaimed queen in July 1553 and deposed nine days later.",
-  "tiers": {
-   "bubble": "Victoria|Queen Victoria; Elizabeth I|Elizabeth 1; Elizabeth II|Elizabeth 2|Queen Elizabeth II; Henry VIII|Henry 8",
-   "shoal": "Anne|Queen Anne; James I|James 1; George I|George 1; King John|John; Mary I|Mary 1|Bloody Mary; Charles I|Charles 1; James II|James 2; George V|George 5; Henry I|Henry 1; George II|George 2",
-   "pearl": "Stephen|King Stephen; William II|William 2|William Rufus; Richard II|Richard 2; Charles II|Charles 2; Mary II|Mary 2; Henry V|Henry 5; Henry II|Henry 2; Edward I|Edward 1|Longshanks; George III|George 3; William III|William 3|William of Orange; Edward V|Edward 5; Richard III|Richard 3; Edward II|Edward 2",
-   "abyssal": "Charles III|Charles 3|King Charles; Henry III|Henry 3; George IV|George 4; Edward III|Edward 3; William IV|William 4; Matilda|Empress Matilda; Henry IV|Henry 4; Edward IV|Edward 4; George VI|George 6; Henry VI|Henry 6; Edward VI|Edward 6; Henry VII|Henry 7; Edward VII|Edward 7; Edward VIII|Edward 8; William the Conqueror|William I|William 1; Richard the Lionheart|Richard I|Richard 1"
+  {
+    "id": "h-explorer",
+    "theme": "history",
+    "text": "Name a historical explorer.",
+    "gem": "Ibn Battuta",
+    "fact": "Traveled over 70,000 miles across Africa, Asia, and Europe in the 1300s.",
+    "tiers": {
+      "common": "Columbus|Christopher Columbus; Magellan; Marco Polo",
+      "decoy": "Vasco da Gama; Cook|James Cook; Vespucci",
+      "masked": "Shackleton; Amundsen; Zheng He",
+      "cipher": "Pizarro; Drake|Francis Drake; Hudson",
+      "phantom": "Humboldt; Livingstone; Leif Erikson"
+    }
+  },
+  {
+    "id": "h-wonder",
+    "theme": "history",
+    "text": "Name an ancient or modern world monument.",
+    "gem": "Petra",
+    "fact": "A Nabataean city carved directly into rose-red sandstone canyon walls.",
+    "tiers": {
+      "common": "Pyramids; Colosseum; Great Wall",
+      "decoy": "Taj Mahal; Machu Picchu; Stonehenge",
+      "masked": "Parthenon; Angkor Wat; Chichen Itza",
+      "cipher": "Alhambra; Moai; Baalbek",
+      "phantom": "Borobudur; Sigiriya; Gobekli Tepe"
+    }
+  },
+  {
+    "id": "h-library",
+    "theme": "history",
+    "text": "Name a famous historic library or museum.",
+    "gem": "Uffizi",
+    "fact": "A Renaissance gallery in Florence housing Botticelli's Birth of Venus.",
+    "tiers": {
+      "common": "Louvre; British Museum; Library of Alexandria",
+      "decoy": "Met|Metropolitan Museum; Vatican; Smithsonian",
+      "masked": "Prado; Hermitage; Rijksmuseum",
+      "cipher": "Pergamon; Bodleian; Tate",
+      "phantom": "Library of Celsus; Prado; Kunsthistorisches"
+    }
+  },
+  {
+    "id": "h-ship",
+    "theme": "history",
+    "text": "Name a famous historical ship.",
+    "gem": "Endurance",
+    "fact": "Shackleton's expedition vessel crushed by Antarctic ice and found in 2022.",
+    "tiers": {
+      "common": "Titanic; Mayflower; Santa Maria",
+      "decoy": "HMS Victory; Beagle|HMS Beagle; Bismarck",
+      "masked": "Constitution|USS Constitution; Lusitania; Bounty",
+      "cipher": "Vasa; Kon-Tiki; Fram",
+      "phantom": "Cutty Sark; Mary Rose; Queen Anne's Revenge"
+    }
+  },
+  {
+    "id": "h-script",
+    "theme": "history",
+    "text": "Name an ancient writing system.",
+    "gem": "Cuneiform",
+    "fact": "Wedge-shaped script pressed into wet clay tablets in ancient Mesopotamia.",
+    "tiers": {
+      "common": "Hieroglyphics|Hieroglyphs; Latin; Greek",
+      "decoy": "Runes; Sanskrit; Cyrillic",
+      "masked": "Phoenician; Aramaic; Kanji",
+      "cipher": "Linear B; Maya Glyphs; Ogham",
+      "phantom": "Glagolitic; Ge'ez; Demotic"
+    }
+  },
+  {
+    "id": "h-treaty",
+    "theme": "history",
+    "text": "Name a historic trade route or road.",
+    "gem": "Amber Road",
+    "fact": "Carried Baltic amber across Europe down to the Mediterranean world.",
+    "tiers": {
+      "common": "Silk Road; Appian Way; Suez Canal",
+      "decoy": "Spice Route; Oregon Trail; Royal Road",
+      "masked": "Incense Route; Grand Canal; Tea Horse Road",
+      "cipher": "Trans-Saharan; Hanseatic; Via Egnatia",
+      "phantom": "Roman Road; Inca Trail; King's Highway"
+    }
+  },
+  {
+    "id": "h-dynasty",
+    "theme": "history",
+    "text": "Name a Chinese imperial dynasty.",
+    "gem": "Song",
+    "fact": "Introduced movable-type printing, gunpowder rockets, and paper money.",
+    "tiers": {
+      "common": "Ming; Qing; Han",
+      "decoy": "Tang; Qin; Yuan",
+      "masked": "Zhou; Shang; Sui",
+      "cipher": "Jin; Liao; Xia",
+      "phantom": "Western Han; Eastern Jin; Northern Wei"
+    }
+  },
+  {
+    "id": "h-castle",
+    "theme": "history",
+    "text": "Name a famous castle or palace.",
+    "gem": "Himeji",
+    "fact": "A dazzling white Japanese hilltop castle nicknamed the White Heron.",
+    "tiers": {
+      "common": "Versailles; Windsor; Buckingham",
+      "decoy": "Neuschwanstein; Edinburgh; Tower of London",
+      "masked": "Alhambra; Forbidden City; Schoenbrunn",
+      "cipher": "Krakow|Wawel; Prague Castle; Bran",
+      "phantom": "Chambord; Alcazar; Pena Palace"
+    }
+  },
+  {
+    "id": "h-philosopher",
+    "theme": "history",
+    "text": "Name an ancient philosopher.",
+    "gem": "Hypatia",
+    "fact": "Renowned mathematician, astronomer, and teacher in 4th-century Alexandria.",
+    "tiers": {
+      "common": "Socrates; Plato; Aristotle",
+      "decoy": "Confucius; Sun Tzu; Epicurus",
+      "masked": "Seneca; Marcus Aurelius; Archimedes",
+      "cipher": "Heraclitus; Diogenes; Pythagoras",
+      "phantom": "Thales; Zeno; Averroes"
+    }
+  },
+  {
+    "id": "h-battle",
+    "theme": "history",
+    "text": "Name a historical era or age.",
+    "gem": "Meiji",
+    "fact": "A rapid 45-year era that modernized Japan from feudalism to industry.",
+    "tiers": {
+      "common": "Renaissance; Medieval|Middle Ages; Bronze Age",
+      "decoy": "Stone Age; Iron Age; Industrial Revolution",
+      "masked": "Enlightenment; Victorian; Classical",
+      "cipher": "Baroque; Edo; Hellenistic",
+      "phantom": "Heian; Tokugawa; Belle Epoque"
+    }
+  },
+  {
+    "id": "h-coin",
+    "theme": "history",
+    "text": "Name an ancient coin or currency.",
+    "gem": "Denarius",
+    "fact": "The backbone silver coin of the Roman Republic and Empire for centuries.",
+    "tiers": {
+      "common": "Gold Coin; Drachma; Shekel",
+      "decoy": "Sestertius; Florin; Ducat",
+      "masked": "Sovereign; Doubloon; Shilling",
+      "cipher": "Aureus; Solidus; Livre",
+      "phantom": "Stater; Talent; Obol"
+    }
+  },
+  {
+    "id": "h-map",
+    "theme": "history",
+    "text": "Name a historic scientist or inventor.",
+    "gem": "Ada Lovelace",
+    "fact": "Wrote the first algorithm intended for a mechanical computing engine.",
+    "tiers": {
+      "common": "Einstein; Newton; Tesla",
+      "decoy": "Galileo; Darwin; Marie Curie",
+      "masked": "Archimedes; Da Vinci; Edison",
+      "cipher": "Faraday; Kepler; Maxwell",
+      "phantom": "Al-Khwarizmi; Gauss; Rosalind Franklin"
+    }
   }
- },
- {
-  "id": "h-empires",
-  "theme": "history",
-  "text": "Name an empire from history.",
-  "gem": "Mali Empire|Mali",
-  "fact": "Its ruler Mansa Musa is often called the richest person who ever lived.",
-  "tiers": {
-   "bubble": "British Empire|British; Roman Empire|Roman|Rome; Ottoman Empire|Ottoman; Mongol Empire|Mongol",
-   "shoal": "Maya|Mayan; French Empire|Napoleonic Empire; Russian Empire; German Empire; Japanese Empire|Empire of Japan; Spanish Empire|Spanish; Dutch Empire; Mexican Empire; Brazilian Empire|Empire of Brazil; Egyptian Empire|Ancient Egypt|Egyptian; Swedish Empire; Portuguese Empire; Danish Empire; Ghana Empire; Persian Empire|Persian; Belgian Empire",
-   "pearl": "Italian Empire; Latin Empire; Han dynasty|Han Empire; Ethiopian Empire; Tang dynasty|Tang; Ming dynasty|Ming; Byzantine Empire|Byzantine; Gupta Empire|Gupta; Sikh Empire; Golden Horde; Zulu Kingdom|Zulu Empire|Zulu; Khmer Empire|Khmer; Holy Roman Empire; Aztec Empire|Aztec; Olmec; Macedonian Empire|Alexander's empire; Qing dynasty|Qing; Benin Empire|Benin; Inca Empire|Inca; Babylonian Empire|Babylonian; Assyrian Empire|Assyrian; Toltec",
-   "abyssal": "Mughal Empire|Mughal; Trebizond|Empire of Trebizond; Ashanti Empire|Ashanti|Asante; Oyo Empire|Oyo; Majapahit; Xiongnu; Hittite Empire|Hittite; Akkadian Empire|Akkadian; Chola Empire|Chola; Carthaginian Empire|Carthage; Maratha Empire|Maratha; Carolingian Empire|Carolingian; Srivijaya; Parthian Empire|Parthian; Abbasid Caliphate|Abbasid; Umayyad Caliphate|Umayyad; Safavid Empire|Safavid; Achaemenid Empire|Achaemenid; Durrani Empire; Seleucid Empire|Seleucid; Maurya Empire|Maurya|Mauryan; Sasanian Empire|Sassanid; Songhai Empire|Songhai; Kushan Empire|Kushan; Angevin Empire; Austro-Hungarian Empire|Austria-Hungary|Austro-Hungarian; Vijayanagara Empire|Vijayanagara; Timurid Empire|Timurid; Kanem-Bornu|Kanem Empire; Aksumite Empire|Aksum|Axum; Gokturk|Göktürk Khaganate"
-  }
- },
- {
-  "id": "h-explorers",
-  "theme": "history",
-  "text": "Name a famous explorer.",
-  "gem": "Zheng He",
-  "fact": "Commanded Ming China's vast treasure fleets on seven voyages between 1405 and 1433.",
-  "tiers": {
-   "bubble": "Captain Cook|James Cook|Cook; Christopher Columbus|Columbus; Marco Polo; Ferdinand Magellan|Magellan|Fernando de Magallanes",
-   "shoal": "Lewis and Clark|Meriwether Lewis|William Clark; Henry Hudson|Hudson; Francis Drake|Sir Francis Drake|Drake; Richard Burton|Richard Francis Burton; Neil Armstrong; Erik the Red; Edmund Hillary|Hillary; Alexander Mackenzie|Mackenzie; Walter Raleigh|Sir Walter Raleigh|Raleigh; Isabella Bird; Daniel Boone; Gertrude Bell; Mary Kingsley; David Livingstone|Livingstone; Matthew Henson|Henson",
-   "pearl": "John Franklin|Franklin; La Salle; John Cabot|Cabot; Matthew Flinders|Flinders; Jacques Cartier|Cartier; Jacques Marquette|Marquette; Sylvia Earle; Freya Stark; Sacagawea; Samuel de Champlain|Champlain; Ida Pfeiffer; Abel Tasman|Tasman; Hiram Bingham; Robert Falcon Scott|Captain Scott|Scott; Buzz Aldrin; Ernest Shackleton|Shackleton; Xuanzang; Zhang Qian; Francisco Pizarro|Pizarro; Henry Morton Stanley|Stanley; Douglas Mawson|Mawson; Hernando de Soto|de Soto; Jacques Cousteau|Cousteau",
-   "abyssal": "Yuri Gagarin|Gagarin; Pytheas; Vasco da Gama|da Gama; Leif Erikson|Leif Ericson; Roald Amundsen|Amundsen; William Dampier|Dampier; Robert O'Hara Burke|Burke and Wills; Hernan Cortes|Hernán Cortés|Cortes; Robert Peary|Peary; Zebulon Pike; Reinhold Messner|Messner; Vitus Bering|Bering; Alexander von Humboldt|Humboldt; Hanno the Navigator|Hanno; Bertrand Piccard; Ibn Battuta; Abu Bakr II; Juan Ponce de Leon|Ponce de Leon; Ranulph Fiennes; Thor Heyerdahl|Heyerdahl; Amerigo Vespucci|Vespucci; Valentina Tereshkova; Tenzing Norgay|Tenzing; Fridtjof Nansen|Nansen; Giovanni da Verrazzano|Verrazzano; Vasco Nunez de Balboa|Balboa; Bartolomeu Dias|Dias; Willem Barentsz|Barentsz; Louis Jolliet|Jolliet; John Hanning Speke|Speke; Pedro Alvares Cabral|Cabral; Juan Sebastian Elcano|Elcano; Junko Tabei"
-  }
- },
- {
-  "id": "h-pharaohs",
-  "theme": "history",
-  "text": "Name a pharaoh of ancient Egypt.",
-  "gem": "Pepi II",
-  "fact": "Traditionally credited with a reign of more than 90 years, possibly history's longest.",
-  "tiers": {
-   "bubble": "Cleopatra|Cleopatra VII; Tutankhamun|Tutankhamen|King Tut|Tut; Ramesses II|Ramses II|Ramesses|Ramses|Ramesses the Great",
-   "shoal": "Akhenaten|Akhenaton; Nefertiti; Hatshepsut; Khufu|Cheops; Ptolemy I|Ptolemy; Ptolemy V; Ptolemy XII; Menes; Seti I|Seti; Seti II",
-   "pearl": "Den; Ay; Unas; Hor-Aha|Aha; Teti; Horemheb; Shabaka; Narmer; Khafre|Chephren; Djoser|Zoser; Ramesses III|Ramses III; Menkaure|Mycerinus; Merneptah; Piye|Piankhi; Pepi I; Amenhotep III|Amenhotep; Amenhotep I; Amenhotep II; Thutmose III|Thutmose|Tuthmosis",
-   "abyssal": "Thutmose I; Thutmose II; Thutmose IV; Amasis II|Ahmose II; Ahmose I|Ahmose; Necho II|Necho; Amenemhat III|Amenemhat; Mentuhotep II|Mentuhotep; Sneferu|Snefru; Taharqa; Sobekneferu; Smenkhkare; Userkaf; Sahure; Djer; Khasekhemwy; Apries; Kamose; Siptah; Twosret|Tausret; Psamtik I|Psamtik|Psammetichus; Senusret III|Senusret|Sesostris; Nectanebo II|Nectanebo; Seqenenre Tao"
-  }
- }
 ]

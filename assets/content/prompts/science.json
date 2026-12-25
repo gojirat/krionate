@@ -1,110 +1,198 @@
 [
- {
-  "id": "sc-elements",
-  "theme": "science",
-  "text": "Name a chemical element.",
-  "gem": "Oganesson",
-  "fact": "Element 118: the heaviest element ever named, made a few atoms at a time.",
-  "tiers": {
-   "bubble": "Lead; Gold; Silver; Iron; Carbon; Copper",
-   "shoal": "Oxygen; Tin; Mercury; Platinum; Silicon; Hydrogen; Sodium; Uranium; Calcium; Nickel; Nitrogen; Aluminium|Aluminum; Zinc; Neon; Potassium; Lithium; Titanium; Magnesium; Chlorine; Sulfur|Sulphur; Helium; Cobalt; Phosphorus; Plutonium; Arsenic; Iodine",
-   "pearl": "Palladium; Chromium; Tungsten; Manganese; Boron; Selenium; Xenon; Radon; Argon; Beryllium; Cadmium; Radium; Thorium; Krypton; Iridium; Molybdenum; Barium; Fluorine; Bismuth; Strontium; Gallium; Vanadium; Antimony; Rhodium; Polonium; Cesium|Caesium; Zirconium; Tantalum; Bromine; Indium; Germanium; Neodymium; Niobium; Thallium; Rubidium",
-   "abyssal": "Cerium; Ruthenium; Tellurium; Yttrium; Gadolinium; Technetium; Osmium; Lanthanum; Europium; Americium; Samarium; Hafnium; Rhenium; Erbium; Scandium; Ytterbium; Neptunium; Promethium; Dysprosium; Terbium; Curium; Actinium; Californium; Praseodymium; Holmium; Astatine; Thulium; Protactinium; Lutetium; Einsteinium; Francium; Berkelium; Lawrencium; Seaborgium; Fermium; Mendelevium; Nobelium; Rutherfordium; Dubnium; Bohrium; Hassium; Meitnerium; Darmstadtium; Roentgenium; Copernicium; Nihonium; Flerovium; Moscovium; Livermorium; Tennessine"
-  }
- },
- {
-  "id": "sc-planets",
-  "theme": "science",
-  "text": "Name a planet or dwarf planet in our solar system.",
-  "gem": "Haumea",
-  "fact": "A dwarf planet spinning so fast (about every 4 hours) that it is stretched into an egg shape.",
-  "tiers": {
-   "bubble": "Earth",
-   "herring": "Pluto",
-   "shoal": "Mars; Mercury",
-   "pearl": "Venus; Jupiter; Saturn",
-   "abyssal": "Neptune; Uranus; Ceres; Eris; Makemake"
+  {
+    "id": "s-elem",
+    "theme": "science",
+    "text": "Name a chemical element.",
+    "gem": "Tennessine",
+    "fact": "Element 117, synthesized in 2010 and named after Tennessee.",
+    "tiers": {
+      "common": "Gold; Silver; Oxygen",
+      "decoy": "Iron; Carbon; Hydrogen",
+      "masked": "Copper; Helium; Neon",
+      "cipher": "Bismuth; Tungsten; Osmium",
+      "phantom": "Molybdenum; Ytterbium; Rhenium"
+    }
   },
-  "never": [
-   "Sun",
-   "Moon"
-  ]
- },
- {
-  "id": "sc-bones",
-  "theme": "science",
-  "text": "Name a bone in the human body.",
-  "gem": "Stapes|Stirrup",
-  "fact": "The smallest bone in the body, about 3 mm long, deep inside the middle ear.",
-  "tiers": {
-   "bubble": "Skull; Spine|Backbone; Rib; Pelvis|Hip bone|Hip; Femur",
-   "shoal": "Radius; Tibia; Vertebra|Vertebrae; Sternum|Breastbone; Humerus; Carpal|Carpals; Jawbone|Jaw|Mandible; Cranium; Fibula; Temporal bone|Temporal",
-   "pearl": "Axis; Atlas; Cuneiform; Clavicle|Collarbone; Metatarsal|Metatarsals; Patella|Kneecap; Scapula|Shoulder blade; Maxilla; Nasal bone; Frontal bone|Frontal; Talus; Ulna; Sacrum; Cheekbone|Zygomatic bone|Zygomatic; Pubis; Trapezoid; Hyoid; Ilium; Phalanges|Phalanx; Coccyx|Tailbone",
-   "abyssal": "Metacarpal|Metacarpals; Tarsal|Tarsals; Cuboid; Navicular; Malleus|Hammer; Scaphoid; Sphenoid; Trapezium; Palatine bone|Palatine; Parietal bone|Parietal; Calcaneus|Heel bone; Ischium; Sesamoid; Lunate; Incus|Anvil; Occipital bone|Occipital; Ethmoid; Hamate; Capitate; Vomer; Pisiform; Lacrimal bone|Lacrimal; Triquetrum; Inferior nasal concha"
-  }
- },
- {
-  "id": "sc-constellations",
-  "theme": "science",
-  "text": "Name a constellation.",
-  "gem": "Mensa",
-  "fact": "Named after Table Mountain: the only constellation named after a place on Earth.",
-  "tiers": {
-   "bubble": "Leo; Orion; Gemini; Cassiopeia; Ursa Major|Great Bear",
-   "herring": "Southern Cross|Crux",
-   "shoal": "Cancer; Phoenix; Hercules; Hydra; Taurus; Ara; Lupus; Andromeda; Pegasus; Aries; Leo Minor; Indus; Virgo; Aquarius; Lynx; Draco; Dorado; Pisces",
-   "pearl": "Crater; Sculptor; Norma; Libra; Sagittarius; Lyra; Carina; Aquila; Perseus; Vela; Cygnus; Reticulum; Corvus; Columba; Scorpius|Scorpio; Apus; Cetus; Centaurus; Pyxis; Musca; Scutum; Lepus; Auriga; Caelum; Corona Borealis; Ophiuchus; Pavo",
-   "abyssal": "Ursa Minor|Little Bear; Cepheus; Corona Australis; Grus; Lacerta; Triangulum; Sagitta; Delphinus; Canis Major; Canis Minor; Puppis; Fornax; Bootes|Boötes; Pictor; Serpens; Volans; Hydrus; Eridanus; Monoceros; Camelopardalis; Capricornus|Capricorn; Vulpecula; Horologium; Triangulum Australe; Tucana; Sextans; Antlia; Octans; Chamaeleon; Circinus; Telescopium; Microscopium; Equuleus; Coma Berenices; Piscis Austrinus; Canes Venatici"
+  {
+    "id": "s-planet-moon",
+    "theme": "science",
+    "text": "Name a natural moon in our solar system.",
+    "gem": "Hyperion",
+    "fact": "A chaotic, sponge-like moon of Saturn that tumbles unpredictably.",
+    "tiers": {
+      "common": "Moon|Luna; Europa; Titan",
+      "decoy": "Ganymede; Io; Phobos",
+      "masked": "Callisto; Enceladus; Triton",
+      "cipher": "Deimos; Charon; Rhea",
+      "phantom": "Iapetus; Oberon; Miranda"
+    }
   },
-  "never": [
-   "Big Dipper",
-   "Plough",
-   "Little Dipper",
-   "Summer Triangle"
-  ]
- },
- {
-  "id": "sc-units",
-  "theme": "science",
-  "text": "Name a unit of measurement.",
-  "gem": "Furlong",
-  "fact": "An eighth of a mile, still used to measure horse races.",
-  "tiers": {
-   "bubble": "Second; Mile; Metre|Meter; Litre|Liter; Kilogram",
-   "shoal": "Hour; Minute; Degree; Bar; Foot|Feet; Stone; Henry; Chain; Yard; Em; Inch; Atmosphere; Gray; Pound; Ton|Tonne; Light-year|Light year; Grain; Barrel; Rod",
-   "pearl": "Point; Hand; Bit; League; Newton; Acre; Ounce; Amp|Ampere; Tesla; Gram; Gallon; Mil; Knot; Watt; Mole; Pint; Gill; Weber; Calorie; Horsepower; Peck; Pascal; Lux; Siemens; Volt; Celsius; Kelvin; Fathom; Fahrenheit",
-   "abyssal": "Kilometre|Kilometer; Byte; Carat; Hectare; Lumen; Hertz; Ohm; Dram; Micron|Micrometre; Gauss; Bushel; Gigabyte; Millimetre|Millimeter; Erg; Centimetre|Centimeter; Decibel; Pica; Astronomical unit; Torr; Nautical mile; Joule; Coulomb; Megabyte; Candela; Radian; Dyne; Terabyte; Cubit; Angstrom|Ångström; Parsec; Hundredweight; Becquerel; Kilowatt-hour|Kilowatt hour; Farad; Sievert; Nanometre|Nanometer; Steradian"
-  }
- },
- {
-  "id": "sc-dinosaurs",
-  "theme": "science",
-  "text": "Name a dinosaur.",
-  "gem": "Megalosaurus",
-  "fact": "The first dinosaur ever scientifically named, in 1824.",
-  "tiers": {
-   "bubble": "Tyrannosaurus|T. rex|T-rex|Tyrannosaurus rex; Triceratops; Velociraptor|Raptor; Brontosaurus; Stegosaurus",
-   "shoal": "Spinosaurus; Archaeopteryx; Diplodocus; Allosaurus; Brachiosaurus; Iguanodon; Dilophosaurus; Apatosaurus; Deinonychus; Troodon; Microraptor; Argentinosaurus; Edmontosaurus; Ankylosaurus; Oviraptor; Giganotosaurus; Carcharodontosaurus",
-   "pearl": "Utahraptor; Baryonyx; Carnotaurus; Albertosaurus; Daspletosaurus; Pachyrhinosaurus; Parasaurolophus; Protoceratops; Gallimimus; Coelophysis; Majungasaurus; Pachycephalosaurus; Compsognathus; Therizinosaurus; Styracosaurus; Maiasaura; Mamenchisaurus; Herrerasaurus; Eoraptor; Plateosaurus; Camarasaurus; Kentrosaurus; Ceratosaurus",
-   "abyssal": "Corythosaurus; Lambeosaurus; Hadrosaurus; Psittacosaurus; Ouranosaurus; Suchomimus; Dreadnoughtus; Patagotitan; Sauropelta; Nodosaurus; Euoplocephalus; Minmi; Leaellynasaura; Muttaburrasaurus; Australovenator; Rajasaurus; Irritator; Yutyrannus; Sinosauropteryx; Tarbosaurus; Zuniceratops; Centrosaurus; Chasmosaurus; Torosaurus; Saltasaurus; Amargasaurus; Nigersaurus; Scelidosaurus; Hypsilophodon; Dracorex; Stygimoloch; Gigantoraptor; Citipati"
+  {
+    "id": "s-cloud",
+    "theme": "science",
+    "text": "Name a type of cloud.",
+    "gem": "Noctilucent",
+    "fact": "Electric-blue clouds high in the mesosphere visible after sunset.",
+    "tiers": {
+      "common": "Cumulus; Stratus; Cirrus",
+      "decoy": "Nimbus; Cumulonimbus; Fog",
+      "masked": "Altostratus; Stratocumulus; Cirrostratus",
+      "cipher": "Mammatus; Lenticular; Altocumulus",
+      "phantom": "Nacreous; Kelvin-Helmholtz; Asperitas"
+    }
   },
-  "never": [
-   "Pterodactyl",
-   "Pteranodon",
-   "Plesiosaur"
-  ]
- },
- {
-  "id": "sc-cell-parts",
-  "theme": "science",
-  "text": "Name a part of a living cell.",
-  "gem": "Peroxisome",
-  "fact": "A tiny organelle that breaks down fatty acids and toxic hydrogen peroxide.",
-  "tiers": {
-   "bubble": "Nucleus; Mitochondria|Mitochondrion; Cell membrane|Plasma membrane|Membrane; Cytoplasm",
-   "shoal": "DNA; RNA; Cell wall; Chromosome; Tight junction; Gap junction; Nuclear envelope|Nuclear membrane; Chromatin; Plasmid",
-   "pearl": "Matrix; Capsule; Cilia|Cilium; Ribosome; Vesicle; Basal body; Microtubule; Chloroplast; Cytoskeleton; Cytosol; Nuclear pore; Stroma; Pili|Pilus; Proteasome; Flagellum|Flagella; Intermediate filament; Spindle fibre|Spindle fiber; Vacuole",
-   "abyssal": "Lysosome; Plastid; Nucleolus; Centromere; Centrosome; Endosome; Thylakoid; Golgi apparatus|Golgi body|Golgi; Kinetochore; Plasmodesmata; Cristae; Centriole; Nucleoid; Endoplasmic reticulum|ER; Vacuole membrane|Tonoplast; Contractile vacuole; Rough endoplasmic reticulum|Rough ER; Smooth endoplasmic reticulum|Smooth ER; Microfilament; Glyoxysome; Amyloplast; Chromoplast; Leucoplast; Desmosome"
+  {
+    "id": "s-mineral",
+    "theme": "science",
+    "text": "Name a mineral or gemstone.",
+    "gem": "Alexandrite",
+    "fact": "Shifts from emerald green in daylight to ruby red under lamplight.",
+    "tiers": {
+      "common": "Diamond; Ruby; Emerald",
+      "decoy": "Sapphire; Quartz; Opal",
+      "masked": "Amethyst; Jade; Topaz",
+      "cipher": "Tourmaline; Garnet; Peridot",
+      "phantom": "Tanzanite; Labradorite; Kyanite"
+    }
+  },
+  {
+    "id": "s-particle",
+    "theme": "science",
+    "text": "Name a subatomic particle.",
+    "gem": "Tau",
+    "fact": "A heavy unstable cousin of the electron that decays in under a trillionth of a second.",
+    "tiers": {
+      "common": "Electron; Proton; Neutron",
+      "decoy": "Photon; Quark; Higgs|Higgs Boson",
+      "masked": "Neutrino; Muon; Positron",
+      "cipher": "Gluon; Boson; Fermion",
+      "phantom": "Kaon; Pion; Graviton"
+    }
+  },
+  {
+    "id": "s-unit",
+    "theme": "science",
+    "text": "Name an SI or physics measurement unit.",
+    "gem": "Becquerel",
+    "fact": "Measures radioactive decay at one disintegration per second.",
+    "tiers": {
+      "common": "Meter|Metre; Second; Kilogram",
+      "decoy": "Watt; Volt; Joule",
+      "masked": "Newton; Hertz; Kelvin",
+      "cipher": "Pascal; Ohm; Tesla",
+      "phantom": "Candela; Gray; Sievert"
+    }
+  },
+  {
+    "id": "s-organ",
+    "theme": "science",
+    "text": "Name a human body part or organ.",
+    "gem": "Spleen",
+    "fact": "Filters old blood cells and stores platelets behind the left ribs.",
+    "tiers": {
+      "common": "Heart; Brain; Lung|Lungs",
+      "decoy": "Liver; Kidney; Stomach",
+      "masked": "Pancreas; Skin; Intestine",
+      "cipher": "Thymus; Thyroid; Gallbladder",
+      "phantom": "Pineal; Pituitary; Epiglottis"
+    }
+  },
+  {
+    "id": "s-rock",
+    "theme": "science",
+    "text": "Name a type of rock.",
+    "gem": "Obsidian",
+    "fact": "Volcanic glass formed when silica-rich lava cools too fast to crystallize.",
+    "tiers": {
+      "common": "Granite; Marble; Limestone",
+      "decoy": "Basalt; Sandstone; Slate",
+      "masked": "Pumice; Shale; Quartzite",
+      "cipher": "Gneiss; Diorite; Gabbro",
+      "phantom": "Andesite; Rhyolite; Scoria"
+    }
+  },
+  {
+    "id": "s-const",
+    "theme": "science",
+    "text": "Name a star constellation.",
+    "gem": "Cassiopeia",
+    "fact": "Forms a distinctive bright W-shape in the northern night sky.",
+    "tiers": {
+      "common": "Orion; Ursa Major|Big Dipper; Leo",
+      "decoy": "Scorpio|Scorpius; Taurus; Aries",
+      "masked": "Gemini; Libra; Cygnus",
+      "cipher": "Andromeda; Perseus; Pegasus",
+      "phantom": "Draco; Lyra; Cepheus"
+    }
+  },
+  {
+    "id": "s-gas",
+    "theme": "science",
+    "text": "Name a gas in Earth's atmosphere or lab.",
+    "gem": "Xenon",
+    "fact": "A dense noble gas used in spacecraft ion thrusters and bright cinema lamps.",
+    "tiers": {
+      "common": "Oxygen; Nitrogen; Carbon Dioxide|CO2",
+      "decoy": "Hydrogen; Helium; Argon",
+      "masked": "Neon; Methane; Ozone",
+      "cipher": "Krypton; Radon; Ammonia",
+      "phantom": "Sulfur Hexafluoride; Nitrous Oxide; Chlorine"
+    }
+  },
+  {
+    "id": "s-metal",
+    "theme": "science",
+    "text": "Name a transition or precious metal.",
+    "gem": "Iridium",
+    "fact": "Extremely corrosion-resistant metal enriched in the asteroid impact layer.",
+    "tiers": {
+      "common": "Gold; Silver; Iron",
+      "decoy": "Copper; Titanium; Platinum",
+      "masked": "Nickel; Zinc; Cobalt",
+      "cipher": "Tungsten; Palladium; Rhodium",
+      "phantom": "Ruthenium; Niobium; Tantalum"
+    }
+  },
+  {
+    "id": "s-wave",
+    "theme": "science",
+    "text": "Name a band of the electromagnetic spectrum.",
+    "gem": "Terahertz",
+    "fact": "Sits between microwaves and infrared, used in non-ionizing security scanners.",
+    "tiers": {
+      "common": "Radio; Infrared; Ultraviolet|UV",
+      "decoy": "X-ray|X-rays; Gamma; Microwave",
+      "masked": "Visible Light; Near Infrared",
+      "cipher": "Far Infrared; Soft X-ray",
+      "phantom": "Submillimeter; Extreme UV"
+    }
+  },
+  {
+    "id": "s-dino",
+    "theme": "science",
+    "text": "Name a prehistoric dinosaur.",
+    "gem": "Therizinosaurus",
+    "fact": "A feathered herbivore with scythe-like claws over a meter long.",
+    "tiers": {
+      "common": "T-Rex|Tyrannosaurus; Triceratops; Velociraptor",
+      "decoy": "Stegosaurus; Brachiosaurus; Spinosaurus",
+      "masked": "Ankylosaurus; Allosaurus; Diplodocus",
+      "cipher": "Parasaurolophus; Iguanodon; Carnotaurus",
+      "phantom": "Deinonychus; Baryonyx; Pachycephalosaurus"
+    }
+  },
+  {
+    "id": "s-volcano",
+    "theme": "science",
+    "text": "Name a famous volcano.",
+    "gem": "Erebus",
+    "fact": "Earth's southernmost active volcano, holding a persistent lava lake in Antarctica.",
+    "tiers": {
+      "common": "Vesuvius|Mount Vesuvius; Fuji|Mount Fuji; Etna|Mount Etna",
+      "decoy": "Krakatoa; St. Helens|Mount St. Helens; Kilauea",
+      "masked": "Yellowstone; Stromboli; Popocatepetl",
+      "cipher": "Cotopaxi; Pinatubo; Mauna Loa",
+      "phantom": "Kilimanjaro; Rainier; Sakurajima"
+    }
   }
- }
 ]

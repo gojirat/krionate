@@ -10,13 +10,13 @@ import '../../core/matcher.dart';
 import '../../core/session.dart';
 import '../../core/tiers.dart';
 import '../../data/progress.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 import 'results_screen.dart';
 
-/// Fast-paced 60-second oxygen survival blitz mode.
-/// Rarer answers refill more oxygen (+2s Bubble up to +10s Gem).
+/// Fast-paced 60-second Overclock Blitz survival mode.
+/// Rarer answers recharge more CPU clock seconds (+2s Common up to +10s Apex).
 class SonarRushScreen extends StatefulWidget {
   final List<PromptItem> promptPool;
   final ProgressStore progress;
@@ -38,8 +38,8 @@ class SonarRushScreen extends StatefulWidget {
 }
 
 class _SonarRushScreenState extends State<SonarRushScreen> {
-  static const int _startingOxygen = 60;
-  static const int _maxOxygen = 75;
+  static const int _startingCharge = 60;
+  static const int _maxCharge = 75;
 
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
@@ -47,20 +47,20 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
   late final List<PromptItem> _deck;
 
   int _index = 0;
-  int _oxygen = _startingOxygen;
+  int _charge = _startingCharge;
   int _score = 0;
   int _combo = 0;
   int _bestCombo = 0;
   int _comboBonus = 0;
-  int _pingsLeft = 2;
+  int _tracesLeft = 2;
   bool _finished = false;
   bool _reviveUsed = false;
   bool _reviveReady = false;
 
   Timer? _timer;
-  SonarPingClue? _activeClue;
+  TraceClue? _activeClue;
   String? _feedbackText;
-  Color _feedbackColor = GlimmerColors.cyanBright;
+  Color _feedbackColor = VaultColors.emerald;
   final List<PromptOutcome> _outcomes = [];
 
   @override
@@ -88,18 +88,18 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _finished) return;
-      if (_oxygen > 1) {
-        setState(() => _oxygen -= 1);
-        if (_oxygen <= 8) {
+      if (_charge > 1) {
+        setState(() => _charge -= 1);
+        if (_charge <= 8) {
           widget.audio.play('audio/tick.wav');
         }
       } else {
-        _onOxygenDepleted();
+        _onClockDepleted();
       }
     });
   }
 
-  int _oxygenGainForTier(Tier tier) => switch (tier) {
+  int _chargeGainForTier(Tier tier) => switch (tier) {
         Tier.bubble => 2,
         Tier.herring => 3,
         Tier.shoal => 4,
@@ -126,7 +126,7 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
         if (_combo > _bestCombo) _bestCombo = _combo;
         final bonus = _combo >= 3 ? 10 : (_combo == 2 ? 5 : 0);
         _comboBonus += bonus;
-        final airGain = _oxygenGainForTier(entry.tier);
+        final timeGain = _chargeGainForTier(entry.tier);
 
         _outcomes.add(
           PromptOutcome(
@@ -138,12 +138,12 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
         _controller.clear();
         setState(() {
           _score += entry.tier.points + bonus;
-          _oxygen = (_oxygen + airGain).clamp(0, _maxOxygen);
+          _charge = (_charge + timeGain).clamp(0, _maxCharge);
           _index += 1;
           _activeClue = null;
           _feedbackText = wasFuzzy
-              ? '"${entry.display}" • +${entry.tier.points} pts & +${airGain}s O₂!'
-              : '${entry.tier.label}! +${entry.tier.points} pts & +${airGain}s O₂!';
+              ? '"${entry.display}" • +${entry.tier.points} pts & +${timeGain}s!'
+              : '${entry.tier.label}! +${entry.tier.points} pts & +${timeGain}s!';
           _feedbackColor = entry.tier.color;
         });
 
@@ -152,7 +152,7 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
         widget.audio.hapticLight();
         setState(() {
           _feedbackText = 'Almost! Check spelling.';
-          _feedbackColor = GlimmerColors.gold;
+          _feedbackColor = VaultColors.gold;
         });
 
       case MatchMiss():
@@ -161,8 +161,8 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
         _controller.clear();
         setState(() {
           _combo = 0;
-          _feedbackText = 'Miss — try another or Skip (-3s O₂)';
-          _feedbackColor = GlimmerColors.coral;
+          _feedbackText = 'Miss — try another or Skip (-3s)';
+          _feedbackColor = VaultColors.coral;
         });
     }
   }
@@ -172,41 +172,41 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
     widget.audio.play('audio/tap.wav');
     _outcomes.add(PromptOutcome(prompt: _prompt, timedOut: false));
     _controller.clear();
-    final nextAir = (_oxygen - 3).clamp(0, _maxOxygen);
-    if (nextAir <= 0) {
-      _onOxygenDepleted();
+    final nextCharge = (_charge - 3).clamp(0, _maxCharge);
+    if (nextCharge <= 0) {
+      _onClockDepleted();
       return;
     }
     setState(() {
-      _oxygen = nextAir;
+      _charge = nextCharge;
       _combo = 0;
       _index += 1;
       _activeClue = null;
-      _feedbackText = 'Skipped (-3s O₂)';
-      _feedbackColor = GlimmerColors.sky;
+      _feedbackText = 'Skipped (-3s)';
+      _feedbackColor = VaultColors.slateLight;
     });
   }
 
-  void _usePing() {
-    if (_finished || _pingsLeft <= 0) return;
+  void _useTrace() {
+    if (_finished || _tracesLeft <= 0) return;
     widget.audio.play('audio/bubble.wav');
     setState(() {
-      _pingsLeft -= 1;
-      _activeClue = SonarHintEngine.generate(
+      _tracesLeft -= 1;
+      _activeClue = TraceHintEngine.generate(
         _prompt,
         revealLastLetter: _activeClue != null,
       );
     });
   }
 
-  Future<void> _onOxygenDepleted() async {
+  Future<void> _onClockDepleted() async {
     _timer?.cancel();
     widget.audio.play('audio/timeout.wav');
     widget.audio.hapticMedium();
     final canRevive = !_reviveUsed && await widget.ads.isRewardedReady();
     if (!mounted) return;
     setState(() {
-      _oxygen = 0;
+      _charge = 0;
       _finished = true;
       _reviveReady = canRevive;
     });
@@ -220,9 +220,9 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
           _reviveUsed = true;
           _reviveReady = false;
           _finished = false;
-          _oxygen = 15;
-          _feedbackText = '+15s Emergency Oxygen!';
-          _feedbackColor = GlimmerColors.cyanBright;
+          _charge = 15;
+          _feedbackText = '+15s Emergency Charge!';
+          _feedbackColor = VaultColors.emerald;
         });
         _startClock();
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -234,19 +234,19 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
 
   Future<void> _finishAndShowResults() async {
     widget.audio.play('audio/results.wav');
-    final beforeIds = ReefDiscovery.catalog
+    final beforeIds = VaultRelic.catalog
         .where((d) => d.isUnlocked(widget.progress))
         .map((d) => d.id)
         .toSet();
 
     final hits = _outcomes.where((o) => o.isHit).length;
-    await widget.progress.recordSonarRush(
+    await widget.progress.recordOverclockRush(
       score: _score,
       hits: hits,
       outcomes: _outcomes,
     );
 
-    final newDiscoveries = ReefDiscovery.catalog
+    final newRelics = VaultRelic.catalog
         .where(
           (d) => !beforeIds.contains(d.id) && d.isUnlocked(widget.progress),
         )
@@ -254,8 +254,8 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
 
     final summary = DiveSummary(
       mode: DiveMode.sonarRush,
-      setId: 'sonar_rush',
-      title: 'Sonar Rush Blitz',
+      setId: 'overclock_blitz',
+      title: 'Overclock Blitz',
       totalScore: _score,
       maxScore: max(_score, 500),
       comboBonus: _comboBonus,
@@ -272,9 +272,9 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
       MaterialPageRoute(
         builder: (_) => ResultsScreen(
           summary: summary,
-          totalDivesCompleted: widget.progress.totalDivesCompleted,
+          totalRunsCompleted: widget.progress.totalRunsCompleted,
           reviews: widget.reviews,
-          newDiscoveries: newDiscoveries,
+          newRelics: newRelics,
         ),
       ),
     );
@@ -282,12 +282,12 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final depth = _score * 10;
-    final fraction = (_oxygen / _maxOxygen).clamp(0.0, 1.0);
+    final blocks = _score * 10;
+    final fraction = (_charge / _maxCharge).clamp(0.0, 1.0);
 
     return Scaffold(
-      body: OceanScene(
-        depthMeters: depth,
+      body: VaultScene(
+        blocks: blocks,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
@@ -301,15 +301,15 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.close_rounded),
                     ),
-                    const GlowPill(
-                      icon: Icons.bolt_rounded,
-                      label: 'SONAR RUSH',
-                      color: GlimmerColors.coral,
+                    const SignalPill(
+                      icon: Icons.electric_bolt_rounded,
+                      label: 'OVERCLOCK BLITZ',
+                      color: VaultColors.coral,
                     ),
                     const Spacer(),
-                    GlowPill(
+                    SignalPill(
                       label: '$_score pts',
-                      color: GlimmerColors.gold,
+                      color: VaultColors.gold,
                     ),
                   ],
                 ),
@@ -320,11 +320,9 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                     value: fraction,
                     minHeight: 12,
                     backgroundColor:
-                        GlimmerColors.abyss.withValues(alpha: 0.72),
+                        VaultColors.voidBg.withValues(alpha: 0.78),
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      _oxygen <= 10
-                          ? GlimmerColors.coral
-                          : GlimmerColors.cyanBright,
+                      _charge <= 10 ? VaultColors.coral : VaultColors.emerald,
                     ),
                   ),
                 ),
@@ -333,19 +331,18 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '$_oxygen s O₂ tank',
+                      '$_charge s CPU charge',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: _oxygen <= 10
-                            ? GlimmerColors.coral
-                            : GlimmerColors.foam,
+                        color:
+                            _charge <= 10 ? VaultColors.coral : VaultColors.mint,
                       ),
                     ),
                     Text(
-                      '${_outcomes.where((o) => o.isHit).length} hits • $depth m',
+                      '${_outcomes.where((o) => o.isHit).length} hits • $blocks blk',
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: GlimmerColors.sky,
+                        color: VaultColors.slateLight,
                       ),
                     ),
                   ],
@@ -354,32 +351,32 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                 Expanded(
                   child: SingleChildScrollView(
                     child: _finished
-                        ? AbyssGlassCard(
+                        ? VaultGlassCard(
                             elevatedGlow: true,
-                            accentColor: GlimmerColors.coral,
+                            accentColor: VaultColors.coral,
                             padding: const EdgeInsets.all(20),
                             child: Column(
                               children: [
-                                const SonarHalo(
+                                const CipherHalo(
                                   size: 106,
-                                  color: GlimmerColors.coral,
-                                  child: AppIconMedallion(
+                                  color: VaultColors.coral,
+                                  child: VaultEmblem(
                                     size: 78,
-                                    borderColor: GlimmerColors.coral,
+                                    borderColor: VaultColors.coral,
                                   ),
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
-                                  'Oxygen Tank Empty!',
+                                  'CPU Charge Depleted!',
                                   style:
                                       Theme.of(context).textTheme.headlineSmall,
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
-                                  'You reached $depth m ($_score pts) with ${_outcomes.where((o) => o.isHit).length} answers.',
+                                  'Decrypted $blocks blk ($_score pts) with ${_outcomes.where((o) => o.isHit).length} keys.',
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                    color: GlimmerColors.sky,
+                                    color: VaultColors.slateLight,
                                   ),
                                 ),
                                 const SizedBox(height: 18),
@@ -392,7 +389,7 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                                         Icons.play_circle_outline_rounded,
                                       ),
                                       label: const Text(
-                                        'Watch Ad for +15s Emergency O₂',
+                                        'Watch Ad for +15s Emergency Charge',
                                       ),
                                     ),
                                   ),
@@ -402,7 +399,7 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                                   width: double.infinity,
                                   child: ElevatedButton(
                                     onPressed: _finishAndShowResults,
-                                    child: const Text('See Blitz Results'),
+                                    child: const Text('See Blitz Summary'),
                                   ),
                                 ),
                               ],
@@ -412,25 +409,25 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               const Center(
-                                child: SonarHalo(
+                                child: CipherHalo(
                                   size: 98,
-                                  color: GlimmerColors.coral,
-                                  child: AppIconMedallion(
+                                  color: VaultColors.coral,
+                                  child: VaultEmblem(
                                     size: 72,
-                                    borderColor: GlimmerColors.coral,
+                                    borderColor: VaultColors.coral,
                                   ),
                                 ),
                               ),
                               const SizedBox(height: 10),
-                              AbyssGlassCard(
+                              VaultGlassCard(
                                 elevatedGlow: true,
-                                accentColor: GlimmerColors.coral,
+                                accentColor: VaultColors.coral,
                                 padding: const EdgeInsets.all(18),
                                 child: Column(
                                   children: [
-                                    GlowPill(
+                                    SignalPill(
                                       label: _prompt.theme.toUpperCase(),
-                                      color: GlimmerColors.coral,
+                                      color: VaultColors.coral,
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
@@ -445,17 +442,17 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                               ),
                               if (_activeClue != null) ...[
                                 const SizedBox(height: 10),
-                                AbyssGlassCard(
+                                VaultGlassCard(
                                   accentColor: _activeClue!.targetTier.color,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 14,
                                     vertical: 10,
                                   ),
                                   child: Text(
-                                    'Ping: ${_activeClue!.summary}',
+                                    'Trace: ${_activeClue!.summary}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w800,
-                                      color: GlimmerColors.ice,
+                                      color: VaultColors.ice,
                                     ),
                                   ),
                                 ),
@@ -480,21 +477,21 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                                 textInputAction: TextInputAction.send,
                                 onSubmitted: (_) => _submit(),
                                 decoration: InputDecoration(
-                                  hintText: 'Type fast — rare hits add more O₂…',
+                                  hintText: 'Decode fast — rare hits add time…',
                                   filled: true,
-                                  fillColor: GlimmerColors.abyss
-                                      .withValues(alpha: 0.85),
+                                  fillColor: VaultColors.voidBg
+                                      .withValues(alpha: 0.88),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(18),
                                     borderSide: const BorderSide(
-                                      color: GlimmerColors.coral,
+                                      color: VaultColors.coral,
                                     ),
                                   ),
                                   suffixIcon: IconButton(
                                     onPressed: _submit,
                                     icon: const Icon(
                                       Icons.send_rounded,
-                                      color: GlimmerColors.cyanBright,
+                                      color: VaultColors.emerald,
                                     ),
                                   ),
                                 ),
@@ -507,10 +504,10 @@ class _SonarRushScreenState extends State<SonarRushScreen> {
                                     child: const Text('Skip (-3s)'),
                                   ),
                                   const SizedBox(width: 8),
-                                  if (_pingsLeft > 0) ...[
+                                  if (_tracesLeft > 0) ...[
                                     OutlinedButton(
-                                      onPressed: _usePing,
-                                      child: Text('Ping ($_pingsLeft)'),
+                                      onPressed: _useTrace,
+                                      child: Text('Trace ($_tracesLeft)'),
                                     ),
                                     const SizedBox(width: 8),
                                   ],

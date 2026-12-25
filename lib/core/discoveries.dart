@@ -4,67 +4,67 @@ import '../ui/theme.dart';
 import 'content.dart';
 import 'tiers.dart';
 
-class DiverRank {
+class CipherRank {
   final String title;
   final int minXp;
   final Color color;
   final IconData icon;
 
-  const DiverRank({
+  const CipherRank({
     required this.title,
     required this.minXp,
     required this.color,
     required this.icon,
   });
 
-  static const List<DiverRank> all = [
-    DiverRank(
-      title: 'Surface Scout',
+  static const List<CipherRank> all = [
+    CipherRank(
+      title: 'Signal Rookie',
       minXp: 0,
-      color: GlimmerColors.cyanBright,
-      icon: Icons.sailing_rounded,
+      color: VaultColors.emerald,
+      icon: Icons.sensors_rounded,
     ),
-    DiverRank(
-      title: 'Sunlit Snorkeler',
+    CipherRank(
+      title: 'Packet Runner',
       minXp: 500,
-      color: GlimmerColors.foam,
-      icon: Icons.waves_rounded,
+      color: VaultColors.cyanPulse,
+      icon: Icons.bolt_rounded,
     ),
-    DiverRank(
-      title: 'Coral Navigator',
+    CipherRank(
+      title: 'Firewall Breaker',
       minXp: 1500,
-      color: GlimmerColors.coral,
-      icon: Icons.explore_rounded,
+      color: VaultColors.coral,
+      icon: Icons.shield_rounded,
     ),
-    DiverRank(
-      title: 'Twilight Explorer',
+    CipherRank(
+      title: 'Cipher Architect',
       minXp: 3500,
-      color: GlimmerColors.violet,
-      icon: Icons.radar_rounded,
+      color: VaultColors.violet,
+      icon: Icons.memory_rounded,
     ),
-    DiverRank(
-      title: 'Midnight Voyager',
+    CipherRank(
+      title: 'Phantom Ghost',
       minXp: 7000,
-      color: GlimmerColors.magenta,
-      icon: Icons.nights_stay_rounded,
+      color: VaultColors.magenta,
+      icon: Icons.auto_fix_high_rounded,
     ),
-    DiverRank(
-      title: 'Abyssal Legend',
+    CipherRank(
+      title: 'Apex Mastermind',
       minXp: 12000,
-      color: GlimmerColors.gold,
-      icon: Icons.diamond_rounded,
+      color: VaultColors.gold,
+      icon: Icons.vpn_key_rounded,
     ),
   ];
 
-  static DiverRank forXp(int xp) {
-    DiverRank current = all.first;
+  static CipherRank forXp(int xp) {
+    CipherRank current = all.first;
     for (final rank in all) {
       if (xp >= rank.minXp) current = rank;
     }
     return current;
   }
 
-  static DiverRank? nextForXp(int xp) {
+  static CipherRank? nextForXp(int xp) {
     for (final rank in all) {
       if (xp < rank.minXp) return rank;
     }
@@ -72,146 +72,146 @@ class DiverRank {
   }
 }
 
-class ReefDiscovery {
+class VaultRelic {
   final String id;
   final String name;
   final String zoneLabel;
   final String lore;
   final String requirementText;
-  final String asset;
+  final IconData icon;
   final Color accentColor;
   final bool Function(ProgressStore progress) isUnlocked;
 
-  const ReefDiscovery({
+  const VaultRelic({
     required this.id,
     required this.name,
     required this.zoneLabel,
     required this.lore,
     required this.requirementText,
-    required this.asset,
+    required this.icon,
     required this.accentColor,
     required this.isUnlocked,
   });
 
-  static final List<ReefDiscovery> catalog = [
-    ReefDiscovery(
-      id: 'clownfish',
-      name: 'Coral Clownfish',
-      zoneLabel: 'Sunlit Zone',
-      lore: 'Darting between anemones, it greets every diver on their first plunge.',
-      requirementText: 'Complete 1 dive',
-      asset: 'assets/art/creatures/fish_clown.png',
-      accentColor: GlimmerColors.amber,
-      isUnlocked: (p) => p.totalDivesCompleted >= 1 || p.bestRushScore > 0,
+  static final List<VaultRelic> catalog = [
+    VaultRelic(
+      id: 'pulse_chip',
+      name: 'Pulse Keychip',
+      zoneLabel: 'Sector 01 • Outer Grid',
+      lore: 'A starter relay chip issued on your first completed run.',
+      requirementText: 'Complete 1 run',
+      icon: Icons.developer_board_rounded,
+      accentColor: VaultColors.emerald,
+      isUnlocked: (p) => p.totalRunsCompleted >= 1 || p.bestRushScore > 0,
     ),
-    ReefDiscovery(
-      id: 'turtle',
-      name: 'Sunlit Sea Turtle',
-      zoneLabel: 'Reef Zone • 1,000 m',
-      lore: 'Glides effortlessly through calm currents using magnetic ocean maps.',
-      requirementText: 'Reach 1,000 m in any dive',
-      asset: 'assets/art/creatures/turtle.png',
-      accentColor: GlimmerColors.cyanBright,
-      isUnlocked: (p) => p.deepestMeters >= 1000,
+    VaultRelic(
+      id: 'firewall_shard',
+      name: 'Firewall Shard',
+      zoneLabel: 'Sector 02 • 1,000 blk',
+      lore: 'Crystallized code broken off the second perimeter gate.',
+      requirementText: 'Reach 1,000 blk in any run',
+      icon: Icons.shield_moon_rounded,
+      accentColor: VaultColors.cyanPulse,
+      isUnlocked: (p) => p.deepestBlocks >= 1000,
     ),
-    ReefDiscovery(
-      id: 'angelfish',
-      name: 'Gilded Angelfish',
-      zoneLabel: 'Reef Zone',
-      lore: 'Drawn to rare trivia answers that sparkle beyond common guesses.',
-      requirementText: 'Land 3 Pearl, Abyssal, or Gem answers',
-      asset: 'assets/art/creatures/fish_angel.png',
-      accentColor: GlimmerColors.gold,
+    VaultRelic(
+      id: 'cipher_lens',
+      name: 'Cipher Prism',
+      zoneLabel: 'Rare Signal',
+      lore: 'Bends common guesses aside to spotlight obscure answers.',
+      requirementText: 'Land 3 Cipher, Phantom, or Apex answers',
+      icon: Icons.filter_tilt_shift_rounded,
+      accentColor: VaultColors.gold,
       isUnlocked: (p) => p.rareHitsCount >= 3,
     ),
-    ReefDiscovery(
-      id: 'pink_jelly',
-      name: 'Prism Jellyfish',
-      zoneLabel: 'Twilight Zone • 2,000 m',
-      lore: 'Pulses with soft neon light where sunlight begins to fade.',
-      requirementText: 'Reach 2,000 m in any dive',
-      asset: 'assets/art/creatures/jelly_pink.png',
-      accentColor: GlimmerColors.magenta,
-      isUnlocked: (p) => p.deepestMeters >= 2000,
+    VaultRelic(
+      id: 'subnet_node',
+      name: 'Subnet Core',
+      zoneLabel: 'Sector 03 • 2,000 blk',
+      lore: 'Hums with encrypted packets buried deep below the grid.',
+      requirementText: 'Reach 2,000 blk in any run',
+      icon: Icons.hub_rounded,
+      accentColor: VaultColors.violet,
+      isUnlocked: (p) => p.deepestBlocks >= 2000,
     ),
-    ReefDiscovery(
-      id: 'shell_relic',
-      name: 'Whispering Conch',
-      zoneLabel: 'Daily Current',
-      lore: 'Carries echoes of consecutive daily expeditions across the tide.',
-      requirementText: 'Reach a 2-day Daily Dive streak',
-      asset: 'assets/art/decor/shell_a.png',
-      accentColor: GlimmerColors.foam,
+    VaultRelic(
+      id: 'streak_beacon',
+      name: 'Echo Beacon',
+      zoneLabel: 'Daily Signal',
+      lore: 'Stays lit for runners who check in on consecutive days.',
+      requirementText: 'Reach a 2-day Daily Vault streak',
+      icon: Icons.wifi_tethering_rounded,
+      accentColor: VaultColors.mint,
       isUnlocked: (p) => p.bestStreak >= 2,
     ),
-    ReefDiscovery(
-      id: 'manta',
-      name: 'Phantom Manta',
-      zoneLabel: 'Twilight Zone • 3,000 m',
-      lore: 'Sweeps silently over abyssal canyons in search of obscure knowledge.',
-      requirementText: 'Reach 3,000 m in any dive',
-      asset: 'assets/art/creatures/manta.png',
-      accentColor: GlimmerColors.sky,
-      isUnlocked: (p) => p.deepestMeters >= 3000,
+    VaultRelic(
+      id: 'relay_ring',
+      name: 'Relay Gyroscope',
+      zoneLabel: 'Sector 04 • 3,000 blk',
+      lore: 'Stabilizes high-pressure decoding runs in the core relay.',
+      requirementText: 'Reach 3,000 blk in any run',
+      icon: Icons.radar_rounded,
+      accentColor: VaultColors.cyanPulse,
+      isUnlocked: (p) => p.deepestBlocks >= 3000,
     ),
-    ReefDiscovery(
-      id: 'rush_shark',
-      name: 'Jetstream Shark',
-      zoneLabel: 'Sonar Rush Blitz',
-      lore: 'Only appears to divers who thrive under rapid-fire oxygen pressure.',
-      requirementText: 'Score 200+ pts in Sonar Rush',
-      asset: 'assets/art/creatures/shark.png',
-      accentColor: GlimmerColors.coral,
+    VaultRelic(
+      id: 'overclock_cell',
+      name: 'Overclock Cell',
+      zoneLabel: 'Overclock Blitz',
+      lore: 'High-discharge battery awarded for rapid-fire mastery.',
+      requirementText: 'Score 200+ pts in Overclock Blitz',
+      icon: Icons.electric_bolt_rounded,
+      accentColor: VaultColors.coral,
       isUnlocked: (p) => p.bestRushScore >= 200,
     ),
-    ReefDiscovery(
-      id: 'crystal',
-      name: 'Abyssal Gem Crystal',
-      zoneLabel: 'Gem Rarity',
-      lore: 'Crystallizes whenever Pip uncovers the rarest possible Gem answer.',
-      requirementText: 'Discover your first Gem (+100 pts)',
-      asset: 'assets/art/decor/crystal.png',
-      accentColor: GlimmerColors.gold,
-      isUnlocked: (p) => p.totalGemsAllModes >= 1,
+    VaultRelic(
+      id: 'apex_key',
+      name: 'Apex Master Key',
+      zoneLabel: 'Apex Rarity',
+      lore: 'Forged when you uncover your very first 100-point Apex Key.',
+      requirementText: 'Unlock your first Apex Key (+100 pts)',
+      icon: Icons.vpn_key_rounded,
+      accentColor: VaultColors.gold,
+      isUnlocked: (p) => p.totalApexAllModes >= 1,
     ),
-    ReefDiscovery(
-      id: 'violet_jelly',
-      name: 'Midnight Medusa',
-      zoneLabel: 'Midnight Zone • 4,000 m',
-      lore: 'Its violet tendrils illuminate sunken trivia vaults four kilometers down.',
-      requirementText: 'Reach 4,000 m in any dive',
-      asset: 'assets/art/creatures/jelly_violet.png',
-      accentColor: GlimmerColors.violet,
-      isUnlocked: (p) => p.deepestMeters >= 4000,
+    VaultRelic(
+      id: 'phantom_drive',
+      name: 'Phantom Drive',
+      zoneLabel: 'Sector 05 • 4,000 blk',
+      lore: 'Stores unindexed knowledge pulled from black-box vaults.',
+      requirementText: 'Reach 4,000 blk in any run',
+      icon: Icons.sd_storage_rounded,
+      accentColor: VaultColors.magenta,
+      isUnlocked: (p) => p.deepestBlocks >= 4000,
     ),
-    ReefDiscovery(
-      id: 'sunken_ruins',
-      name: 'Sunken Archway',
-      zoneLabel: 'Atlas Explorer',
-      lore: 'Ancient reef pillars carved by scholars who mastered many themes.',
-      requirementText: 'Complete 5 different dive sets',
-      asset: 'assets/art/decor/ruins.png',
-      accentColor: GlimmerColors.cyanBright,
-      isUnlocked: (p) => p.totalDivesCompleted >= 5,
+    VaultRelic(
+      id: 'archive_compass',
+      name: 'Archive Compass',
+      zoneLabel: 'Sector Explorer',
+      lore: 'Maps connections across every branch of the Vault Atlas.',
+      requirementText: 'Complete 5 different vault sets',
+      icon: Icons.explore_rounded,
+      accentColor: VaultColors.emerald,
+      isUnlocked: (p) => p.totalRunsCompleted >= 5,
     ),
-    ReefDiscovery(
-      id: 'treasure_chest',
-      name: 'Trench Treasure Chest',
-      zoneLabel: 'Abyssal Zone • 5,000 m',
-      lore: 'A legendary vault unlocked only by the deepest word-trivia divers.',
-      requirementText: 'Reach 5,000 m in any dive',
-      asset: 'assets/art/decor/treasure_chest.png',
-      accentColor: GlimmerColors.gold,
-      isUnlocked: (p) => p.deepestMeters >= 5000,
+    VaultRelic(
+      id: 'blackbox_cube',
+      name: 'Obsidian Cube',
+      zoneLabel: 'Sector 06 • 5,000 blk',
+      lore: 'An ultra-rare relic reserved for top-clearance runners.',
+      requirementText: 'Reach 5,000 blk in any run',
+      icon: Icons.view_in_ar_rounded,
+      accentColor: VaultColors.gold,
+      isUnlocked: (p) => p.deepestBlocks >= 5000,
     ),
-    ReefDiscovery(
-      id: 'sunken_anchor',
-      name: 'Captain\'s Anchor',
-      zoneLabel: 'Veteran Diver',
-      lore: 'Forged for divers who return to the deep day after day.',
-      requirementText: 'Reach a 7-day Daily Dive streak',
-      asset: 'assets/art/decor/anchor.png',
-      accentColor: GlimmerColors.amber,
+    VaultRelic(
+      id: 'chrono_anchor',
+      name: 'Chrono Token',
+      zoneLabel: 'Veteran Runner',
+      lore: 'Awarded to dedicated players holding a full-week streak.',
+      requirementText: 'Reach a 7-day Daily Vault streak',
+      icon: Icons.verified_rounded,
+      accentColor: VaultColors.amber,
       isUnlocked: (p) => p.bestStreak >= 7,
     ),
   ];
@@ -220,13 +220,13 @@ class ReefDiscovery {
       catalog.where((d) => d.isUnlocked(progress)).length;
 }
 
-class SonarPingClue {
+class TraceClue {
   final Tier targetTier;
   final String maskedPattern;
   final int letterCount;
   final int wordCount;
 
-  const SonarPingClue({
+  const TraceClue({
     required this.targetTier,
     required this.maskedPattern,
     required this.letterCount,
@@ -237,10 +237,10 @@ class SonarPingClue {
       '${targetTier.label} (+${targetTier.points} pts) • $maskedPattern ($letterCount letters${wordCount > 1 ? ', $wordCount words' : ''})';
 }
 
-/// Generates non-spoiler Sonar Ping clues for rare answers in a prompt.
-class SonarHintEngine {
-  static SonarPingClue generate(PromptItem prompt, {bool revealLastLetter = false}) {
-    final target = _pickTarget(prompt, preferGem: revealLastLetter);
+/// Generates non-spoiler Signal Trace clues for rare answers in a prompt.
+class TraceHintEngine {
+  static TraceClue generate(PromptItem prompt, {bool revealLastLetter = false}) {
+    final target = _pickTarget(prompt, preferApex: revealLastLetter);
     final display = target.display.trim();
     final words = display.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     final letterCount = display.replaceAll(RegExp(r'[^A-Za-z0-9]'), '').length;
@@ -266,7 +266,7 @@ class SonarHintEngine {
       return buffer.toString();
     }).join('   ');
 
-    return SonarPingClue(
+    return TraceClue(
       targetTier: target.tier,
       maskedPattern: maskedWords,
       letterCount: letterCount,
@@ -274,8 +274,8 @@ class SonarHintEngine {
     );
   }
 
-  static AnswerEntry _pickTarget(PromptItem prompt, {required bool preferGem}) {
-    if (preferGem) return prompt.gem;
+  static AnswerEntry _pickTarget(PromptItem prompt, {required bool preferApex}) {
+    if (preferApex) return prompt.gem;
     for (final tier in const [Tier.abyssal, Tier.pearl, Tier.shoal]) {
       final list = prompt.tiers[tier];
       if (list != null && list.isNotEmpty) {

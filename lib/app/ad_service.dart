@@ -14,7 +14,7 @@ class AdService extends ChangeNotifier {
       'ae213753-667a-44a7-a76b-61a7a00835d0';
   static const String appOpenAdUnitId = 'fa3d7721-bb00-4012-837e-cf0d5608269e';
 
-  static const MethodChannel _attChannel = MethodChannel('krakion/att');
+  static const MethodChannel _attChannel = MethodChannel('vaultkey/att');
   static const Duration _interstitialMinInterval = Duration(seconds: 45);
 
   bool _initialized = false;

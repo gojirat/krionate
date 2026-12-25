@@ -1,6 +1,6 @@
 {
-    "name": "glimmer_deep",
-    "short_name": "glimmer_deep",
+    "name": "VaultKey: Daily Word Trivia",
+    "short_name": "VaultKey",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

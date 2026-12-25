@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/content.dart';
 import '../../core/tiers.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 
 class AnswersScreen extends StatelessWidget {
   final PromptItem prompt;
@@ -26,8 +26,8 @@ class AnswersScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      body: OceanScene(
-        depthMeters: 2400,
+      body: VaultScene(
+        blocks: 2600,
         child: SafeArea(
           child: Column(
             children: [
@@ -50,7 +50,7 @@ class AnswersScreen extends StatelessWidget {
                               fontSize: 11,
                               letterSpacing: 1.2,
                               fontWeight: FontWeight.w800,
-                              color: GlimmerColors.cyanBright,
+                              color: VaultColors.emerald,
                             ),
                           ),
                           Text(
@@ -68,14 +68,14 @@ class AnswersScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                   children: [
                     if (userAnswer != null && userAnswer!.isNotEmpty) ...[
-                      AbyssGlassCard(
-                        accentColor: GlimmerColors.cyanBright,
+                      VaultGlassCard(
+                        accentColor: VaultColors.emerald,
                         padding: const EdgeInsets.all(14),
                         child: Row(
                           children: [
                             const Icon(
                               Icons.person_rounded,
-                              color: GlimmerColors.cyanBright,
+                              color: VaultColors.emerald,
                             ),
                             const SizedBox(width: 10),
                             Expanded(
@@ -131,7 +131,7 @@ class _TierSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: AbyssGlassCard(
+      child: VaultGlassCard(
         accentColor: tier.color,
         elevatedGlow: elevated,
         padding: const EdgeInsets.all(14),
@@ -140,12 +140,7 @@ class _TierSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(
-                  tier.chipAsset,
-                  width: 28,
-                  height: 28,
-                  filterQuality: FilterQuality.none,
-                ),
+                TierBadgeIcon(tier: tier, size: 30),
                 const SizedBox(width: 10),
                 Text(
                   tier.label,
@@ -154,7 +149,7 @@ class _TierSection extends StatelessWidget {
                       ),
                 ),
                 const Spacer(),
-                GlowPill(
+                SignalPill(
                   label: '+${tier.points} pts',
                   color: tier.color,
                 ),
@@ -166,7 +161,7 @@ class _TierSection extends StatelessWidget {
                 subtitle!,
                 style: const TextStyle(
                   fontSize: 13,
-                  color: GlimmerColors.sky,
+                  color: VaultColors.slateLight,
                 ),
               ),
             ],

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   static const String contactEmail = 'admin@one-nation.co.uk';
@@ -12,15 +12,15 @@ class PrivacyPolicyScreen extends StatelessWidget {
   static const _sections = [
     (
       '1. Overview',
-      'Krakion: Daily Word Trivia (dive.krion) does not require accounts or sign-in, and we do not operate backend servers that collect personal information. All gameplay progress stays locally on your device. To keep the app free, we show ads via the Wortise SDK and its mediated ad partners.',
+      'VaultKey: Daily Word Trivia (dive.krion) does not require accounts or sign-in, and we do not operate backend servers that collect personal information. All gameplay progress stays locally on your device. To keep the app free, we show ads via the Wortise SDK and its mediated ad partners.',
     ),
     (
       '2. Local On-Device Storage',
-      'Your Daily Dive records, streaks, Endless & Theme best scores, Sonar Rush scores, Diver Rank XP, Reef Discoveries, Krill Aura selection, and sound/haptics settings are stored strictly on your device. You can erase everything at any time in Settings → Reset Local Progress or by uninstalling the app.',
+      'Your Daily Vault records, streaks, Endless & Sector best scores, Overclock Blitz scores, Clearance Rank XP, Vault Relics, emblem selection, and sound/haptics settings are stored strictly on your device. You can erase everything at any time in Settings → Reset Local Progress or by uninstalling the app.',
     ),
     (
       '3. Advertising & Mediated Partners',
-      'We use the Wortise SDK to display Banner, Interstitial, Rewarded Video (opt-in unlocks, extra oxygen, and extra Sonar Pings), and App Open ads. Subject to your consent choices, Wortise and its mediated networks (Google AdMob/UMP, Meta Audience Network, BidMachine, DT Exchange/Fyber, InMobi, Pangle, Unity Ads, and Liftoff/Vungle) may process device metadata, approximate IP-based location, ad interaction diagnostics, and advertising identifiers (IDFA only if authorized via Apple ATT).',
+      'We use the Wortise SDK to display Banner, Interstitial, Rewarded Video (opt-in unlocks, extra time, and extra Signal Traces), and App Open ads. Subject to your consent choices, Wortise and its mediated networks (Google AdMob/UMP, Meta Audience Network, BidMachine, DT Exchange/Fyber, InMobi, Pangle, Unity Ads, and Liftoff/Vungle) may process device metadata, approximate IP-based location, ad interaction diagnostics, and advertising identifiers (IDFA only if authorized via Apple ATT).',
     ),
     (
       '4. Your Privacy & Consent Choices',
@@ -28,11 +28,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
     ),
     (
       '5. App Store Ratings & No In-App Purchases',
-      'Rating prompts use Apple\'s native SKStoreReviewController directly; we do not collect personal data from reviews. Krakion does not offer in-app purchases or subscriptions and collects no payment information.',
+      'Rating prompts use Apple\'s native SKStoreReviewController directly; we do not collect personal data from reviews. VaultKey does not offer in-app purchases or subscriptions and collects no payment information.',
     ),
     (
       '6. Children\'s Privacy',
-      'Krakion is designed for a general audience and is not directed to children under 13 (or the minimum digital consent age in your region). We do not knowingly collect personal data from children.',
+      'VaultKey is designed for a general audience and is not directed to children under 13 (or the minimum digital consent age in your region). We do not knowingly collect personal data from children.',
     ),
     (
       '7. Contact Us',
@@ -43,8 +43,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OceanScene(
-        depthMeters: 1200,
+      body: VaultScene(
+        blocks: 1600,
         child: SafeArea(
           child: Column(
             children: [
@@ -66,10 +66,10 @@ class PrivacyPolicyScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const Text(
-                            'Effective December 6, 2026 • dive.krion',
+                            'Effective December 25, 2026 • dive.krion',
                             style: TextStyle(
                               fontSize: 12,
-                              color: GlimmerColors.sky,
+                              color: VaultColors.slateLight,
                             ),
                           ),
                         ],
@@ -85,7 +85,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     for (final section in _sections)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
-                        child: AbyssGlassCard(
+                        child: VaultGlassCard(
                           padding: const EdgeInsets.all(16),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +95,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium
-                                    ?.copyWith(color: GlimmerColors.cyanBright),
+                                    ?.copyWith(color: VaultColors.emerald),
                               ),
                               const SizedBox(height: 6),
                               Text(
@@ -103,7 +103,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 13.5,
                                   height: 1.5,
-                                  color: GlimmerColors.ice,
+                                  color: VaultColors.ice,
                                 ),
                               ),
                             ],

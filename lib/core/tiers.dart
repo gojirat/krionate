@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../ui/theme.dart';
 
 enum Tier {
   bubble,
@@ -9,12 +10,12 @@ enum Tier {
   gem;
 
   String get label => switch (this) {
-        Tier.bubble => 'Bubble',
-        Tier.herring => 'Red Herring',
-        Tier.shoal => 'Shoal',
-        Tier.pearl => 'Pearl',
-        Tier.abyssal => 'Abyssal',
-        Tier.gem => 'Gem',
+        Tier.bubble => 'Common',
+        Tier.herring => 'Decoy',
+        Tier.shoal => 'Masked',
+        Tier.pearl => 'Cipher',
+        Tier.abyssal => 'Phantom',
+        Tier.gem => 'Apex Key',
       };
 
   int get points => switch (this) {
@@ -26,24 +27,15 @@ enum Tier {
         Tier.gem => 100,
       };
 
-  int get depthMeters => points * 10;
+  int get blocks => points * 10;
 
-  String get badgeAsset => switch (this) {
-        Tier.bubble => 'assets/art/tiers/badge_t1_10.png',
-        Tier.herring => 'assets/art/tiers/badge_t2_15.png',
-        Tier.shoal => 'assets/art/tiers/badge_t3_30.png',
-        Tier.pearl => 'assets/art/tiers/badge_t4_60.png',
-        Tier.abyssal => 'assets/art/tiers/badge_t5_85.png',
-        Tier.gem => 'assets/art/tiers/badge_t6_100.png',
-      };
-
-  String get chipAsset => switch (this) {
-        Tier.bubble => 'assets/art/tiers/chip_t1_10.png',
-        Tier.herring => 'assets/art/tiers/chip_t2_15.png',
-        Tier.shoal => 'assets/art/tiers/chip_t3_30.png',
-        Tier.pearl => 'assets/art/tiers/chip_t4_60.png',
-        Tier.abyssal => 'assets/art/tiers/chip_t5_85.png',
-        Tier.gem => 'assets/art/tiers/chip_t6_100.png',
+  IconData get icon => switch (this) {
+        Tier.bubble => Icons.circle_outlined,
+        Tier.herring => Icons.warning_amber_rounded,
+        Tier.shoal => Icons.visibility_off_rounded,
+        Tier.pearl => Icons.enhanced_encryption_rounded,
+        Tier.abyssal => Icons.auto_fix_high_rounded,
+        Tier.gem => Icons.vpn_key_rounded,
       };
 
   String get audioAsset => switch (this) {
@@ -56,115 +48,108 @@ enum Tier {
       };
 
   Color get color => switch (this) {
-        Tier.bubble => const Color(0xFF1DD1E7),
-        Tier.herring => const Color(0xFFFB7869),
-        Tier.shoal => const Color(0xFFA1CEF8),
-        Tier.pearl => const Color(0xFFCD51CF),
-        Tier.abyssal => const Color(0xFF8E59F8),
-        Tier.gem => const Color(0xFFFCD153),
+        Tier.bubble => VaultColors.cyanPulse,
+        Tier.herring => VaultColors.coral,
+        Tier.shoal => VaultColors.slateLight,
+        Tier.pearl => VaultColors.magenta,
+        Tier.abyssal => VaultColors.violet,
+        Tier.gem => VaultColors.gold,
       };
 
   static Tier? fromKey(String key) => switch (key.toLowerCase()) {
-        'bubble' => Tier.bubble,
-        'herring' => Tier.herring,
-        'shoal' => Tier.shoal,
-        'pearl' => Tier.pearl,
-        'abyssal' => Tier.abyssal,
-        'gem' => Tier.gem,
+        'common' || 'bubble' => Tier.bubble,
+        'decoy' || 'herring' => Tier.herring,
+        'masked' || 'shoal' => Tier.shoal,
+        'cipher' || 'pearl' => Tier.pearl,
+        'phantom' || 'abyssal' => Tier.abyssal,
+        'apex' || 'gem' => Tier.gem,
         _ => null,
       };
 }
 
-class OceanZone {
+class SecurityLayer {
   final String name;
   final String description;
-  final int minDepth;
+  final int minBlocks;
   final Color topColor;
   final Color bottomColor;
-  final String? farAsset;
-  final String? midAsset;
+  final Color accent;
 
-  const OceanZone({
+  const SecurityLayer({
     required this.name,
     required this.description,
-    required this.minDepth,
+    required this.minBlocks,
     required this.topColor,
     required this.bottomColor,
-    this.farAsset,
-    this.midAsset,
+    required this.accent,
   });
 
-  static const List<OceanZone> zones = [
-    OceanZone(
-      name: 'Surface',
-      description: 'Pip at the surface',
-      minDepth: 0,
-      topColor: Color(0xFF1DD1E7),
-      bottomColor: Color(0xFF0186B7),
-      farAsset: 'assets/art/backgrounds/surface/bg_surface.png',
+  static const List<SecurityLayer> layers = [
+    SecurityLayer(
+      name: 'Sector 01 • Outer Grid',
+      description: 'Public signal relay near the archive entry',
+      minBlocks: 0,
+      topColor: Color(0xFF0A2A3B),
+      bottomColor: Color(0xFF050A14),
+      accent: VaultColors.emerald,
     ),
-    OceanZone(
-      name: 'Sunlit Zone',
-      description: 'Warm, bright waters near the top',
-      minDepth: 200,
-      topColor: Color(0xFF0186B7),
-      bottomColor: Color(0xFF0170CE),
-      farAsset: 'assets/art/backgrounds/sunlit/bg_sunlit_far.png',
-      midAsset: 'assets/art/backgrounds/sunlit/bg_sunlit_mid.png',
+    SecurityLayer(
+      name: 'Sector 02 • Firewall',
+      description: 'Filtered prompts with decoy traffic',
+      minBlocks: 400,
+      topColor: Color(0xFF0D2246),
+      bottomColor: Color(0xFF050A14),
+      accent: VaultColors.cyanPulse,
     ),
-    OceanZone(
-      name: 'Reef Zone',
-      description: 'Coral shelves teeming with life',
-      minDepth: 1000,
-      topColor: Color(0xFF0170CE),
-      bottomColor: Color(0xFF015196),
-      farAsset: 'assets/art/backgrounds/reef/bg_reef_far.png',
-      midAsset: 'assets/art/backgrounds/reef/bg_reef_mid.png',
+    SecurityLayer(
+      name: 'Sector 03 • Subnet',
+      description: 'Hidden relays unlocked by clever answers',
+      minBlocks: 1200,
+      topColor: Color(0xFF1A1847),
+      bottomColor: Color(0xFF060A16),
+      accent: VaultColors.violet,
     ),
-    OceanZone(
-      name: 'Twilight Zone',
-      description: 'The sunlit zone ends; too dark for plants to grow below',
-      minDepth: 2000,
-      topColor: Color(0xFF015196),
-      bottomColor: Color(0xFF043C78),
-      farAsset: 'assets/art/backgrounds/twilight/bg_twilight_far.png',
-      midAsset: 'assets/art/backgrounds/twilight/bg_twilight_mid.png',
+    SecurityLayer(
+      name: 'Sector 04 • Core Relay',
+      description: 'High-clearance encrypted trivia nodes',
+      minBlocks: 2400,
+      topColor: Color(0xFF2B1245),
+      bottomColor: Color(0xFF070814),
+      accent: VaultColors.magenta,
     ),
-    OceanZone(
-      name: 'Midnight Zone',
-      description: 'The average depth of the whole ocean',
-      minDepth: 3700,
-      topColor: Color(0xFF043C78),
-      bottomColor: Color(0xFF173064),
-      farAsset: 'assets/art/backgrounds/midnight/bg_midnight_far.png',
-      midAsset: 'assets/art/backgrounds/midnight/bg_midnight_mid.png',
+    SecurityLayer(
+      name: 'Sector 05 • Black Box',
+      description: 'Phantom-grade archive vaults',
+      minBlocks: 3800,
+      topColor: Color(0xFF34142E),
+      bottomColor: Color(0xFF06070F),
+      accent: VaultColors.coral,
     ),
-    OceanZone(
-      name: 'Abyssal Zone',
-      description: 'The abyssal zone begins; water just above freezing',
-      minDepth: 5000,
-      topColor: Color(0xFF173064),
-      bottomColor: Color(0xFF0A1430),
-      farAsset: 'assets/art/backgrounds/abyss/bg_abyss_far.png',
-      midAsset: 'assets/art/backgrounds/abyss/bg_abyss_mid.png',
+    SecurityLayer(
+      name: 'Sector 06 • Apex Vault',
+      description: 'Maximum cryptographic clearance reached',
+      minBlocks: 5200,
+      topColor: Color(0xFF2D220D),
+      bottomColor: Color(0xFF05070D),
+      accent: VaultColors.gold,
     ),
   ];
 
-  static OceanZone forDepth(int meters) {
-    OceanZone current = zones.first;
-    for (final z in zones) {
-      if (meters >= z.minDepth) {
+  static SecurityLayer forBlocks(int blocks) {
+    SecurityLayer current = layers.first;
+    for (final z in layers) {
+      if (blocks >= z.minBlocks) {
         current = z;
       }
     }
     return current;
   }
 
-  static String diveSummaryTitle(int score) {
-    if (score >= 550) return 'An Abyssal dive';
-    if (score >= 350) return 'A Pearl of a dive';
-    if (score >= 180) return 'A Shoal of a dive';
-    if (score > 0) return 'A Bubble of a dive';
-    return 'Pip at the surface';
+  static String runSummaryTitle(int score) {
+    if (score >= 550) return 'Apex Vault Breached!';
+    if (score >= 350) return 'Phantom Clearance';
+    if (score >= 180) return 'Cipher Decoded';
+    if (score > 0) return 'Signal Locked In';
+    return 'Outer Grid Active';
   }
 }

@@ -1,7 +1,7 @@
-# Privacy Policy for Krakion: Daily Word Trivia
+# Privacy Policy for VaultKey: Daily Word Trivia
 
-**Effective Date:** December 6, 2026  
-**App Name:** Krakion: Daily Word Trivia  
+**Effective Date:** December 25, 2026  
+**App Name:** VaultKey: Daily Word Trivia  
 **Bundle Identifier:** `dive.krion`  
 **Contact Email:** [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk)
 
@@ -9,7 +9,7 @@
 
 ## 1. Overview
 
-Thank you for playing **Krakion: Daily Word Trivia** ("the App", "we", "us", or "our"). We respect your privacy and are committed to transparency about how information is handled when you use the App.
+Thank you for playing **VaultKey: Daily Word Trivia** ("the App", "we", "us", or "our"). We respect your privacy and are committed to transparency about how information is handled when you use the App.
 
 The App does **not** require user registration, accounts, or logins, and we do **not** operate backend servers that collect or store your personal information. All gameplay progress is stored locally on your device. To keep the App free to play, we display advertisements through the **Wortise SDK** and its mediated advertising partners.
 
@@ -19,10 +19,10 @@ The App does **not** require user registration, accounts, or logins, and we do *
 
 To provide core game functionality, the App saves non-personal gameplay data strictly on your device using local storage (`SharedPreferences`):
 
-- Daily Dive scores, streaks, and completion records
-- Endless Expedition, Theme Atlas, and Sonar Rush Blitz best scores
-- Diver Rank XP, Answer Rarity Mastery counts, and unlocked Reef Discoveries
-- Selected Krill Aura, sound effects, haptics, and onboarding preferences
+- Daily Vault scores, streaks, and run history
+- Endless Vault Runs, Security Sectors, and Overclock Blitz best scores
+- Clearance Rank XP, Signal Rarity Mastery counts, and unlocked Vault Relics
+- Selected Emblem Ring, synth sound effects, haptics, and onboarding preferences
 - Local timestamps used to respect rating prompt cooldowns
 
 This local data never leaves your device and is never uploaded to our servers. You can erase it at any time inside the App via **Settings → Reset Local Progress**, or by uninstalling the App.
@@ -83,7 +83,7 @@ The App does **not** process payments, subscriptions, or in-app purchases and do
 
 ## 7. Children's Privacy
 
-**Krakion: Daily Word Trivia** is designed for a general audience and is not directed to children under the age of 13 (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has provided personal data through a third-party ad partner, please contact us at [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk) so we can assist promptly.
+**VaultKey: Daily Word Trivia** is designed for a general audience and is not directed to children under the age of 13 (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has provided personal data through a third-party ad partner, please contact us at [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk) so we can assist promptly.
 
 ---
 
@@ -101,6 +101,6 @@ We may update this Privacy Policy from time to time to reflect changes in our pr
 
 ## 10. Contact Us
 
-If you have any questions, privacy requests, or concerns regarding this Privacy Policy or **Krakion: Daily Word Trivia**, please contact us at:
+If you have any questions, privacy requests, or concerns regarding this Privacy Policy or **VaultKey: Daily Word Trivia**, please contact us at:
 
 **Email:** [admin@one-nation.co.uk](mailto:admin@one-nation.co.uk)

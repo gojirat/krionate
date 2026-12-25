@@ -1,95 +1,198 @@
 [
- {
-  "id": "n-wild-cats",
-  "theme": "nature",
-  "text": "Name a species of wild cat.",
-  "gem": "Pallas's cat|Pallas cat|manul",
-  "fact": "A fluffy cat of the cold Central Asian steppes with unusually round pupils.",
-  "tiers": {
-   "bubble": "Tiger; Lion",
-   "shoal": "Panther|Black panther; Leopard; Jaguar; Bay cat|Bornean bay cat; Cougar|Puma|Mountain lion; Fishing cat; Sand cat; Cheetah",
-   "pearl": "Lynx|Eurasian lynx; Wildcat|European wildcat; Jungle cat; Bobcat; Snow leopard; Leopard cat; Chinese mountain cat; Ocelot; African golden cat; Asian golden cat; Flat-headed cat",
-   "abyssal": "Canada lynx; African wildcat; Serval; Caracal; Clouded leopard; Marbled cat; Iberian lynx; Rusty-spotted cat; Black-footed cat; Pampas cat; Margay; Andean mountain cat|Andean cat; Sunda clouded leopard; Geoffroy's cat; Jaguarundi; Kodkod|Guigna; Oncilla"
+  {
+    "id": "n-cat",
+    "theme": "nature",
+    "text": "Name a species of wild cat.",
+    "gem": "Margay",
+    "fact": "A spotted tree-dwelling cat that can rotate its ankles 180 degrees.",
+    "tiers": {
+      "common": "Lion; Tiger; Leopard",
+      "decoy": "Cheetah; Jaguar; Puma|Cougar",
+      "masked": "Lynx; Bobcat; Ocelot",
+      "cipher": "Caracal; Serval; Snow Leopard",
+      "phantom": "Clouded Leopard; Pallas Cat|Manul; Fishing Cat"
+    }
+  },
+  {
+    "id": "n-bird",
+    "theme": "nature",
+    "text": "Name a flightless bird.",
+    "gem": "Kakapo",
+    "fact": "A nocturnal, mossy-green New Zealand parrot that weighs up to 4 kg.",
+    "tiers": {
+      "common": "Penguin; Ostrich; Emu",
+      "decoy": "Kiwi; Flamingo; Peacock",
+      "masked": "Cassowary; Rhea; Dodo",
+      "cipher": "Takahe; Weka; Cormorant",
+      "phantom": "Kagu; Steamer Duck; Inaccessible Island Rail"
+    }
+  },
+  {
+    "id": "n-tree",
+    "theme": "nature",
+    "text": "Name a species of tree.",
+    "gem": "Baobab",
+    "fact": "Stores tens of thousands of liters of water inside its massive bottle trunk.",
+    "tiers": {
+      "common": "Oak; Pine; Maple",
+      "decoy": "Birch; Willow; Palm",
+      "masked": "Redwood; Sequoia; Cedar",
+      "cipher": "Cypress; Banyan; Eucalyptus",
+      "phantom": "Ginkgo; Bristlecone; Jacaranda"
+    }
+  },
+  {
+    "id": "n-insect",
+    "theme": "nature",
+    "text": "Name a beetle or insect.",
+    "gem": "Bombardier",
+    "fact": "Sprays a boiling hot defensive chemical burst from its abdomen.",
+    "tiers": {
+      "common": "Ant; Bee; Butterfly",
+      "decoy": "Ladybug; Firefly; Dragonfly",
+      "masked": "Mantis; Beetle; Grasshopper",
+      "cipher": "Cicada; Weevil; Scarab",
+      "phantom": "Hercules Beetle; Stag Beetle; Orchid Mantis"
+    }
+  },
+  {
+    "id": "n-whale",
+    "theme": "nature",
+    "text": "Name a species of whale or dolphin.",
+    "gem": "Narwhal",
+    "fact": "Its iconic spiral tusk is actually an elongated sensory tooth.",
+    "tiers": {
+      "common": "Blue Whale; Orca|Killer Whale; Humpback",
+      "decoy": "Beluga; Sperm Whale; Bottlenose",
+      "masked": "Gray Whale; Minke; Fin Whale",
+      "cipher": "Right Whale; Pilot Whale; Bowhead",
+      "phantom": "Vaquita; Irrawaddy Dolphin; Bryde's Whale"
+    }
+  },
+  {
+    "id": "n-flower",
+    "theme": "nature",
+    "text": "Name a flowering plant.",
+    "gem": "Rafflesia",
+    "fact": "Produces the world's largest single bloom, spanning over a meter wide.",
+    "tiers": {
+      "common": "Rose; Tulip; Sunflower",
+      "decoy": "Lily; Daisy; Orchid",
+      "masked": "Lotus; Lavender; Hibiscus",
+      "cipher": "Dahlia; Peony; Magnolia",
+      "phantom": "Protea; Edelweiss; Corpse Flower"
+    }
+  },
+  {
+    "id": "n-reptile",
+    "theme": "nature",
+    "text": "Name a reptile.",
+    "gem": "Tuatara",
+    "fact": "A living fossil from New Zealand featuring a light-sensitive third eye.",
+    "tiers": {
+      "common": "Crocodile; Alligator; Cobra",
+      "decoy": "Gecko; Iguana; Chameleon",
+      "masked": "Python; Komodo Dragon; Tortoise",
+      "cipher": "Gila Monster; Monitor; Viper",
+      "phantom": "Basilisk; Gharial; Skink"
+    }
+  },
+  {
+    "id": "n-ocean-bird",
+    "theme": "nature",
+    "text": "Name a seabird.",
+    "gem": "Albatross",
+    "fact": "Can glide hundreds of miles without a single wingbeat using dynamic soaring.",
+    "tiers": {
+      "common": "Seagull|Gull; Pelican; Puffin",
+      "decoy": "Penguin; Tern; Cormorant",
+      "masked": "Frigatebird; Petrel; Booby",
+      "cipher": "Skua; Gannet; Guillemot",
+      "phantom": "Shearwater; Fulmar; Razorbill"
+    }
+  },
+  {
+    "id": "n-shark",
+    "theme": "nature",
+    "text": "Name a species of shark.",
+    "gem": "Greenland",
+    "fact": "One of the longest-lived vertebrates, capable of surviving over 300 years.",
+    "tiers": {
+      "common": "Great White; Hammerhead; Tiger Shark",
+      "decoy": "Bull Shark; Whale Shark; Mako",
+      "masked": "Nurse Shark; Lemon Shark; Reef Shark",
+      "cipher": "Goblin Shark; Thresher; Leopard Shark",
+      "phantom": "Basking Shark; Wobbegong; Cookie Cutter"
+    }
+  },
+  {
+    "id": "n-fungi",
+    "theme": "nature",
+    "text": "Name a mushroom or fungus.",
+    "gem": "Chanterelle",
+    "fact": "Golden funnel-shaped wild mushroom prized for a subtle apricot aroma.",
+    "tiers": {
+      "common": "Portobello; Shiitake; Button",
+      "decoy": "Truffle; Oyster; Morel",
+      "masked": "Porcini; Enoki; Cremini",
+      "cipher": "Lion's Mane; Reishi; Matsutake",
+      "phantom": "Cordyceps; Maitake; Wood Ear"
+    }
+  },
+  {
+    "id": "n-mammal-small",
+    "theme": "nature",
+    "text": "Name a nocturnal mammal.",
+    "gem": "Tarsier",
+    "fact": "Has eyes larger than its own brain and can rotate its head nearly 180 degrees.",
+    "tiers": {
+      "common": "Bat; Owl; Raccoon",
+      "decoy": "Hedgehog; Badger; Fox",
+      "masked": "Lemur; Opossum; Skunk",
+      "cipher": "Chinchilla; Pangolin; Sugar Glider",
+      "phantom": "Aye-aye; Slow Loris; Fennec"
+    }
+  },
+  {
+    "id": "n-coral",
+    "theme": "nature",
+    "text": "Name a marine invertebrate.",
+    "gem": "Nudibranch",
+    "fact": "Brightly colored shell-less sea slugs that steal stinging cells from prey.",
+    "tiers": {
+      "common": "Octopus; Squid; Jellyfish",
+      "decoy": "Starfish; Crab; Lobster",
+      "masked": "Coral; Sea Urchin; Clam",
+      "cipher": "Anemone; Nautilus; Barnacle",
+      "phantom": "Cuttlefish; Mantis Shrimp; Horseshoe Crab"
+    }
+  },
+  {
+    "id": "n-biome",
+    "theme": "nature",
+    "text": "Name a natural Earth biome.",
+    "gem": "Taiga",
+    "fact": "The world's largest land biome, a vast ring of boreal evergreen forest.",
+    "tiers": {
+      "common": "Desert; Forest; Ocean",
+      "decoy": "Rainforest; Tundra; Grassland",
+      "masked": "Savanna; Wetland; Alpine",
+      "cipher": "Steppe; Chaparral; Estuary",
+      "phantom": "Mangrove; Kelp Forest; Cerrado"
+    }
+  },
+  {
+    "id": "n-gem-animal",
+    "theme": "nature",
+    "text": "Name a marsupial.",
+    "gem": "Quokka",
+    "fact": "Small Australian wallaby famous for its cheerful photogenic smile.",
+    "tiers": {
+      "common": "Kangaroo; Koala; Wombat",
+      "decoy": "Opossum; Tasmanian Devil; Wallaby",
+      "masked": "Sugar Glider; Bandicoot; Quoll",
+      "cipher": "Bilby; Numbat; Cuscus",
+      "phantom": "Tree Kangaroo; Pademelon; Potoroo"
+    }
   }
- },
- {
-  "id": "n-flightless-birds",
-  "theme": "nature",
-  "text": "Name a bird that can't fly.",
-  "gem": "Kakapo|Kākāpō",
-  "fact": "A plump, nocturnal New Zealand parrot: the world's only flightless parrot.",
-  "tiers": {
-   "bubble": "Penguin; Kiwi",
-   "herring": "Dodo",
-   "shoal": "Ostrich; Emu; Rhea; Moa; Elephant bird; Little penguin|Fairy penguin; King penguin",
-   "pearl": "African penguin; Emperor penguin; Steamer duck; Guam rail; Campbell teal|Campbell Island teal; Okinawa rail; Auckland teal; Humboldt penguin; Macaroni penguin; Cassowary",
-   "abyssal": "Galapagos penguin; Weka; Yellow-eyed penguin; Gentoo penguin; Great auk; Inaccessible Island rail; Takahe|Takahē; Galapagos cormorant|Flightless cormorant; Kagu; Chinstrap penguin; Rockhopper penguin; Adelie penguin|Adélie penguin; Aptornis; Lord Howe woodhen"
-  }
- },
- {
-  "id": "n-trees",
-  "theme": "nature",
-  "text": "Name a type of tree.",
-  "gem": "Dragon blood tree|Dragon's blood tree",
-  "fact": "An umbrella-shaped tree from Socotra whose resin is blood red.",
-  "tiers": {
-   "bubble": "Apple; Palm|Palm tree; Oak; Pine; Maple",
-   "herring": "Christmas tree",
-   "shoal": "Cherry; Ash; Fig; Olive; Holly; Cedar; Cinnamon; Willow; Walnut; Hazel; Birch; Plane tree|London plane; Fir; Chestnut; Aspen; Spruce; Elm; Ebony",
-   "pearl": "Box|Boxwood; Elder|Elderberry; Rowan; Mahogany; Beech; Cypress; Hawthorn; Redwood; Magnolia; Linden|Lime tree; Juniper; Mulberry; Rubber tree; Hickory; Poplar; Yew; Eucalyptus; Acacia; Rosewood; Alder; Sycamore; Mangrove; Joshua tree; Hemlock; Red maple; Teak; Sequoia; Japanese maple; Sugar maple",
-   "abyssal": "Monkey puzzle; Sandalwood; Tamarind; Cork oak; Scots pine; Banyan; Wisteria; Dogwood; Black walnut; Larch; Persimmon; Paper birch; Silver birch; Balsa; Ironwood; Horse chestnut; Neem; Douglas fir; Ginkgo; Sumac; Sassafras; Breadfruit; Baobab; Weeping willow; Jacaranda; Tulip tree; Kauri; Hornbeam; Catalpa; Laburnum; Western red cedar; Kapok; Sweetgum; Quaking aspen; Bristlecone pine; Wych elm; Baldcypress|Bald cypress; Whitebeam"
-  }
- },
- {
-  "id": "n-shell-animals",
-  "theme": "nature",
-  "text": "Name an animal that has a shell.",
-  "gem": "Armadillo",
-  "fact": "The only living mammals that grow a bony shell of armour plates.",
-  "tiers": {
-   "bubble": "Turtle; Shrimp; Crab",
-   "shoal": "Snail; Lobster; Oyster; Tortoise; Clam; Box turtle; Prawn; Nautilus; Crayfish|Crawfish; Conch; Scallop",
-   "pearl": "Mussel; King crab; Abalone; Sea snail; Spider crab; Krill; Barnacle; Cuttlefish; Coconut crab; Water flea; Periwinkle; Pangolin; Cockle; Terrapin; Ammonite",
-   "abyssal": "Limpet; Giant clam; Argonaut; Hermit crab; Razor clam; Horseshoe crab; Mantis shrimp; Slipper lobster; Quahog; Tusk shell; Whelk; Copepod; Chiton; Sea urchin; Brachiopod; Cowrie; Ostracod; Woodlouse|Pill bug; Geoduck; Leatherback turtle; Glyptodont"
-  }
- },
- {
-  "id": "n-venomous-snakes",
-  "theme": "nature",
-  "text": "Name a venomous snake.",
-  "gem": "Boomslang",
-  "fact": "A shy, rear-fanged tree snake from sub-Saharan Africa with potent venom.",
-  "tiers": {
-   "bubble": "Cobra; Viper; Rattlesnake; King cobra",
-   "shoal": "Sea snake; Asp; Tiger snake; Coral snake; Adder; Indian cobra; Sidewinder; Cape cobra; Copperhead; Pit viper",
-   "pearl": "Spitting cobra; Bushmaster; Cottonmouth|Water moccasin; Eastern brown snake|Brown snake; Fer-de-lance; Twig snake|Vine snake; Taipan; Asp viper; Krait; Horned viper; Timber rattlesnake; Russell's viper; Rhinoceros viper; Eyelash viper; Death adder",
-   "abyssal": "Habu; Black mamba; Green mamba; Puff adder; Mojave rattlesnake; Eastern diamondback|Diamondback; Lancehead; Saw-scaled viper; Inland taipan; Sea krait; Banded krait; Mulga snake|King brown; Malayan pit viper; Hognose snake; Gaboon viper; Golden lancehead; Massasauga; Mamushi; Many-banded krait; Red-bellied black snake; Belcher's sea snake"
-  }
- },
- {
-  "id": "n-marsupials",
-  "theme": "nature",
-  "text": "Name a marsupial.",
-  "gem": "Numbat",
-  "fact": "A striped Western Australian termite-eater that can eat about 20,000 termites a day.",
-  "tiers": {
-   "bubble": "Kangaroo; Koala",
-   "shoal": "Wallaby; Wombat; Bandicoot; Red kangaroo; Tree kangaroo; Opossum|Possum; Tasmanian devil; Sugar glider",
-   "pearl": "Greater glider; Bilby; Wallaroo; Honey possum; Thylacine|Tasmanian tiger; Rock wallaby; Quoll; Quokka; Water opossum|Yapok; Virginia opossum; Antechinus",
-   "abyssal": "Eastern grey kangaroo; Marsupial mole; Shrew opossum; Bettong; Cuscus; Ringtail possum; Monito del monte; Brushtail possum; Pademelon; Potoroo; Dunnart; Kowari; Mulgara; Planigale; Phascogale; Feathertail glider"
-  }
- },
- {
-  "id": "n-whales",
-  "theme": "nature",
-  "text": "Name a type of whale.",
-  "gem": "Bowhead|Bowhead whale",
-  "fact": "An Arctic whale that can live for more than 200 years.",
-  "tiers": {
-   "bubble": "Blue whale; Killer whale|Orca; Humpback; Sperm whale",
-   "shoal": "Grey whale|Gray whale; Beluga; Fin whale",
-   "pearl": "Right whale; Pilot whale; Narwhal; Minke; Southern right whale; Sei whale; False killer whale; Rice's whale; Dwarf sperm whale; Beaked whale; Melon-headed whale; Strap-toothed whale",
-   "abyssal": "Spade-toothed whale; North Atlantic right whale; Pygmy right whale; Pygmy killer whale; Pygmy sperm whale; Northern bottlenose whale|Bottlenose whale; Antarctic minke whale; Shepherd's beaked whale; Bryde's whale; Baird's beaked whale; Cuvier's beaked whale; Omura's whale; Blainville's beaked whale; Sowerby's beaked whale"
-  }
- }
 ]

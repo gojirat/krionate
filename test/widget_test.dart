@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:glimmer_deep/core/content.dart';
-import 'package:glimmer_deep/core/discoveries.dart';
-import 'package:glimmer_deep/core/matcher.dart';
-import 'package:glimmer_deep/core/normalize.dart';
-import 'package:glimmer_deep/core/session.dart';
-import 'package:glimmer_deep/core/tiers.dart';
-import 'package:glimmer_deep/data/content_loader.dart';
-import 'package:glimmer_deep/data/progress.dart';
+import 'package:neon_vault/core/content.dart';
+import 'package:neon_vault/core/discoveries.dart';
+import 'package:neon_vault/core/matcher.dart';
+import 'package:neon_vault/core/normalize.dart';
+import 'package:neon_vault/core/session.dart';
+import 'package:neon_vault/core/tiers.dart';
+import 'package:neon_vault/data/content_loader.dart';
+import 'package:neon_vault/data/progress.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -19,27 +19,27 @@ void main() {
 
   test('AnswerMatcher matches exact, alias, plural, and typo', () {
     final prompt = PromptItem.fromJson({
-      'id': 'n-wild-cats',
+      'id': 'n-cat',
       'theme': 'nature',
       'text': 'Name a species of wild cat.',
-      'gem': "Pallas's cat|Pallas cat|manul",
+      'gem': 'Margay|Tree Ocelot',
       'fact': 'Test fact',
       'tiers': {
-        'bubble': 'Tiger; Lion',
-        'shoal': 'Cheetah',
+        'common': 'Tiger; Lion',
+        'masked': 'Ocelot',
       },
     });
     const matcher = AnswerMatcher();
 
-    final gemHit = matcher.match(prompt, 'manul');
-    expect(gemHit, isA<MatchHit>());
-    expect((gemHit as MatchHit).entry.tier, Tier.gem);
+    final apexHit = matcher.match(prompt, 'tree ocelot');
+    expect(apexHit, isA<MatchHit>());
+    expect((apexHit as MatchHit).entry.tier, Tier.gem);
 
     final pluralHit = matcher.match(prompt, 'tigers');
     expect(pluralHit, isA<MatchHit>());
     expect((pluralHit as MatchHit).entry.tier, Tier.bubble);
 
-    final fuzzyHit = matcher.match(prompt, 'cheetahs');
+    final fuzzyHit = matcher.match(prompt, 'ocelots');
     expect(fuzzyHit, isA<MatchHit>());
     expect((fuzzyHit as MatchHit).entry.tier, Tier.shoal);
 
@@ -47,83 +47,93 @@ void main() {
     expect(miss, isA<MatchMiss>());
   });
 
-  test('ContentLibrary loads bundled sets and prompts cleanly', () async {
+  test('ContentLibrary loads original Neon Vault sets and prompts cleanly',
+      () async {
     final library = await ContentLibrary.load();
-    expect(library.manifest.daily.length, 115);
-    expect(library.manifest.endless.length, 23);
+    expect(library.manifest.daily.length, 40);
+    expect(library.manifest.endless.length, 12);
     expect(library.manifest.themes.length, 7);
+    expect(library.promptsById.length, 98);
     expect(library.dailyPromptsForIndex(0).length, 7);
     expect(library.endlessPromptsForIndex(0).length, 7);
   });
 
-  test('SonarHintEngine generates non-spoiler masked clues', () {
+  test('TraceHintEngine generates non-spoiler masked clues', () {
     final prompt = PromptItem.fromJson({
-      'id': 'test-hint',
-      'theme': 'nature',
-      'text': 'Name a wild cat.',
-      'gem': 'Ocelot',
+      'id': 't-hint',
+      'theme': 'tech',
+      'text': 'Name a programming language.',
+      'gem': 'Prolog',
       'fact': 'Fact',
       'tiers': {
-        'abyssal': 'Caracal',
-        'bubble': 'Lion',
+        'phantom': 'Haskell',
+        'common': 'Python',
       },
     });
 
-    final ping1 = SonarHintEngine.generate(prompt);
-    expect(ping1.targetTier, Tier.abyssal);
-    expect(ping1.letterCount, 7);
-    expect(ping1.maskedPattern.startsWith('C '), isTrue);
-    expect(ping1.maskedPattern.contains('_'), isTrue);
+    final trace1 = TraceHintEngine.generate(prompt);
+    expect(trace1.targetTier, Tier.abyssal);
+    expect(trace1.letterCount, 7);
+    expect(trace1.maskedPattern.startsWith('H '), isTrue);
+    expect(trace1.maskedPattern.contains('_'), isTrue);
 
-    final ping2 = SonarHintEngine.generate(prompt, revealLastLetter: true);
-    expect(ping2.targetTier, Tier.gem);
-    expect(ping2.maskedPattern, 'O _ _ _ _ T');
+    final trace2 = TraceHintEngine.generate(prompt, revealLastLetter: true);
+    expect(trace2.targetTier, Tier.gem);
+    expect(trace2.maskedPattern, 'P _ _ _ _ G');
   });
 
-  test('DiverRank, ReefDiscovery, and ProgressStore track progression & Rush',
+  test('CipherRank, VaultRelic, and ProgressStore track progression & Blitz',
       () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final progress = ProgressStore(prefs);
 
-    expect(DiverRank.forXp(progress.totalXp).title, 'Surface Scout');
-    expect(ReefDiscovery.unlockedCount(progress), 0);
+    expect(CipherRank.forXp(progress.totalXp).title, 'Signal Rookie');
+    expect(VaultRelic.unlockedCount(progress), 0);
 
     final prompt = PromptItem.fromJson({
       'id': 'p1',
-      'theme': 'nature',
+      'theme': 'tech',
       'text': 'Test',
-      'gem': 'Narwhal',
+      'gem': 'Prolog',
       'fact': 'Fact',
-      'tiers': {'bubble': 'Shark'},
+      'tiers': {'common': 'Python'},
     });
 
-    await progress.recordSonarRush(
+    await progress.recordOverclockRush(
       score: 260,
       hits: 5,
       outcomes: [
-        PromptOutcome(prompt: prompt, userAnswer: 'Narwhal', matchedEntry: prompt.gem),
+        PromptOutcome(
+          prompt: prompt,
+          userAnswer: 'Prolog',
+          matchedEntry: prompt.gem,
+        ),
       ],
     );
 
     expect(progress.bestRushScore, 260);
     expect(progress.bestRushHits, 5);
     expect(progress.totalXp, 260);
-    expect(progress.totalGemsAllModes, 1);
-    expect(ReefDiscovery.unlockedCount(progress), greaterThanOrEqualTo(4));
+    expect(progress.totalApexAllModes, 1);
+    expect(VaultRelic.unlockedCount(progress), greaterThanOrEqualTo(4));
 
     final summary = DiveSummary(
       mode: DiveMode.sonarRush,
-      setId: 'sonar_rush',
-      title: 'Sonar Rush Blitz',
+      setId: 'overclock_blitz',
+      title: 'Overclock Blitz',
       totalScore: 260,
       maxScore: 500,
       outcomes: [
-        PromptOutcome(prompt: prompt, userAnswer: 'Narwhal', matchedEntry: prompt.gem),
+        PromptOutcome(
+          prompt: prompt,
+          userAnswer: 'Prolog',
+          matchedEntry: prompt.gem,
+        ),
       ],
-      completedAt: DateTime(2026, 12, 6),
+      completedAt: DateTime(2026, 12, 25),
     );
-    expect(summary.buildShareText(), contains('💎'));
-    expect(summary.buildShareText(), contains('2600 m'));
+    expect(summary.buildShareText(), contains('🔑'));
+    expect(summary.buildShareText(), contains('2600 blk'));
   });
 }

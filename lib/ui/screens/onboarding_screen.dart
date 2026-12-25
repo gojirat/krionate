@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/tiers.dart';
 import '../../data/settings.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final SettingsStore settings;
@@ -25,22 +25,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _pages = [
     (
-      'Welcome to Krakion',
-      'Seven daily trivia prompts wait below the surface. Name any accepted answer to dive deeper into the abyss.',
+      'Enter the Neon Vault',
+      'Seven daily encrypted trivia prompts await. Name any valid answer to decrypt deeper security sectors.',
       true,
-      'DAILY WORD TRIVIA',
+      'DAILY LOGIC TRIVIA',
     ),
     (
-      'Rarer Answers Sink Deeper',
-      'Common guesses score Bubble (+10 pts), while obscure treasures score Gem (+100 pts). Chain hits for Current Combos!',
+      'Rare Words Unlock More',
+      'Obvious guesses score Common (+10 pts), while clever niche answers unlock Apex Key (+100 pts) and boost your combo multiplier.',
       false,
-      'RARITY SCORING',
+      'CIPHER SCORING',
     ),
     (
-      'Sonar Pings & 60s Blitz',
-      'Use Sonar Pings for smart non-spoiler clues, survive Sonar Rush Blitz, and unlock 12 deep-sea creatures in your Field Guide.',
+      'Traces & Overclock Blitz',
+      'Spend Signal Traces for non-spoiler letter clues, survive 60s Overclock Blitz, and unlock 12 digital Vault Relics.',
       true,
-      'EXPLORE & COLLECT',
+      'DECODE & COLLECT',
     ),
   ];
 
@@ -53,8 +53,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OceanScene(
-        depthMeters: _page * 1600,
+      body: VaultScene(
+        blocks: _page * 1600,
         child: SafeArea(
           child: Column(
             children: [
@@ -72,7 +72,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'Krakion',
+                      'VaultKey',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const Spacer(),
@@ -98,31 +98,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SonarHalo(
+                          CipherHalo(
                             size: 162,
                             color: i == 1
-                                ? GlimmerColors.gold
-                                : GlimmerColors.cyanBright,
+                                ? VaultColors.gold
+                                : (i == 2
+                                    ? VaultColors.violet
+                                    : VaultColors.emerald),
                             child: item.$3
-                                ? AppIconMedallion(
+                                ? VaultEmblem(
                                     size: 118,
                                     borderColor: i == 2
-                                        ? GlimmerColors.coral
-                                        : GlimmerColors.cyanBright,
+                                        ? VaultColors.violet
+                                        : VaultColors.emerald,
                                   )
-                                : Image.asset(
-                                    'assets/art/tiers/badge_t6_100.png',
-                                    width: 112,
-                                    height: 112,
-                                    filterQuality: FilterQuality.none,
+                                : const TierBadgeIcon(
+                                    tier: Tier.gem,
+                                    size: 92,
                                   ),
                           ),
                           const SizedBox(height: 22),
-                          GlowPill(
+                          SignalPill(
                             label: item.$4,
                             color: i == 1
-                                ? GlimmerColors.gold
-                                : GlimmerColors.cyanBright,
+                                ? VaultColors.gold
+                                : (i == 2
+                                    ? VaultColors.violet
+                                    : VaultColors.emerald),
                           ),
                           const SizedBox(height: 12),
                           Text(
@@ -136,7 +138,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             style: const TextStyle(
                               fontSize: 15,
                               height: 1.45,
-                              color: GlimmerColors.sky,
+                              color: VaultColors.slateLight,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -153,7 +155,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   Tier.pearl,
                                   Tier.gem,
                                 ])
-                                  GlowPill(
+                                  SignalPill(
                                     label: '${tier.label} +${tier.points}',
                                     color: tier.color,
                                   ),
@@ -178,8 +180,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         color: i == _page
-                            ? GlimmerColors.cyanBright
-                            : GlimmerColors.sky.withValues(alpha: 0.3),
+                            ? VaultColors.emerald
+                            : VaultColors.slateLight.withValues(alpha: 0.3),
                       ),
                     ),
                 ],
@@ -202,7 +204,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       }
                     },
                     child: Text(
-                      _page + 1 < _pages.length ? 'Continue' : 'Start Diving',
+                      _page + 1 < _pages.length ? 'Continue' : 'Enter Archive',
                     ),
                   ),
                 ),

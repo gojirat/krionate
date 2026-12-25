@@ -1,17 +1,9 @@
-# glimmer_deep
+# VaultKey: Daily Word Trivia
 
-A new Flutter project.
+A neon cyber-noir rare-answer word trivia game built with Flutter.
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Daily Vault**: 7 curated prompts per day with non-spoiler Signal Traces and chain combo bonuses.
+- **Overclock Blitz (60s)**: Fast-paced survival mode where rarer valid answers recharge CPU clock time.
+- **Endless Vault Runs & Security Sectors**: 7 themed sectors (Tech, Science, Geography, Cinema, Nature, History, Language) with an original bundled trivia database.
+- **Clearance Ranks & Vault Relics**: 6 XP-based ranks and 12 milestone-unlocked vector relics.
+- **Ads & Consent**: Wortise SDK (`Banner`, `Interstitial`, `Rewarded`, `App Open`) with iOS ATT and UMP consent.

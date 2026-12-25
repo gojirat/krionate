@@ -1,0 +1,198 @@
+[
+  {
+    "id": "l-pal",
+    "theme": "language",
+    "text": "Name a palindrome word.",
+    "gem": "Rotator",
+    "fact": "A seven-letter mechanical palindrome that reads identically backward.",
+    "tiers": {
+      "common": "Racecar; Radar; Level",
+      "decoy": "Madam; Kayak; Civic",
+      "masked": "Refer; Rotor; Noon",
+      "cipher": "Deified; Reviver; Redivider",
+      "phantom": "Repaper; Tenet; Solos"
+    }
+  },
+  {
+    "id": "l-loan",
+    "theme": "language",
+    "text": "Name a language with its own unique alphabet.",
+    "gem": "Georgian",
+    "fact": "Its sweeping rounded Mkhedruli script has 33 letters and no capital forms.",
+    "tiers": {
+      "common": "Arabic; Russian|Cyrillic; Greek",
+      "decoy": "Japanese; Chinese; Korean",
+      "masked": "Hebrew; Hindi; Thai",
+      "cipher": "Armenian; Amharic; Tibetan",
+      "phantom": "Cherokee; Lao; Burmese"
+    }
+  },
+  {
+    "id": "l-figure",
+    "theme": "language",
+    "text": "Name a literary or poetic device.",
+    "gem": "Synecdoche",
+    "fact": "Uses a part of something to stand in for the whole, like all hands on deck.",
+    "tiers": {
+      "common": "Metaphor; Simile; Rhyme",
+      "decoy": "Alliteration; Irony; Hyperbole",
+      "masked": "Onomatopoeia; Personification; Pun",
+      "cipher": "Oxymoron; Allegory; Assonance",
+      "phantom": "Chiasmus; Litotes; Zeugma"
+    }
+  },
+  {
+    "id": "l-punct",
+    "theme": "language",
+    "text": "Name a punctuation mark.",
+    "gem": "Interrobang",
+    "fact": "Merges a question mark and exclamation point into one expressive glyph.",
+    "tiers": {
+      "common": "Period|Full Stop; Comma; Question Mark",
+      "decoy": "Exclamation; Colon; Semicolon",
+      "masked": "Apostrophe; Hyphen; Dash",
+      "cipher": "Ellipsis; Brackets; Parentheses",
+      "phantom": "Ampersand; Tilde; Pilcrow"
+    }
+  },
+  {
+    "id": "l-font",
+    "theme": "language",
+    "text": "Name a famous typeface or font.",
+    "gem": "Garamond",
+    "fact": "A crisp 16th-century French serif family still favored in classic book design.",
+    "tiers": {
+      "common": "Arial; Times New Roman; Helvetica",
+      "decoy": "Calibri; Comic Sans; Verdana",
+      "masked": "Georgia; Futura; Roboto",
+      "cipher": "Futura; Baskerville; Courier",
+      "phantom": "Didot; Bodoni; Sabon"
+    }
+  },
+  {
+    "id": "l-genre",
+    "theme": "language",
+    "text": "Name a literary genre.",
+    "gem": "Epistolary",
+    "fact": "A novel told entirely through letters, diary entries, or messages.",
+    "tiers": {
+      "common": "Fantasy; Mystery; Romance",
+      "decoy": "Sci-Fi; Horror; Thriller",
+      "masked": "Biography; Poetry; Drama",
+      "cipher": "Satire; Memoir; Gothic",
+      "phantom": "Noir; Bildungsroman; Picaresque"
+    }
+  },
+  {
+    "id": "l-form",
+    "theme": "language",
+    "text": "Name a poetic form.",
+    "gem": "Villanelle",
+    "fact": "A 19-line poem anchored by two repeating refrains, like Do Not Go Gentle.",
+    "tiers": {
+      "common": "Sonnet; Haiku; Limerick",
+      "decoy": "Ballad; Ode; Epic",
+      "masked": "Free Verse; Acrostic; Elegy",
+      "cipher": "Pantoum; Sestina; Tanka",
+      "phantom": "Ghazal; Rondeau; Triolet"
+    }
+  },
+  {
+    "id": "l-silent",
+    "theme": "language",
+    "text": "Name an English word with a silent letter.",
+    "gem": "Mnemonic",
+    "fact": "Begins with a silent M, named after the Greek goddess of memory.",
+    "tiers": {
+      "common": "Knight; Knife; Know",
+      "decoy": "Write; Ghost; Lamb",
+      "masked": "Psychology; Island; Honest",
+      "cipher": "Gnome; Pterodactyl; Receipt",
+      "phantom": "Phlegm; Subtle; Yacht"
+    }
+  },
+  {
+    "id": "l-rare",
+    "theme": "language",
+    "text": "Name a word describing light or glow.",
+    "gem": "Bioluminescence",
+    "fact": "Light produced chemically inside living creatures like fireflies.",
+    "tiers": {
+      "common": "Bright; Shiny; Glow",
+      "decoy": "Sparkle; Shimmer; Gleam",
+      "masked": "Radiant; Luminous; Glint",
+      "cipher": "Iridescent; Phosphorescent; Opalescent",
+      "phantom": "Incandescent; Effulgent; Chiaroscuro"
+    }
+  },
+  {
+    "id": "l-prefix",
+    "theme": "language",
+    "text": "Name a color word that isn't a primary color.",
+    "gem": "Chartreuse",
+    "fact": "A vivid yellow-green named after a centuries-old French herbal liqueur.",
+    "tiers": {
+      "common": "Orange; Purple; Green",
+      "decoy": "Teal; Cyan; Magenta",
+      "masked": "Crimson; Turquoise; Indigo",
+      "cipher": "Cerulean; Vermilion; Ochre",
+      "phantom": "Celadon; Viridian; Periwinkle"
+    }
+  },
+  {
+    "id": "l-sound",
+    "theme": "language",
+    "text": "Name an onomatopoeia word.",
+    "gem": "Squelch",
+    "fact": "Vividly mimics the wet sound of footsteps sinking into deep mud.",
+    "tiers": {
+      "common": "Boom; Bang; Splash",
+      "decoy": "Buzz; Hiss; Chirp",
+      "masked": "Crackle; Rumble; Sizzle",
+      "cipher": "Clatter; Thud; Whoosh",
+      "phantom": "Plop; Gurgle; Screech"
+    }
+  },
+  {
+    "id": "l-mood",
+    "theme": "language",
+    "text": "Name a word meaning very happy or joyful.",
+    "gem": "Euphoric",
+    "fact": "From Greek roots meaning bearing well, describing intense elation.",
+    "tiers": {
+      "common": "Happy; Joyful; Glad",
+      "decoy": "Cheerful; Excited; Delighted",
+      "masked": "Ecstatic; Elated; Blissful",
+      "cipher": "Jubilant; Buoyant; Rapturous",
+      "phantom": "Ebullient; Exuberant; Beatific"
+    }
+  },
+  {
+    "id": "l-book",
+    "theme": "language",
+    "text": "Name a part of a printed book.",
+    "gem": "Colophon",
+    "fact": "A brief publisher note at the back detailing the typeface and printing.",
+    "tiers": {
+      "common": "Cover; Spine; Chapter",
+      "decoy": "Index; Glossary; Preface",
+      "masked": "Table of Contents; Appendix; Epilogue",
+      "cipher": "Prologue; Dedication; Foreward|Foreword",
+      "phantom": "Verso; Recto; Frontispiece"
+    }
+  },
+  {
+    "id": "l-word-q",
+    "theme": "language",
+    "text": "Name an English word with Q and no U.",
+    "gem": "Qanat",
+    "fact": "An ancient underground aqueduct system originating in Persia.",
+    "tiers": {
+      "common": "Qi; Qat; Qoph",
+      "decoy": "Burqa; FAQ; Qintar",
+      "masked": "Qadi; Tranq; Sheqel",
+      "cipher": "Umq; Talaq; Niqab",
+      "phantom": "Qanat"
+    }
+  }
+]

@@ -50,26 +50,26 @@ class DiveSummary {
     required this.completedAt,
   });
 
-  int get depthMeters => totalScore * 10;
+  int get blocks => totalScore * 10;
   int get hitsCount => outcomes.where((o) => o.isHit).length;
-  int get gemsCount => outcomes.where((o) => o.tier == Tier.gem).length;
+  int get apexCount => outcomes.where((o) => o.tier == Tier.gem).length;
 
-  /// Generates a clean Wordle-style emoji dive card for clipboard sharing.
+  /// Generates a clean emoji result card for clipboard sharing.
   String buildShareText() {
     final icons = outcomes.map((o) {
       return switch (o.tier) {
-        Tier.gem => '💎',
+        Tier.gem => '🔑',
         Tier.abyssal => '🟣',
         Tier.pearl => '🔮',
-        Tier.shoal => '🐟',
-        Tier.herring => '🦐',
-        Tier.bubble => '🫧',
+        Tier.shoal => '🔷',
+        Tier.herring => '🟠',
+        Tier.bubble => '🟢',
         null => '⬛',
       };
     }).join('');
-    final zone = OceanZone.forDepth(depthMeters).name;
-    return 'Krakion — $title\n'
-        '$depthMeters m ($totalScore pts) • $zone\n'
+    final layer = SecurityLayer.forBlocks(blocks).name;
+    return 'VaultKey — $title\n'
+        '$blocks blk ($totalScore pts) • $layer\n'
         '$icons';
   }
 }

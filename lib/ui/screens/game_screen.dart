@@ -9,9 +9,9 @@ import '../../core/matcher.dart';
 import '../../core/session.dart';
 import '../../core/tiers.dart';
 import '../../data/progress.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 import 'results_screen.dart';
 
 enum _PromptPhase {
@@ -63,16 +63,16 @@ class _GameScreenState extends State<GameScreen> {
   int _combo = 0;
   int _bestCombo = 0;
   int _comboBonus = 0;
-  int _sonarPingsLeft = 2;
+  int _tracesLeft = 2;
   int _secondsLeft = _readSeconds;
   _PromptPhase _phase = _PromptPhase.reading;
   Timer? _timer;
-  Timer? _oopsTimer;
+  Timer? _missFlashTimer;
 
   String? _feedbackText;
-  Color _feedbackColor = GlimmerColors.ice;
-  SonarPingClue? _activeClue;
-  bool _showOopsAnim = false;
+  Color _feedbackColor = VaultColors.ice;
+  TraceClue? _activeClue;
+  bool _showMissFlash = false;
   PromptOutcome? _currentOutcome;
   bool _rewardUsedThisPrompt = false;
   bool _rewardAvailable = false;
@@ -88,7 +88,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void dispose() {
     _timer?.cancel();
-    _oopsTimer?.cancel();
+    _missFlashTimer?.cancel();
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -98,14 +98,14 @@ class _GameScreenState extends State<GameScreen> {
 
   void _startPrompt() {
     _timer?.cancel();
-    _oopsTimer?.cancel();
+    _missFlashTimer?.cancel();
     _controller.clear();
     setState(() {
       _phase = _PromptPhase.reading;
       _secondsLeft = _readSeconds;
       _feedbackText = null;
       _activeClue = null;
-      _showOopsAnim = false;
+      _showMissFlash = false;
       _currentOutcome = null;
       _rewardUsedThisPrompt = false;
       _rewardAvailable = false;
@@ -139,23 +139,23 @@ class _GameScreenState extends State<GameScreen> {
     });
   }
 
-  Future<void> _useSonarPing() async {
+  Future<void> _useSignalTrace() async {
     if (_phase != _PromptPhase.answering) return;
-    if (_sonarPingsLeft <= 0) {
+    if (_tracesLeft <= 0) {
       final earned = await widget.ads.watchOptInRewarded(
         context,
-        actionLabel: 'Extra Sonar Ping',
+        actionLabel: 'Extra Signal Trace',
       );
       if (!earned || !mounted) return;
-      setState(() => _sonarPingsLeft += 1);
+      setState(() => _tracesLeft += 1);
     }
 
     widget.audio.play('audio/bubble.wav');
     widget.audio.hapticLight();
     final deeper = _activeClue != null;
     setState(() {
-      _sonarPingsLeft -= 1;
-      _activeClue = SonarHintEngine.generate(
+      _tracesLeft -= 1;
+      _activeClue = TraceHintEngine.generate(
         _prompt,
         revealLastLetter: deeper,
       );
@@ -179,12 +179,12 @@ class _GameScreenState extends State<GameScreen> {
       _phase = _PromptPhase.revealed;
       _currentOutcome = outcome;
       _rewardAvailable = rewardReady;
-      _feedbackText = 'Out of air! +0 pts';
-      _feedbackColor = GlimmerColors.coral;
+      _feedbackText = 'Signal timed out! +0 pts';
+      _feedbackColor = VaultColors.coral;
     });
   }
 
-  Future<void> _useExtraAirReward() async {
+  Future<void> _useExtraTimeReward() async {
     await widget.ads.showRewarded(
       onRewardEarned: () {
         if (!mounted) return;
@@ -198,8 +198,8 @@ class _GameScreenState extends State<GameScreen> {
           _currentOutcome = null;
           _phase = _PromptPhase.answering;
           _secondsLeft = 15;
-          _feedbackText = '+15s Extra Air!';
-          _feedbackColor = GlimmerColors.cyanBright;
+          _feedbackText = '+15s Signal Boost!';
+          _feedbackColor = VaultColors.emerald;
         });
         _timer = Timer.periodic(const Duration(seconds: 1), (t) {
           if (!mounted) return;
@@ -228,7 +228,7 @@ class _GameScreenState extends State<GameScreen> {
     switch (result) {
       case MatchHit(:final entry, :final wasFuzzy):
         _timer?.cancel();
-        _oopsTimer?.cancel();
+        _missFlashTimer?.cancel();
         widget.audio.play(entry.tier.audioAsset);
         if (entry.tier == Tier.gem) {
           widget.audio.play('audio/glimmer.wav');
@@ -246,14 +246,14 @@ class _GameScreenState extends State<GameScreen> {
           matchedEntry: entry,
         );
         _outcomes.add(outcome);
-        final bonusTag = bonus > 0 ? ' (+$bonus combo!)' : '';
+        final bonusTag = bonus > 0 ? ' (+$bonus chain!)' : '';
         setState(() {
-          _showOopsAnim = false;
+          _showMissFlash = false;
           _totalScore += entry.tier.points + bonus;
           _phase = _PromptPhase.revealed;
           _currentOutcome = outcome;
           _feedbackText = wasFuzzy
-              ? 'Accepted "${entry.display}"! +${entry.tier.points} pts$bonusTag'
+              ? 'Matched "${entry.display}"! +${entry.tier.points} pts$bonusTag'
               : '${entry.tier.label}! +${entry.tier.points} pts$bonusTag';
           _feedbackColor = entry.tier.color;
         });
@@ -262,21 +262,21 @@ class _GameScreenState extends State<GameScreen> {
         widget.audio.play('audio/typo.wav');
         widget.audio.hapticLight();
         setState(() {
-          _feedbackText = 'Close! Check your spelling and try again.';
-          _feedbackColor = GlimmerColors.gold;
+          _feedbackText = 'Close signal! Check your spelling.';
+          _feedbackColor = VaultColors.gold;
         });
 
       case MatchMiss():
         widget.audio.play('audio/reject.wav');
         widget.audio.hapticLight();
-        _oopsTimer?.cancel();
+        _missFlashTimer?.cancel();
         setState(() {
-          _showOopsAnim = true;
-          _feedbackText = 'Not on the list — try another answer!';
-          _feedbackColor = GlimmerColors.coral;
+          _showMissFlash = true;
+          _feedbackText = 'Key rejected — try another word!';
+          _feedbackColor = VaultColors.coral;
         });
-        _oopsTimer = Timer(const Duration(milliseconds: 950), () {
-          if (mounted) setState(() => _showOopsAnim = false);
+        _missFlashTimer = Timer(const Duration(milliseconds: 850), () {
+          if (mounted) setState(() => _showMissFlash = false);
         });
         _controller.clear();
     }
@@ -291,7 +291,7 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     widget.audio.play('audio/results.wav');
-    final beforeIds = ReefDiscovery.catalog
+    final beforeIds = VaultRelic.catalog
         .where((d) => d.isUnlocked(widget.progress))
         .map((d) => d.id)
         .toSet();
@@ -309,23 +309,23 @@ class _GameScreenState extends State<GameScreen> {
     );
 
     if (widget.mode == DiveMode.daily || widget.mode == DiveMode.archive) {
-      await widget.progress.recordDailyDive(
+      await widget.progress.recordDailyRun(
         date: DateTime.now(),
         dayIndex: widget.dailyIndex ?? 0,
         score: _totalScore,
-        gems: summary.gemsCount,
+        apexKeys: summary.apexCount,
         countsForStreak: widget.countsForStreak,
         outcomes: _outcomes,
       );
     } else {
-      await widget.progress.recordSetDive(
+      await widget.progress.recordSetRun(
         setId: widget.setId,
         score: _totalScore,
         outcomes: _outcomes,
       );
     }
 
-    final newDiscoveries = ReefDiscovery.catalog
+    final newRelics = VaultRelic.catalog
         .where(
           (d) => !beforeIds.contains(d.id) && d.isUnlocked(widget.progress),
         )
@@ -339,33 +339,35 @@ class _GameScreenState extends State<GameScreen> {
       MaterialPageRoute(
         builder: (_) => ResultsScreen(
           summary: summary,
-          totalDivesCompleted: widget.progress.totalDivesCompleted,
+          totalRunsCompleted: widget.progress.totalRunsCompleted,
           reviews: widget.reviews,
-          newDiscoveries: newDiscoveries,
+          newRelics: newRelics,
         ),
       ),
     );
   }
 
   Color _haloColor() {
-    if (_phase == _PromptPhase.reading) return GlimmerColors.sky;
+    if (_phase == _PromptPhase.reading) return VaultColors.cyanPulse;
     if (_phase == _PromptPhase.answering) {
-      return _showOopsAnim ? GlimmerColors.coral : GlimmerColors.cyanBright;
+      return _showMissFlash
+          ? VaultColors.coral
+          : widget.progress.selectedEmblem.auraColor;
     }
-    return _currentOutcome?.tier?.color ?? GlimmerColors.coral;
+    return _currentOutcome?.tier?.color ?? VaultColors.coral;
   }
 
   @override
   Widget build(BuildContext context) {
-    final depthMeters = _totalScore * 10;
-    final zone = OceanZone.forDepth(depthMeters);
+    final blocks = _totalScore * 10;
+    final layer = SecurityLayer.forBlocks(blocks);
     final maxBarSeconds =
         _phase == _PromptPhase.reading ? _readSeconds : _answerSeconds;
     final fraction = (_secondsLeft / maxBarSeconds).clamp(0.0, 1.0);
 
     return Scaffold(
-      body: OceanScene(
-        depthMeters: depthMeters,
+      body: VaultScene(
+        blocks: blocks,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
@@ -384,14 +386,18 @@ class _GameScreenState extends State<GameScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            '$depthMeters m • ${zone.name}',
+                            '$blocks blk • ${layer.name}',
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
-                                ?.copyWith(color: GlimmerColors.cyanBright),
+                                ?.copyWith(
+                                  fontSize: 14,
+                                  color: layer.accent,
+                                ),
                           ),
-                          const SizedBox(height: 4),
-                          _SonarProgressStrip(
+                          const SizedBox(height: 5),
+                          _NodeProgressStrip(
                             total: widget.prompts.length,
                             currentIndex: _index,
                             outcomes: _outcomes,
@@ -402,16 +408,16 @@ class _GameScreenState extends State<GameScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        GlowPill(
+                        SignalPill(
                           label: '$_totalScore pts',
-                          color: GlimmerColors.gold,
+                          color: VaultColors.gold,
                         ),
                         if (_combo >= 2) ...[
                           const SizedBox(height: 4),
-                          GlowPill(
+                          SignalPill(
                             icon: Icons.bolt_rounded,
-                            label: '${_combo}x Current',
-                            color: GlimmerColors.amber,
+                            label: '${_combo}x Chain',
+                            color: VaultColors.amber,
                           ),
                         ],
                       ],
@@ -431,13 +437,13 @@ class _GameScreenState extends State<GameScreen> {
                               value: fraction,
                               minHeight: 11,
                               backgroundColor:
-                                  GlimmerColors.abyss.withValues(alpha: 0.72),
+                                  VaultColors.voidBg.withValues(alpha: 0.78),
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 _phase == _PromptPhase.reading
-                                    ? GlimmerColors.sky
+                                    ? VaultColors.cyanPulse
                                     : (_secondsLeft <= 5
-                                        ? GlimmerColors.coral
-                                        : GlimmerColors.cyanBright),
+                                        ? VaultColors.coral
+                                        : VaultColors.emerald),
                               ),
                             ),
                           ),
@@ -447,26 +453,26 @@ class _GameScreenState extends State<GameScreen> {
                             children: [
                               Icon(
                                 _phase == _PromptPhase.reading
-                                    ? Icons.visibility_rounded
-                                    : Icons.air_rounded,
+                                    ? Icons.radar_rounded
+                                    : Icons.timer_outlined,
                                 size: 15,
                                 color: _secondsLeft <= 5 &&
                                         _phase == _PromptPhase.answering
-                                    ? GlimmerColors.coral
-                                    : GlimmerColors.foam,
+                                    ? VaultColors.coral
+                                    : VaultColors.mint,
                               ),
                               const SizedBox(width: 5),
                               Text(
                                 _phase == _PromptPhase.reading
                                     ? 'Scanning prompt… $_secondsLeft s'
-                                    : '$_secondsLeft s oxygen remaining',
+                                    : '$_secondsLeft s clock remaining',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w800,
                                   color: _secondsLeft <= 5 &&
                                           _phase == _PromptPhase.answering
-                                      ? GlimmerColors.coral
-                                      : GlimmerColors.foam,
+                                      ? VaultColors.coral
+                                      : VaultColors.mint,
                                 ),
                               ),
                             ],
@@ -474,33 +480,34 @@ class _GameScreenState extends State<GameScreen> {
                         ],
                         const SizedBox(height: 10),
                         Center(
-                          child: SonarHalo(
+                          child: CipherHalo(
                             size: 108,
                             color: _haloColor(),
-                            child: AppIconMedallion(
+                            child: VaultEmblem(
                               size: 80,
                               borderColor: _haloColor(),
                             ),
                           ),
                         ),
                         const SizedBox(height: 10),
-                        AbyssGlassCard(
+                        VaultGlassCard(
                           elevatedGlow: true,
+                          accentColor: layer.accent,
                           padding: const EdgeInsets.all(18),
                           child: Column(
                             children: [
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  GlowPill(
+                                  SignalPill(
                                     label: _prompt.theme.toUpperCase(),
-                                    color: GlimmerColors.cyanBright,
+                                    color: VaultColors.emerald,
                                   ),
                                   const SizedBox(width: 8),
-                                  GlowPill(
+                                  SignalPill(
                                     label:
-                                        'Prompt ${_index + 1}/${widget.prompts.length}',
-                                    color: GlimmerColors.sky,
+                                        'Node ${_index + 1}/${widget.prompts.length}',
+                                    color: VaultColors.slateLight,
                                   ),
                                 ],
                               ),
@@ -519,13 +526,13 @@ class _GameScreenState extends State<GameScreen> {
                           OutlinedButton.icon(
                             onPressed: _enterAnsweringPhase,
                             icon: const Icon(Icons.fast_forward_rounded),
-                            label: const Text("I'm Ready — Answer Now"),
+                            label: const Text("I'm Ready — Decode Now"),
                           ),
                         ],
                         if (_activeClue != null &&
                             _phase == _PromptPhase.answering) ...[
                           const SizedBox(height: 10),
-                          AbyssGlassCard(
+                          VaultGlassCard(
                             accentColor: _activeClue!.targetTier.color,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -534,7 +541,7 @@ class _GameScreenState extends State<GameScreen> {
                             child: Row(
                               children: [
                                 Icon(
-                                  Icons.radar_rounded,
+                                  Icons.track_changes_rounded,
                                   color: _activeClue!.targetTier.color,
                                   size: 20,
                                 ),
@@ -545,7 +552,7 @@ class _GameScreenState extends State<GameScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'SONAR PING • ${_activeClue!.targetTier.label.toUpperCase()} (+${_activeClue!.targetTier.points} pts)',
+                                        'SIGNAL TRACE • ${_activeClue!.targetTier.label.toUpperCase()} (+${_activeClue!.targetTier.points} pts)',
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w800,
@@ -560,7 +567,7 @@ class _GameScreenState extends State<GameScreen> {
                                           fontFamily: 'Fredoka',
                                           fontSize: 16,
                                           fontWeight: FontWeight.w600,
-                                          color: GlimmerColors.ice,
+                                          color: VaultColors.ice,
                                         ),
                                       ),
                                     ],
@@ -591,20 +598,20 @@ class _GameScreenState extends State<GameScreen> {
                             textInputAction: TextInputAction.send,
                             onSubmitted: (_) => _submit(),
                             decoration: InputDecoration(
-                              hintText: 'Type the rarest answer you know…',
+                              hintText: 'Enter the rarest valid key…',
                               filled: true,
                               fillColor:
-                                  GlimmerColors.abyss.withValues(alpha: 0.85),
+                                  VaultColors.voidBg.withValues(alpha: 0.88),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(18),
                                 borderSide: const BorderSide(
-                                  color: GlimmerColors.cyanBright,
+                                  color: VaultColors.emerald,
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(18),
                                 borderSide: BorderSide(
-                                  color: GlimmerColors.cyanBright
+                                  color: VaultColors.emerald
                                       .withValues(alpha: 0.45),
                                 ),
                               ),
@@ -612,7 +619,7 @@ class _GameScreenState extends State<GameScreen> {
                                 onPressed: _submit,
                                 icon: const Icon(
                                   Icons.send_rounded,
-                                  color: GlimmerColors.cyanBright,
+                                  color: VaultColors.emerald,
                                 ),
                               ),
                             ),
@@ -621,24 +628,24 @@ class _GameScreenState extends State<GameScreen> {
                           Row(
                             children: [
                               OutlinedButton.icon(
-                                onPressed: _useSonarPing,
+                                onPressed: _useSignalTrace,
                                 icon: Icon(
-                                  _sonarPingsLeft > 0
-                                      ? Icons.radar_rounded
+                                  _tracesLeft > 0
+                                      ? Icons.track_changes_rounded
                                       : Icons.play_circle_outline_rounded,
                                   size: 18,
                                 ),
                                 label: Text(
-                                  _sonarPingsLeft > 0
-                                      ? 'Ping ($_sonarPingsLeft)'
-                                      : '+1 Ping (Ad)',
+                                  _tracesLeft > 0
+                                      ? 'Trace ($_tracesLeft)'
+                                      : '+1 Trace (Ad)',
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: ElevatedButton(
                                   onPressed: _submit,
-                                  child: const Text('Submit Answer'),
+                                  child: const Text('Submit Key'),
                                 ),
                               ),
                             ],
@@ -646,29 +653,27 @@ class _GameScreenState extends State<GameScreen> {
                         ],
                         if (_phase == _PromptPhase.revealed &&
                             _currentOutcome != null)
-                          AbyssGlassCard(
+                          VaultGlassCard(
                             elevatedGlow: _currentOutcome!.tier == Tier.gem,
                             accentColor: _currentOutcome!.tier?.color ??
-                                GlimmerColors.gold,
+                                VaultColors.gold,
                             padding: const EdgeInsets.all(16),
                             child: Column(
                               children: [
                                 if (_currentOutcome!.tier != null) ...[
-                                  Image.asset(
-                                    _currentOutcome!.tier!.badgeAsset,
-                                    width: 64,
-                                    height: 64,
-                                    filterQuality: FilterQuality.none,
+                                  TierBadgeIcon(
+                                    tier: _currentOutcome!.tier!,
+                                    size: 56,
                                   ),
-                                  const SizedBox(height: 8),
+                                  const SizedBox(height: 10),
                                 ],
                                 const Text(
-                                  'THE GEM OF THIS PROMPT',
+                                  'APEX KEY FOR THIS NODE',
                                   style: TextStyle(
                                     fontSize: 11,
                                     letterSpacing: 1.1,
                                     fontWeight: FontWeight.w800,
-                                    color: GlimmerColors.gold,
+                                    color: VaultColors.gold,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -677,7 +682,7 @@ class _GameScreenState extends State<GameScreen> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleLarge
-                                      ?.copyWith(color: GlimmerColors.gold),
+                                      ?.copyWith(color: VaultColors.gold),
                                 ),
                                 if (_prompt.fact.isNotEmpty) ...[
                                   const SizedBox(height: 6),
@@ -686,7 +691,7 @@ class _GameScreenState extends State<GameScreen> {
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       fontSize: 13,
-                                      color: GlimmerColors.sky,
+                                      color: VaultColors.slateLight,
                                     ),
                                   ),
                                 ],
@@ -696,12 +701,12 @@ class _GameScreenState extends State<GameScreen> {
                                   SizedBox(
                                     width: double.infinity,
                                     child: OutlinedButton.icon(
-                                      onPressed: _useExtraAirReward,
+                                      onPressed: _useExtraTimeReward,
                                       icon: const Icon(
                                         Icons.play_circle_outline_rounded,
                                       ),
                                       label: const Text(
-                                        'Watch Ad for +15s Extra Air',
+                                        'Watch Ad for +15s Signal Boost',
                                       ),
                                     ),
                                   ),
@@ -713,8 +718,8 @@ class _GameScreenState extends State<GameScreen> {
                                     onPressed: _next,
                                     child: Text(
                                       _index + 1 < widget.prompts.length
-                                          ? 'Dive to Next Prompt'
-                                          : 'See Dive Results',
+                                          ? 'Next Vault Node'
+                                          : 'View Run Summary',
                                     ),
                                   ),
                                 ),
@@ -734,12 +739,12 @@ class _GameScreenState extends State<GameScreen> {
   }
 }
 
-class _SonarProgressStrip extends StatelessWidget {
+class _NodeProgressStrip extends StatelessWidget {
   final int total;
   final int currentIndex;
   final List<PromptOutcome> outcomes;
 
-  const _SonarProgressStrip({
+  const _NodeProgressStrip({
     required this.total,
     required this.currentIndex,
     required this.outcomes,
@@ -759,10 +764,10 @@ class _SonarProgressStrip extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
               color: i < outcomes.length
-                  ? (outcomes[i].tier?.color ?? GlimmerColors.coral)
+                  ? (outcomes[i].tier?.color ?? VaultColors.coral)
                   : i == currentIndex
-                      ? GlimmerColors.cyanBright
-                      : GlimmerColors.sky.withValues(alpha: 0.25),
+                      ? VaultColors.emerald
+                      : VaultColors.slateLight.withValues(alpha: 0.25),
             ),
           ),
       ],

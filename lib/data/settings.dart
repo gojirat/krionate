@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsStore extends ChangeNotifier {
-  static const _kSoundEnabled = 'gd_sound_enabled';
-  static const _kHapticsEnabled = 'gd_haptics_enabled';
-  static const _kOnboardingSeen = 'gd_onboarding_seen';
+  static const _kSoundEnabled = 'nv_sound_enabled';
+  static const _kHapticsEnabled = 'nv_haptics_enabled';
+  static const _kOnboardingSeen = 'nv_onboarding_seen';
 
   final SharedPreferences _prefs;
 

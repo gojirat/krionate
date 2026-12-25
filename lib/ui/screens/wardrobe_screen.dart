@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../app/audio_service.dart';
 import '../../data/progress.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 
 class WardrobeScreen extends StatelessWidget {
   final ProgressStore progress;
@@ -18,8 +18,8 @@ class WardrobeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OceanScene(
-        depthMeters: 1500,
+      body: VaultScene(
+        blocks: 1600,
         child: SafeArea(
           child: AnimatedBuilder(
             animation: progress,
@@ -36,14 +36,14 @@ class WardrobeScreen extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          'Krill Auras',
+                          'Emblem Rings',
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                         const Spacer(),
-                        GlowPill(
+                        SignalPill(
                           icon: Icons.local_fire_department_rounded,
                           label: 'Best ${progress.bestStreak}d',
-                          color: GlimmerColors.gold,
+                          color: VaultColors.gold,
                         ),
                       ],
                     ),
@@ -51,8 +51,11 @@ class WardrobeScreen extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18),
                     child: Text(
-                      'Play the Daily Dive each day to build your streak and unlock glowing deep-sea auras for your Krakion icon.',
-                      style: TextStyle(color: GlimmerColors.sky, fontSize: 13),
+                      'Keep your Daily Vault streak alive to unlock neon aura rings around your VaultKey emblem.',
+                      style: TextStyle(
+                        color: VaultColors.slateLight,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -64,15 +67,15 @@ class WardrobeScreen extends StatelessWidget {
                       mainAxisSpacing: 12,
                       childAspectRatio: 0.85,
                       children: [
-                        for (final look in PipLook.values)
-                          _LookCard(
-                            look: look,
-                            unlocked: progress.isLookUnlocked(look),
-                            selected: progress.selectedLook == look,
+                        for (final theme in EmblemTheme.values)
+                          _EmblemCard(
+                            theme: theme,
+                            unlocked: progress.isEmblemUnlocked(theme),
+                            selected: progress.selectedEmblem == theme,
                             onTap: () {
-                              if (!progress.isLookUnlocked(look)) return;
+                              if (!progress.isEmblemUnlocked(theme)) return;
                               audio.play('audio/tap.wav');
-                              progress.selectLook(look);
+                              progress.selectEmblem(theme);
                             },
                           ),
                       ],
@@ -88,14 +91,14 @@ class WardrobeScreen extends StatelessWidget {
   }
 }
 
-class _LookCard extends StatelessWidget {
-  final PipLook look;
+class _EmblemCard extends StatelessWidget {
+  final EmblemTheme theme;
   final bool unlocked;
   final bool selected;
   final VoidCallback onTap;
 
-  const _LookCard({
-    required this.look,
+  const _EmblemCard({
+    required this.theme,
     required this.unlocked,
     required this.selected,
     required this.onTap,
@@ -103,11 +106,11 @@ class _LookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AbyssGlassCard(
+    return VaultGlassCard(
       elevatedGlow: selected,
       accentColor: selected
-          ? GlimmerColors.gold
-          : (unlocked ? GlimmerColors.cyanBright : GlimmerColors.sky),
+          ? VaultColors.gold
+          : (unlocked ? theme.auraColor : VaultColors.slateLight),
       padding: const EdgeInsets.all(12),
       onTap: unlocked ? onTap : null,
       child: Column(
@@ -115,29 +118,29 @@ class _LookCard extends StatelessWidget {
         children: [
           Opacity(
             opacity: unlocked ? 1.0 : 0.35,
-            child: AppIconMedallion(
+            child: VaultEmblem(
               size: 76,
-              borderColor: look.auraColor,
+              borderColor: theme.auraColor,
             ),
           ),
           const SizedBox(height: 10),
           Text(
-            look.label,
+            theme.label,
             style: Theme.of(context).textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 6),
-          GlowPill(
+          SignalPill(
             label: selected
                 ? 'Equipped'
                 : unlocked
                     ? 'Tap to equip'
-                    : '${look.requiredStreak}-day streak',
+                    : '${theme.requiredStreak}-day streak',
             color: selected
-                ? GlimmerColors.gold
+                ? VaultColors.gold
                 : unlocked
-                    ? GlimmerColors.cyanBright
-                    : GlimmerColors.sky,
+                    ? theme.auraColor
+                    : VaultColors.slateLight,
           ),
         ],
       ),

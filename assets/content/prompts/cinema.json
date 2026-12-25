@@ -1,0 +1,198 @@
+[
+  {
+    "id": "c-director",
+    "theme": "cinema",
+    "text": "Name a film director.",
+    "gem": "Bong Joon-ho",
+    "fact": "Won Best Picture, Director, and Screenplay for Parasite in 2020.",
+    "tiers": {
+      "common": "Steven Spielberg; Christopher Nolan; Quentin Tarantino",
+      "decoy": "Martin Scorsese; James Cameron; Ridley Scott",
+      "masked": "Denis Villeneuve; Wes Anderson; Greta Gerwig",
+      "cipher": "Guillermo del Toro; David Fincher; Alfonso Cuaron",
+      "phantom": "Park Chan-wook; Hirokazu Kore-eda; Celine Sciamma"
+    }
+  },
+  {
+    "id": "c-scifi",
+    "theme": "cinema",
+    "text": "Name a science fiction movie.",
+    "gem": "Gattaca",
+    "fact": "A 1997 dystopia exploring genetic profiling inside sleek modernist halls.",
+    "tiers": {
+      "common": "Star Wars; Interstellar; The Matrix|Matrix",
+      "decoy": "Blade Runner; Avatar; Dune",
+      "masked": "Arrival; Alien; Inception",
+      "cipher": "Ex Machina; District 9; Her",
+      "phantom": "Dark City; Primer; Sunshine"
+    }
+  },
+  {
+    "id": "c-animated",
+    "theme": "cinema",
+    "text": "Name an animated feature film.",
+    "gem": "Song of the Sea",
+    "fact": "A hand-drawn Irish folklore tale nominated for Best Animated Feature.",
+    "tiers": {
+      "common": "Toy Story; Frozen; Shrek",
+      "decoy": "Spirited Away; Finding Nemo; Up",
+      "masked": "Spider-Verse|Into the Spider-Verse; WALL-E; Ratatouille",
+      "cipher": "Klaus; Coraline; Kubo",
+      "phantom": "Persepolis; Fantastic Mr Fox; Wolfwalkers"
+    }
+  },
+  {
+    "id": "c-composer",
+    "theme": "cinema",
+    "text": "Name a movie score composer.",
+    "gem": "Joe Hisaishi",
+    "fact": "Scored nearly every Studio Ghibli classic directed by Hayao Miyazaki.",
+    "tiers": {
+      "common": "Hans Zimmer; John Williams; Howard Shore",
+      "decoy": "Ennio Morricone; Danny Elfman; Alan Silvestri",
+      "masked": "Ludwig Goransson; Alexandre Desplat; Michael Giacchino",
+      "cipher": "Ramin Djawadi; Max Richter; Thomas Newman",
+      "phantom": "Jóhann Jóhannsson|Johann Johannsson; Clint Mansell; Ryuichi Sakamoto"
+    }
+  },
+  {
+    "id": "c-heist",
+    "theme": "cinema",
+    "text": "Name a heist or caper film.",
+    "gem": "Rififi",
+    "fact": "A 1955 French noir famous for its tense 30-minute completely silent robbery.",
+    "tiers": {
+      "common": "Ocean's Eleven; Heat; Inception",
+      "decoy": "The Italian Job; Inside Man; Baby Driver",
+      "masked": "Catch Me If You Can; Now You See Me; Logan Lucky",
+      "cipher": "The Town; Widows; Dog Day Afternoon",
+      "phantom": "Thief; Le Cercle Rouge; Sexy Beast"
+    }
+  },
+  {
+    "id": "c-noir",
+    "theme": "cinema",
+    "text": "Name a mystery or detective film.",
+    "gem": "Chinatown",
+    "fact": "A 1974 neo-noir widely cited for one of Hollywood's tightest screenplays.",
+    "tiers": {
+      "common": "Se7en|Seven; Knives Out; Zodiac",
+      "decoy": "Shutter Island; Gone Girl; Sherlock Holmes",
+      "masked": "Memento; Prisoners; Mystic River",
+      "cipher": "The Third Man; LA Confidential; Brick",
+      "phantom": "Memories of Murder; Cure; The Long Goodbye"
+    }
+  },
+  {
+    "id": "c-award",
+    "theme": "cinema",
+    "text": "Name a film festival or movie award.",
+    "gem": "Palme d'Or",
+    "fact": "The highest prize awarded annually at the Cannes Film Festival.",
+    "tiers": {
+      "common": "Oscar|Oscars|Academy Award; Golden Globe; Emmy",
+      "decoy": "BAFTA; Grammy; Sundance",
+      "masked": "Cannes; Venice; Berlinale",
+      "cipher": "Golden Lion; Golden Bear; Spirit Award",
+      "phantom": "Cesar|César; Goya; TIFF People's Choice"
+    }
+  },
+  {
+    "id": "c-studio",
+    "theme": "cinema",
+    "text": "Name a film production studio.",
+    "gem": "A24",
+    "fact": "Independent distributor known for bold auteur dramas and elevated horror.",
+    "tiers": {
+      "common": "Disney; Warner Bros; Universal",
+      "decoy": "Pixar; Paramount; Sony",
+      "masked": "DreamWorks; Lionsgate; Fox|20th Century",
+      "cipher": "Ghibli|Studio Ghibli; Miramax; Searchlight",
+      "phantom": "Neon; Blumhouse; Laika"
+    }
+  },
+  {
+    "id": "c-camera",
+    "theme": "cinema",
+    "text": "Name a filmmaking or camera term.",
+    "gem": "Dolly Zoom",
+    "fact": "Pushes the camera in while zooming out to warp background perspective.",
+    "tiers": {
+      "common": "Close-up; Fade; Cut",
+      "decoy": "Pan; Zoom; Tracking Shot",
+      "masked": "Storyboards; Montage; Jump Cut",
+      "cipher": "Dutch Angle; Match Cut; Chiaroscuro",
+      "phantom": "Rack Focus; L-Cut; Diegetic"
+    }
+  },
+  {
+    "id": "c-space",
+    "theme": "cinema",
+    "text": "Name a movie set primarily in space.",
+    "gem": "Moon",
+    "fact": "A 2009 minimalist sci-fi about a lone lunar harvester nearing contract end.",
+    "tiers": {
+      "common": "Gravity; The Martian; Apollo 13",
+      "decoy": "Star Trek; 2001|2001 A Space Odyssey; Alien",
+      "masked": "Guardians of the Galaxy; Sunshine; Ad Astra",
+      "cipher": "Europa Report; Contact; Solaris",
+      "phantom": "High Life; Prospect; Silent Running"
+    }
+  },
+  {
+    "id": "c-monster",
+    "theme": "cinema",
+    "text": "Name a classic movie creature.",
+    "gem": "Xenomorph",
+    "fact": "Designed by H.R. Giger with biomechanical lines for 1979's Alien.",
+    "tiers": {
+      "common": "Godzilla; King Kong; Dracula",
+      "decoy": "Frankenstein; Werewolf; Mummy",
+      "masked": "Predator; Demogorgon; Cloverfield",
+      "cipher": "Kaiju; Blob; Nosferatu",
+      "phantom": "Babadook; Pale Man; Graboid"
+    }
+  },
+  {
+    "id": "c-year",
+    "theme": "cinema",
+    "text": "Name a genre of cinema.",
+    "gem": "Giallo",
+    "fact": "Stylized Italian mystery-thriller genre blending vivid color and slasher roots.",
+    "tiers": {
+      "common": "Action; Comedy; Drama",
+      "decoy": "Horror; Sci-Fi; Thriller",
+      "masked": "Romance; Documentary; Western",
+      "cipher": "Noir; Musical; Fantasy",
+      "phantom": "Cyberpunk; Mockumentary; Wuxia"
+    }
+  },
+  {
+    "id": "c-bond",
+    "theme": "cinema",
+    "text": "Name an actor who played James Bond.",
+    "gem": "George Lazenby",
+    "fact": "Starred only once as 007 in 1969's On Her Majesty's Secret Service.",
+    "tiers": {
+      "common": "Daniel Craig; Sean Connery; Pierce Brosnan",
+      "decoy": "Roger Moore; Timothy Dalton",
+      "masked": "David Niven; Barry Nelson",
+      "cipher": "Tom Hardy",
+      "phantom": "George Lazenby"
+    }
+  },
+  {
+    "id": "c-time",
+    "theme": "cinema",
+    "text": "Name a time-loop or time-travel movie.",
+    "gem": "Primer",
+    "fact": "A 2004 low-budget indie revered for its labyrinthine engineering realism.",
+    "tiers": {
+      "common": "Back to the Future; Groundhog Day; Terminator",
+      "decoy": "Edge of Tomorrow; Tenet; Looper",
+      "masked": "Palm Springs; 12 Monkeys; Butterfly Effect",
+      "cipher": "Source Code; About Time; Predestination",
+      "phantom": "Coherence; Timecrimes; Triangle"
+    }
+  }
+]

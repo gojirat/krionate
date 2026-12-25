@@ -4,23 +4,23 @@ import '../../app/review_manager.dart';
 import '../../core/discoveries.dart';
 import '../../core/session.dart';
 import '../../core/tiers.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 import 'answers_screen.dart';
 
 class ResultsScreen extends StatefulWidget {
   final DiveSummary summary;
-  final int totalDivesCompleted;
+  final int totalRunsCompleted;
   final ReviewManager? reviews;
-  final List<ReefDiscovery> newDiscoveries;
+  final List<VaultRelic> newRelics;
 
   const ResultsScreen({
     super.key,
     required this.summary,
-    this.totalDivesCompleted = 0,
+    this.totalRunsCompleted = 0,
     this.reviews,
-    this.newDiscoveries = const [],
+    this.newRelics = const [],
   });
 
   @override
@@ -35,7 +35,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
       Future<void>.delayed(const Duration(milliseconds: 1200), () {
         if (!mounted) return;
         widget.reviews?.maybeRequestReview(
-          totalDivesCompleted: widget.totalDivesCompleted,
+          totalDivesCompleted: widget.totalRunsCompleted,
           lastScore: widget.summary.totalScore,
         );
       });
@@ -49,7 +49,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Dive card copied to clipboard — ready to share!'),
+        content: Text('Result card copied to clipboard — ready to share!'),
       ),
     );
   }
@@ -57,18 +57,18 @@ class _ResultsScreenState extends State<ResultsScreen> {
   @override
   Widget build(BuildContext context) {
     final summary = widget.summary;
-    final zone = OceanZone.forDepth(summary.depthMeters);
+    final layer = SecurityLayer.forBlocks(summary.blocks);
     final title = summary.mode == DiveMode.sonarRush
         ? (summary.totalScore >= 300
-            ? 'Jetstream Blitz!'
+            ? 'Overclock Mastered!'
             : summary.totalScore > 0
-                ? 'Sonar Rush Complete'
-                : 'Out of Oxygen')
-        : OceanZone.diveSummaryTitle(summary.totalScore);
+                ? 'Overclock Blitz Complete'
+                : 'Charge Depleted')
+        : SecurityLayer.runSummaryTitle(summary.totalScore);
 
     return Scaffold(
-      body: OceanScene(
-        depthMeters: summary.depthMeters,
+      body: VaultScene(
+        blocks: summary.blocks,
         child: SafeArea(
           child: Column(
             children: [
@@ -76,12 +76,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 10, 12, 6),
                 child: Row(
                   children: [
-                    GlowPill(
+                    SignalPill(
                       icon: summary.mode == DiveMode.sonarRush
-                          ? Icons.bolt_rounded
-                          : Icons.scuba_diving_rounded,
+                          ? Icons.electric_bolt_rounded
+                          : Icons.vpn_key_rounded,
                       label: summary.title,
-                      color: GlimmerColors.cyanBright,
+                      color: VaultColors.emerald,
                     ),
                     const Spacer(),
                     IconButton(
@@ -95,24 +95,24 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                   children: [
-                    AbyssGlassCard(
+                    VaultGlassCard(
                       elevatedGlow: true,
                       accentColor: summary.totalScore >= 350
-                          ? GlimmerColors.gold
-                          : GlimmerColors.cyanBright,
+                          ? VaultColors.gold
+                          : VaultColors.emerald,
                       padding: const EdgeInsets.all(20),
                       child: Column(
                         children: [
-                          SonarHalo(
+                          CipherHalo(
                             size: 122,
                             color: summary.totalScore > 0
-                                ? GlimmerColors.gold
-                                : GlimmerColors.coral,
-                            child: AppIconMedallion(
+                                ? VaultColors.gold
+                                : VaultColors.coral,
+                            child: VaultEmblem(
                               size: 90,
                               borderColor: summary.totalScore > 0
-                                  ? GlimmerColors.gold
-                                  : GlimmerColors.coral,
+                                  ? VaultColors.gold
+                                  : VaultColors.coral,
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -123,24 +123,24 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            '${summary.depthMeters} m',
+                            '${summary.blocks} blk',
                             style: const TextStyle(
                               fontFamily: 'Fredoka',
                               fontSize: 34,
                               fontWeight: FontWeight.w700,
-                              color: GlimmerColors.gold,
+                              color: VaultColors.gold,
                               height: 1.05,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             summary.mode == DiveMode.sonarRush
-                                ? '${summary.totalScore} pts • ${summary.hitsCount} answers landed'
+                                ? '${summary.totalScore} pts • ${summary.hitsCount} keys cracked'
                                 : '${summary.totalScore} / ${summary.maxScore} pts • ${summary.hitsCount}/${summary.outcomes.length} hits',
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: GlimmerColors.foam,
+                              color: VaultColors.mint,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -149,22 +149,23 @@ class _ResultsScreenState extends State<ResultsScreen> {
                             runSpacing: 8,
                             alignment: WrapAlignment.center,
                             children: [
-                              GlowPill(
+                              SignalPill(
                                 icon: Icons.layers_rounded,
-                                label: zone.name,
-                                color: GlimmerColors.cyanBright,
+                                label: layer.name,
+                                color: layer.accent,
                               ),
                               if (summary.comboBonus > 0)
-                                GlowPill(
+                                SignalPill(
                                   icon: Icons.bolt_rounded,
-                                  label: '+${summary.comboBonus} combo pts',
-                                  color: GlimmerColors.amber,
+                                  label: '+${summary.comboBonus} chain pts',
+                                  color: VaultColors.amber,
                                 ),
-                              if (summary.gemsCount > 0)
-                                GlowPill(
-                                  icon: Icons.diamond_rounded,
-                                  label: '${summary.gemsCount} Gem${summary.gemsCount > 1 ? 's' : ''}',
-                                  color: GlimmerColors.gold,
+                              if (summary.apexCount > 0)
+                                SignalPill(
+                                  icon: Icons.vpn_key_rounded,
+                                  label:
+                                      '${summary.apexCount} Apex Key${summary.apexCount > 1 ? 's' : ''}',
+                                  color: VaultColors.gold,
                                 ),
                             ],
                           ),
@@ -176,10 +177,11 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: GlimmerColors.abyss.withValues(alpha: 0.7),
+                                color:
+                                    VaultColors.voidBg.withValues(alpha: 0.72),
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: GlimmerColors.cyanBright
+                                  color: VaultColors.emerald
                                       .withValues(alpha: 0.25),
                                 ),
                               ),
@@ -197,12 +199,12 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           color: o.tier?.color ??
-                                              GlimmerColors.sky
+                                              VaultColors.slateLight
                                                   .withValues(alpha: 0.22),
                                           boxShadow: o.tier == Tier.gem
                                               ? [
                                                   BoxShadow(
-                                                    color: GlimmerColors.gold
+                                                    color: VaultColors.gold
                                                         .withValues(alpha: 0.6),
                                                     blurRadius: 6,
                                                   ),
@@ -221,17 +223,22 @@ class _ResultsScreenState extends State<ResultsScreen> {
                               Expanded(
                                 child: OutlinedButton.icon(
                                   onPressed: _copyShareCard,
-                                  icon: const Icon(Icons.ios_share_rounded,
-                                      size: 18),
-                                  label: const Text('Copy Dive Card'),
+                                  icon: const Icon(
+                                    Icons.ios_share_rounded,
+                                    size: 18,
+                                  ),
+                                  label: const Text('Copy Card'),
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: ElevatedButton.icon(
                                   onPressed: () => Navigator.pop(context),
-                                  icon: const Icon(Icons.home_rounded, size: 18),
-                                  label: const Text('Surface'),
+                                  icon: const Icon(
+                                    Icons.home_rounded,
+                                    size: 18,
+                                  ),
+                                  label: const Text('Vault Hub'),
                                 ),
                               ),
                             ],
@@ -239,40 +246,40 @@ class _ResultsScreenState extends State<ResultsScreen> {
                         ],
                       ),
                     ),
-                    if (widget.newDiscoveries.isNotEmpty) ...[
+                    if (widget.newRelics.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       Text(
-                        'New Reef Discoveries!',
+                        'New Vault Relics Unlocked!',
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: GlimmerColors.gold,
+                              color: VaultColors.gold,
                             ),
                       ),
                       const SizedBox(height: 8),
-                      for (final disc in widget.newDiscoveries)
+                      for (final relic in widget.newRelics)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: AbyssGlassCard(
+                          child: VaultGlassCard(
                             elevatedGlow: true,
-                            accentColor: disc.accentColor,
+                            accentColor: relic.accentColor,
                             padding: const EdgeInsets.all(14),
                             child: Row(
                               children: [
                                 Container(
-                                  width: 56,
-                                  height: 56,
+                                  width: 54,
+                                  height: 54,
                                   decoration: BoxDecoration(
-                                    color:
-                                        disc.accentColor.withValues(alpha: 0.16),
+                                    color: relic.accentColor
+                                        .withValues(alpha: 0.16),
                                     borderRadius: BorderRadius.circular(16),
                                     border: Border.all(
-                                      color: disc.accentColor
-                                          .withValues(alpha: 0.5),
+                                      color: relic.accentColor
+                                          .withValues(alpha: 0.55),
                                     ),
                                   ),
-                                  padding: const EdgeInsets.all(6),
-                                  child: Image.asset(
-                                    disc.asset,
-                                    filterQuality: FilterQuality.none,
+                                  child: Icon(
+                                    relic.icon,
+                                    color: relic.accentColor,
+                                    size: 28,
                                   ),
                                 ),
                                 const SizedBox(width: 12),
@@ -281,26 +288,26 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'DISCOVERED • ${disc.zoneLabel.toUpperCase()}',
+                                        'UNLOCKED • ${relic.zoneLabel.toUpperCase()}',
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w800,
                                           letterSpacing: 1.0,
-                                          color: disc.accentColor,
+                                          color: relic.accentColor,
                                         ),
                                       ),
                                       Text(
-                                        disc.name,
+                                        relic.name,
                                         style: Theme.of(context)
                                             .textTheme
                                             .titleMedium,
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        disc.lore,
+                                        relic.lore,
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: GlimmerColors.sky,
+                                          color: VaultColors.slateLight,
                                         ),
                                       ),
                                     ],
@@ -313,7 +320,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     ],
                     const SizedBox(height: 16),
                     Text(
-                      'Dive Breakdown (Tap to Explore Answers)',
+                      'Node Breakdown (Tap to Inspect Keys)',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
@@ -348,8 +355,8 @@ class _OutcomeCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: AbyssGlassCard(
-        accentColor: tier?.color ?? GlimmerColors.coral,
+      child: VaultGlassCard(
+        accentColor: tier?.color ?? VaultColors.coral,
         padding: const EdgeInsets.all(14),
         onTap: () {
           Navigator.push(
@@ -369,14 +376,14 @@ class _OutcomeCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 13,
-                  backgroundColor:
-                      (tier?.color ?? GlimmerColors.oceanBlue).withValues(alpha: 0.25),
+                  backgroundColor: (tier?.color ?? VaultColors.violet)
+                      .withValues(alpha: 0.24),
                   child: Text(
                     '$index',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      color: tier?.color ?? GlimmerColors.ice,
+                      color: tier?.color ?? VaultColors.ice,
                     ),
                   ),
                 ),
@@ -389,12 +396,7 @@ class _OutcomeCard extends StatelessWidget {
                 ),
                 if (tier != null) ...[
                   const SizedBox(width: 8),
-                  Image.asset(
-                    tier.chipAsset,
-                    width: 26,
-                    height: 26,
-                    filterQuality: FilterQuality.none,
-                  ),
+                  TierBadgeIcon(tier: tier, size: 28),
                 ],
               ],
             ),
@@ -405,9 +407,9 @@ class _OutcomeCard extends StatelessWidget {
                   child: Text(
                     outcome.isHit
                         ? '${outcome.matchedEntry!.display} (${tier!.label})'
-                        : (outcome.timedOut ? 'Out of air' : 'Skipped'),
+                        : (outcome.timedOut ? 'Timed out' : 'Skipped'),
                     style: TextStyle(
-                      color: tier?.color ?? GlimmerColors.coral,
+                      color: tier?.color ?? VaultColors.coral,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -415,7 +417,7 @@ class _OutcomeCard extends StatelessWidget {
                 Text(
                   '+${outcome.points} pts',
                   style: TextStyle(
-                    color: tier?.color ?? GlimmerColors.sky,
+                    color: tier?.color ?? VaultColors.slateLight,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -423,10 +425,10 @@ class _OutcomeCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Gem: ${outcome.prompt.gem.display} — ${outcome.prompt.fact}',
+              'Apex Key: ${outcome.prompt.gem.display} — ${outcome.prompt.fact}',
               style: const TextStyle(
                 fontSize: 12,
-                color: GlimmerColors.sky,
+                color: VaultColors.slateLight,
               ),
             ),
           ],

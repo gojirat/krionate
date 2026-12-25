@@ -3,9 +3,9 @@ import 'package:wortise/wortise.dart';
 import '../../app/review_manager.dart';
 import '../../data/progress.dart';
 import '../../data/settings.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 import 'privacy_policy_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -23,8 +23,8 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: OceanScene(
-        depthMeters: 600,
+      body: VaultScene(
+        blocks: 800,
         child: SafeArea(
           child: AnimatedBuilder(
             animation: settings,
@@ -46,14 +46,14 @@ class SettingsScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  AbyssGlassCard(
+                  VaultGlassCard(
                     padding: EdgeInsets.zero,
                     child: Column(
                       children: [
                         SwitchListTile(
-                          title: const Text('Sound Effects'),
+                          title: const Text('Synth Sound Effects'),
                           subtitle: const Text(
-                            'Bubbles, sonar pings and tier chimes',
+                            'Signal traces, vault chimes and feedback',
                           ),
                           value: settings.soundEnabled,
                           onChanged: settings.setSoundEnabled,
@@ -69,15 +69,15 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  AbyssGlassCard(
-                    accentColor: GlimmerColors.cyanBright,
+                  VaultGlassCard(
+                    accentColor: VaultColors.emerald,
                     padding: EdgeInsets.zero,
                     child: Column(
                       children: [
                         ListTile(
                           leading: const Icon(
                             Icons.privacy_tip_outlined,
-                            color: GlimmerColors.cyanBright,
+                            color: VaultColors.emerald,
                           ),
                           title: const Text('Privacy Policy'),
                           subtitle: const Text(
@@ -97,7 +97,7 @@ class SettingsScreen extends StatelessWidget {
                         ListTile(
                           leading: const Icon(
                             Icons.tune_rounded,
-                            color: GlimmerColors.foam,
+                            color: VaultColors.mint,
                           ),
                           title: const Text('Ad Privacy Choices'),
                           subtitle: const Text(
@@ -114,32 +114,32 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  AbyssGlassCard(
-                    accentColor: GlimmerColors.gold,
+                  VaultGlassCard(
+                    accentColor: VaultColors.gold,
                     padding: EdgeInsets.zero,
                     child: ListTile(
                       leading: const Icon(
                         Icons.star_rate_rounded,
-                        color: GlimmerColors.gold,
+                        color: VaultColors.gold,
                       ),
-                      title: const Text('Rate Krakion on App Store'),
+                      title: const Text('Rate VaultKey on App Store'),
                       subtitle: const Text('Share feedback on the App Store'),
                       trailing: const Icon(Icons.open_in_new_rounded),
                       onTap: reviews.openStoreListing,
                     ),
                   ),
                   const SizedBox(height: 12),
-                  AbyssGlassCard(
-                    accentColor: GlimmerColors.coral,
+                  VaultGlassCard(
+                    accentColor: VaultColors.coral,
                     padding: EdgeInsets.zero,
                     child: ListTile(
                       leading: const Icon(
                         Icons.delete_outline_rounded,
-                        color: GlimmerColors.coral,
+                        color: VaultColors.coral,
                       ),
                       title: const Text('Reset Local Progress'),
                       subtitle: const Text(
-                        'Clears streaks, scores, ranks, discoveries, and history',
+                        'Clears streaks, scores, ranks, relics, and history',
                       ),
                       onTap: () async {
                         final confirm = await showDialog<bool>(
@@ -147,7 +147,7 @@ class SettingsScreen extends StatelessWidget {
                           builder: (ctx) => AlertDialog(
                             title: const Text('Reset progress?'),
                             content: const Text(
-                              'This clears all local daily records, streaks, ranks, discoveries, and set scores.',
+                              'This clears all local daily records, streaks, ranks, relics, and set scores.',
                             ),
                             actions: [
                               TextButton(
@@ -158,7 +158,7 @@ class SettingsScreen extends StatelessWidget {
                                 onPressed: () => Navigator.pop(ctx, true),
                                 child: const Text(
                                   'Reset',
-                                  style: TextStyle(color: GlimmerColors.coral),
+                                  style: TextStyle(color: VaultColors.coral),
                                 ),
                               ),
                             ],

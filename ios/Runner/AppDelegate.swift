@@ -16,7 +16,7 @@ import UIKit
 
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppTrackingChannel") {
       let channel = FlutterMethodChannel(
-        name: "krakion/att",
+        name: "vaultkey/att",
         binaryMessenger: registrar.messenger()
       )
       channel.setMethodCallHandler { call, result in

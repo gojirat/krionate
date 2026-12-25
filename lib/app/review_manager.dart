@@ -12,8 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   user taps the explicit "Rate Krakion on App Store" button in Settings.
 class ReviewManager {
   static const String appStoreId = '6843716361';
-  static const String _kPromptTimestampsMs = 'gd_review_prompt_timestamps_ms';
-  static const String _kCompletedDives = 'gd_review_completed_dives';
+  static const String _kPromptTimestampsMs = 'nv_review_prompt_timestamps_ms';
+  static const String _kCompletedDives = 'nv_review_completed_runs';
   static const int _minCompletedDives = 2;
   static const int _maxPromptsPerYear = 3;
   static const Duration _cooldown = Duration(days: 60);

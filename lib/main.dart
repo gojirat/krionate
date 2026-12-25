@@ -23,7 +23,7 @@ Future<void> main() async {
   final library = await ContentLibrary.load();
 
   runApp(
-    GlimmerDeepApp(
+    NeonVaultApp(
       library: library,
       progress: progress,
       settings: settings,
@@ -34,7 +34,7 @@ Future<void> main() async {
   );
 }
 
-class GlimmerDeepApp extends StatefulWidget {
+class NeonVaultApp extends StatefulWidget {
   final ContentLibrary library;
   final ProgressStore progress;
   final SettingsStore settings;
@@ -42,7 +42,7 @@ class GlimmerDeepApp extends StatefulWidget {
   final AdService ads;
   final ReviewManager reviews;
 
-  const GlimmerDeepApp({
+  const NeonVaultApp({
     super.key,
     required this.library,
     required this.progress,
@@ -53,10 +53,10 @@ class GlimmerDeepApp extends StatefulWidget {
   });
 
   @override
-  State<GlimmerDeepApp> createState() => _GlimmerDeepAppState();
+  State<NeonVaultApp> createState() => _NeonVaultAppState();
 }
 
-class _GlimmerDeepAppState extends State<GlimmerDeepApp> {
+class _NeonVaultAppState extends State<NeonVaultApp> {
   late bool _showOnboarding = !widget.settings.onboardingSeen;
 
   @override
@@ -118,9 +118,9 @@ class _GlimmerDeepAppState extends State<GlimmerDeepApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Krakion: Daily Word Trivia',
+      title: 'VaultKey: Daily Word Trivia',
       debugShowCheckedModeBanner: false,
-      theme: buildGlimmerTheme(),
+      theme: buildVaultTheme(),
       supportedLocales: _supportedLocales,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,

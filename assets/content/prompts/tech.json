@@ -1,0 +1,198 @@
+[
+  {
+    "id": "t-lang",
+    "theme": "tech",
+    "text": "Name a programming language.",
+    "gem": "Prolog",
+    "fact": "Created in 1972 for logic programming and early AI theorem proving.",
+    "tiers": {
+      "common": "Python; Java; JavaScript",
+      "decoy": "C++; C#; Ruby",
+      "masked": "Go|Golang; Swift; Kotlin",
+      "cipher": "Rust; Scala; Haskell",
+      "phantom": "Erlang; Elixir; OCaml"
+    }
+  },
+  {
+    "id": "t-browser",
+    "theme": "tech",
+    "text": "Name a web browser.",
+    "gem": "Lynx",
+    "fact": "A text-only terminal web browser still maintained since 1992.",
+    "tiers": {
+      "common": "Chrome|Google Chrome; Safari; Firefox",
+      "decoy": "Edge|Microsoft Edge; Opera",
+      "masked": "Brave; Vivaldi; Arc",
+      "cipher": "Tor; DuckDuckGo; Samsung Internet",
+      "phantom": "Konqueror; Midori; Epiphany"
+    }
+  },
+  {
+    "id": "t-os",
+    "theme": "tech",
+    "text": "Name a computer operating system.",
+    "gem": "Haiku",
+    "fact": "An open-source recreation of the classic 1990s BeOS desktop.",
+    "tiers": {
+      "common": "Windows; macOS|Mac OS; Linux",
+      "decoy": "Ubuntu; ChromeOS|Chrome OS",
+      "masked": "Android; iOS; FreeBSD",
+      "cipher": "Fedora; Debian; Solaris",
+      "phantom": "ReactOS; OpenBSD; QNX"
+    }
+  },
+  {
+    "id": "t-protocol",
+    "theme": "tech",
+    "text": "Name an internet network protocol.",
+    "gem": "Gopher",
+    "fact": "A pre-web menu-driven document protocol popular in the early 1990s.",
+    "tiers": {
+      "common": "HTTP; HTTPS; Wi-Fi|WiFi",
+      "decoy": "FTP; TCP; IP",
+      "masked": "DNS; SSH; SMTP",
+      "cipher": "IMAP; POP3; BGP",
+      "phantom": "Telnet; SNMP; LDAP"
+    }
+  },
+  {
+    "id": "t-format",
+    "theme": "tech",
+    "text": "Name a digital image file format.",
+    "gem": "AVIF",
+    "fact": "Derived from the AV1 video codec for ultra-efficient photo compression.",
+    "tiers": {
+      "common": "JPEG|JPG; PNG; GIF",
+      "decoy": "PDF; BMP; TIFF",
+      "masked": "WebP; SVG; HEIC",
+      "cipher": "RAW; PSD; TGA",
+      "phantom": "JPEG XL|JXL; PCX; PPM"
+    }
+  },
+  {
+    "id": "t-db",
+    "theme": "tech",
+    "text": "Name a database system.",
+    "gem": "DuckDB",
+    "fact": "An embedded analytical SQL engine often called the SQLite of analytics.",
+    "tiers": {
+      "common": "MySQL; Oracle; SQL",
+      "decoy": "MongoDB; PostgreSQL|Postgres; SQLite",
+      "masked": "Redis; Firebase; Cassandra",
+      "cipher": "Neo4j; MariaDB; DynamoDB",
+      "phantom": "CockroachDB; ClickHouse; CouchDB"
+    }
+  },
+  {
+    "id": "t-chip",
+    "theme": "tech",
+    "text": "Name a semiconductor or CPU brand.",
+    "gem": "RISC-V",
+    "fact": "An open-standard instruction set architecture free to implement.",
+    "tiers": {
+      "common": "Intel; AMD; Apple",
+      "decoy": "Nvidia; Qualcomm; Samsung",
+      "masked": "ARM; MediaTek; Broadcom",
+      "cipher": "IBM; Texas Instruments; Micron",
+      "phantom": "VIA; Loongson; Ampere"
+    }
+  },
+  {
+    "id": "t-cloud",
+    "theme": "tech",
+    "text": "Name a cloud or hosting platform.",
+    "gem": "Fly.io",
+    "fact": "Runs micro-VMs close to users across global edge regions.",
+    "tiers": {
+      "common": "AWS|Amazon Web Services; Google Cloud|GCP; Azure",
+      "decoy": "iCloud; Dropbox; Cloudflare",
+      "masked": "Vercel; Netlify; Heroku",
+      "cipher": "DigitalOcean; Linode; Render",
+      "phantom": "Hetzner; Vultr; OVH|OVHcloud"
+    }
+  },
+  {
+    "id": "t-cipher",
+    "theme": "tech",
+    "text": "Name an encryption or hashing algorithm.",
+    "gem": "ChaCha20",
+    "fact": "A modern stream cipher prized for speed on mobile CPUs without AES hardware.",
+    "tiers": {
+      "common": "AES; RSA; SHA-256|SHA256",
+      "decoy": "MD5; SSL; TLS",
+      "masked": "Blowfish; Twofish; DES",
+      "cipher": "3DES; SHA-1; Argon2",
+      "phantom": "scrypt; bcrypt; Serpent"
+    }
+  },
+  {
+    "id": "t-editor",
+    "theme": "tech",
+    "text": "Name a code editor or IDE.",
+    "gem": "Helix",
+    "fact": "A modern Rust-built modal editor inspired by Kakoune and Neovim.",
+    "tiers": {
+      "common": "VS Code|Visual Studio Code; Xcode; IntelliJ",
+      "decoy": "Vim; Sublime Text|Sublime; Eclipse",
+      "masked": "Neovim; Emacs; PyCharm",
+      "cipher": "Android Studio; WebStorm; Nano",
+      "phantom": "Zed; Kakoune; Geany"
+    }
+  },
+  {
+    "id": "t-audio",
+    "theme": "tech",
+    "text": "Name a digital audio file format.",
+    "gem": "Opus",
+    "fact": "A royalty-free adaptive codec used in Discord, WhatsApp, and YouTube.",
+    "tiers": {
+      "common": "MP3; WAV; AAC",
+      "decoy": "FLAC; M4A; MIDI",
+      "masked": "OGG|Ogg Vorbis; WMA; AIFF",
+      "cipher": "ALAC; AMR; CAF",
+      "phantom": "DSD; APE|Monkey's Audio; Musepack"
+    }
+  },
+  {
+    "id": "t-cable",
+    "theme": "tech",
+    "text": "Name a hardware connector or port.",
+    "gem": "Thunderbolt",
+    "fact": "Combines PCIe data, DisplayPort video, and high-wattage charging on one link.",
+    "tiers": {
+      "common": "USB; HDMI; Lightning",
+      "decoy": "USB-C|Type-C; Ethernet; VGA",
+      "masked": "DisplayPort; DVI; AUX|3.5mm",
+      "cipher": "RCA; PS/2; FireWire",
+      "phantom": "eSATA; SCSI; Toslink"
+    }
+  },
+  {
+    "id": "t-license",
+    "theme": "tech",
+    "text": "Name an open-source software license.",
+    "gem": "AGPL",
+    "fact": "Closes the network loophole by requiring source sharing for server modifications.",
+    "tiers": {
+      "common": "MIT; Apache; GPL",
+      "decoy": "BSD; Creative Commons|CC",
+      "masked": "LGPL; MPL|Mozilla Public License",
+      "cipher": "ISC; Unlicense; EPL",
+      "phantom": "WTFPL; Zlib; CDDL"
+    }
+  },
+  {
+    "id": "t-sensor",
+    "theme": "tech",
+    "text": "Name a smartphone hardware sensor.",
+    "gem": "Barometer",
+    "fact": "Measures air pressure to speed up GPS altitude lock inside buildings.",
+    "tiers": {
+      "common": "Camera; GPS; Fingerprint",
+      "decoy": "Accelerometer; Gyroscope; Microphone",
+      "masked": "Proximity; Ambient Light; Compass|Magnetometer",
+      "cipher": "LiDAR; Face ID; NFC",
+      "phantom": "Hall Effect; Hygrometer; Pedometer"
+    }
+  }
+]

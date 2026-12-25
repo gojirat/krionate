@@ -9,9 +9,9 @@ import '../../core/tiers.dart';
 import '../../data/content_loader.dart';
 import '../../data/progress.dart';
 import '../../data/settings.dart';
-import '../ocean_scene.dart';
 import '../theme.dart';
-import '../widgets/abyss_widgets.dart';
+import '../vault_scene.dart';
+import '../widgets/vault_widgets.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
 import 'sonar_rush_screen.dart';
@@ -48,7 +48,7 @@ class _HomeShellState extends State<HomeShell> {
     return index == 0 || _sessionUnlockedSets.contains(setId);
   }
 
-  Future<void> _launchSonarRush() async {
+  Future<void> _launchOverclockRush() async {
     widget.audio.play('audio/tap.wav');
     final pool = widget.library.promptsById.values.toList();
     if (pool.isEmpty) return;
@@ -66,7 +66,7 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  Future<void> _launchDive({
+  Future<void> _launchRun({
     required DiveMode mode,
     required String setId,
     required String title,
@@ -136,11 +136,11 @@ class _HomeShellState extends State<HomeShell> {
     return AnimatedBuilder(
       animation: Listenable.merge([widget.progress, widget.ads]),
       builder: (context, _) {
-        final rank = DiverRank.forXp(widget.progress.totalXp);
+        final rank = CipherRank.forXp(widget.progress.totalXp);
         return Scaffold(
           extendBody: true,
-          body: OceanScene(
-            depthMeters: _tab * 1100,
+          body: VaultScene(
+            blocks: _tab * 1300,
             child: SafeArea(
               bottom: false,
               child: Column(
@@ -153,8 +153,7 @@ class _HomeShellState extends State<HomeShell> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(11),
                             border: Border.all(
-                              color: GlimmerColors.cyanBright
-                                  .withValues(alpha: 0.5),
+                              color: VaultColors.emerald.withValues(alpha: 0.55),
                             ),
                           ),
                           child: ClipRRect(
@@ -172,7 +171,7 @@ class _HomeShellState extends State<HomeShell> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Krakion',
+                                'VaultKey',
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context)
                                     .textTheme
@@ -191,15 +190,15 @@ class _HomeShellState extends State<HomeShell> {
                             ],
                           ),
                         ),
-                        GlowPill(
+                        SignalPill(
                           icon: Icons.local_fire_department_rounded,
                           label: '${widget.progress.currentStreak}',
-                          color: GlimmerColors.gold,
+                          color: VaultColors.gold,
                         ),
                         const SizedBox(width: 4),
                         IconButton(
                           visualDensity: VisualDensity.compact,
-                          tooltip: 'Wardrobe',
+                          tooltip: 'Emblem Rings',
                           onPressed: () {
                             widget.audio.play('audio/tap.wav');
                             Navigator.push(
@@ -212,7 +211,7 @@ class _HomeShellState extends State<HomeShell> {
                               ),
                             );
                           },
-                          icon: const Icon(Icons.checkroom_rounded),
+                          icon: const Icon(Icons.palette_rounded),
                         ),
                         IconButton(
                           visualDensity: VisualDensity.compact,
@@ -239,40 +238,40 @@ class _HomeShellState extends State<HomeShell> {
                     child: IndexedStack(
                       index: _tab,
                       children: [
-                        _DiveCommandTab(
+                        _VaultDeckTab(
                           library: widget.library,
                           progress: widget.progress,
                           isUnlocked: _isSetUnlocked,
-                          onLaunch: _launchDive,
-                          onLaunchRush: _launchSonarRush,
+                          onLaunch: _launchRun,
+                          onLaunchRush: _launchOverclockRush,
                         ),
-                        _ThemeAtlasTab(
+                        _SectorAtlasTab(
                           library: widget.library,
                           progress: widget.progress,
                           isUnlocked: _isSetUnlocked,
-                          onLaunch: _launchDive,
+                          onLaunch: _launchRun,
                         ),
-                        _FieldGuideTab(
+                        _RelicsArchiveTab(
                           library: widget.library,
                           progress: widget.progress,
-                          onLaunch: _launchDive,
+                          onLaunch: _launchRun,
                         ),
-                        _LogbookTab(progress: widget.progress),
+                        _ClearanceTab(progress: widget.progress),
                       ],
                     ),
                   ),
                   ?widget.ads.buildBanner(),
-                  AbyssDockBar(
+                  VaultDockBar(
                     selectedIndex: _tab,
                     onSelect: (i) {
                       widget.audio.play('audio/tap.wav');
                       setState(() => _tab = i);
                     },
                     items: const [
-                      (icon: Icons.scuba_diving_rounded, label: 'Dive'),
-                      (icon: Icons.explore_rounded, label: 'Atlas'),
-                      (icon: Icons.menu_book_rounded, label: 'Guide'),
-                      (icon: Icons.military_tech_rounded, label: 'Logbook'),
+                      (icon: Icons.vpn_key_rounded, label: 'Vault'),
+                      (icon: Icons.grid_view_rounded, label: 'Sectors'),
+                      (icon: Icons.inventory_2_rounded, label: 'Relics'),
+                      (icon: Icons.analytics_rounded, label: 'Stats'),
                     ],
                   ),
                 ],
@@ -297,14 +296,14 @@ typedef _LaunchCallback = void Function({
 
 typedef _UnlockCheck = bool Function(DiveMode mode, String setId, int index);
 
-class _DiveCommandTab extends StatelessWidget {
+class _VaultDeckTab extends StatelessWidget {
   final ContentLibrary library;
   final ProgressStore progress;
   final _UnlockCheck isUnlocked;
   final _LaunchCallback onLaunch;
   final VoidCallback onLaunchRush;
 
-  const _DiveCommandTab({
+  const _VaultDeckTab({
     required this.library,
     required this.progress,
     required this.isUnlocked,
@@ -317,63 +316,68 @@ class _DiveCommandTab extends StatelessWidget {
     final now = DateTime.now();
     final dayIdx = library.dayIndexForDate(now);
     final todayRecord = progress.recordForDate(now);
-    final discoveriesCount = ReefDiscovery.unlockedCount(progress);
+    final relicsCount = VaultRelic.unlockedCount(progress);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
       children: [
-        AbyssGlassCard(
+        VaultGlassCard(
           elevatedGlow: true,
           accentColor: todayRecord != null
-              ? GlimmerColors.gold
-              : GlimmerColors.cyanBright,
+              ? VaultColors.gold
+              : progress.selectedEmblem.auraColor,
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GlowPill(
-                    icon: Icons.today_rounded,
-                    label: 'DAILY EXPEDITION #${dayIdx + 1}',
-                    color: GlimmerColors.cyanBright,
+                  Flexible(
+                    child: SignalPill(
+                      icon: Icons.today_rounded,
+                      label: 'DAILY VAULT #${dayIdx + 1}',
+                      color: VaultColors.emerald,
+                    ),
                   ),
-                  GlowPill(
+                  const SizedBox(width: 8),
+                  SignalPill(
                     icon: Icons.auto_awesome_rounded,
-                    label:
-                        '$discoveriesCount/${ReefDiscovery.catalog.length} Found',
-                    color: GlimmerColors.gold,
+                    label: '$relicsCount/${VaultRelic.catalog.length} Relics',
+                    color: VaultColors.gold,
                   ),
                 ],
               ),
               const SizedBox(height: 12),
-              SonarHalo(
+              CipherHalo(
                 size: 118,
                 color: todayRecord != null
-                    ? GlimmerColors.gold
-                    : progress.selectedLook.auraColor,
-                child: AppIconMedallion(
+                    ? VaultColors.gold
+                    : progress.selectedEmblem.auraColor,
+                child: VaultEmblem(
                   size: 88,
                   borderColor: todayRecord != null
-                      ? GlimmerColors.gold
-                      : progress.selectedLook.auraColor,
+                      ? VaultColors.gold
+                      : progress.selectedEmblem.auraColor,
                 ),
               ),
               const SizedBox(height: 10),
               Text(
                 todayRecord != null
-                    ? '${todayRecord.score * 10} m Reached Today'
-                    : 'Think Rare. Dive Deeper.',
+                    ? '${todayRecord.score * 10} blk Decrypted Today'
+                    : 'Decode Rare. Unlock Deeper.',
                 style: Theme.of(context).textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
               Text(
                 todayRecord != null
-                    ? 'Score: ${todayRecord.score} pts • ${todayRecord.gems} Gem${todayRecord.gems == 1 ? '' : 's'} discovered. Replay to sink even deeper!'
-                    : '7 global prompts with Sonar Pings & Combo Currents. The rarer your word, the deeper Pip dives.',
+                    ? 'Score: ${todayRecord.score} pts • ${todayRecord.apexKeys} Apex Key${todayRecord.apexKeys == 1 ? '' : 's'} found.'
+                    : '7 daily prompts with Signal Traces & Combo Chains. Rarer words break deeper security sectors.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13, color: GlimmerColors.sky),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: VaultColors.slateLight,
+                ),
               ),
               const SizedBox(height: 14),
               SizedBox(
@@ -383,7 +387,7 @@ class _DiveCommandTab extends StatelessWidget {
                     onLaunch(
                       mode: DiveMode.daily,
                       setId: 'daily_$dayIdx',
-                      title: 'Daily Dive #${dayIdx + 1}',
+                      title: 'Daily Vault #${dayIdx + 1}',
                       prompts: library.dailyPromptsForIndex(dayIdx),
                       dailyIndex: dayIdx,
                       countsForStreak: todayRecord == null,
@@ -396,8 +400,8 @@ class _DiveCommandTab extends StatelessWidget {
                   ),
                   label: Text(
                     todayRecord != null
-                        ? 'Replay Daily Dive'
-                        : 'Start Daily Dive',
+                        ? 'Replay Daily Vault'
+                        : 'Decrypt Daily Vault',
                   ),
                 ),
               ),
@@ -405,8 +409,8 @@ class _DiveCommandTab extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        AbyssGlassCard(
-          accentColor: GlimmerColors.coral,
+        VaultGlassCard(
+          accentColor: VaultColors.coral,
           elevatedGlow: true,
           padding: const EdgeInsets.all(16),
           onTap: onLaunchRush,
@@ -416,15 +420,15 @@ class _DiveCommandTab extends StatelessWidget {
                 width: 54,
                 height: 54,
                 decoration: BoxDecoration(
-                  color: GlimmerColors.coral.withValues(alpha: 0.16),
+                  color: VaultColors.coral.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: GlimmerColors.coral.withValues(alpha: 0.5),
+                    color: VaultColors.coral.withValues(alpha: 0.5),
                   ),
                 ),
                 child: const Icon(
-                  Icons.bolt_rounded,
-                  color: GlimmerColors.coral,
+                  Icons.electric_bolt_rounded,
+                  color: VaultColors.coral,
                   size: 30,
                 ),
               ),
@@ -435,25 +439,28 @@ class _DiveCommandTab extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          'Sonar Rush Blitz',
-                          style: Theme.of(context).textTheme.titleMedium,
+                        Flexible(
+                          child: Text(
+                            'Overclock Blitz',
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                         ),
                         const SizedBox(width: 8),
-                        const GlowPill(
+                        const SignalPill(
                           label: '60s',
-                          color: GlimmerColors.coral,
+                          color: VaultColors.coral,
                         ),
                       ],
                     ),
                     const SizedBox(height: 3),
                     Text(
                       progress.bestRushScore > 0
-                          ? 'Best: ${progress.bestRushScore * 10} m (${progress.bestRushScore} pts • ${progress.bestRushHits} hits)'
-                          : 'Rapid-fire trivia survival — rare answers refill your O₂ tank!',
+                          ? 'Best: ${progress.bestRushScore * 10} blk (${progress.bestRushScore} pts • ${progress.bestRushHits} hits)'
+                          : 'Rapid-fire survival — rare hits recharge your CPU clock!',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: GlimmerColors.sky,
+                        color: VaultColors.slateLight,
                       ),
                     ),
                   ],
@@ -461,7 +468,7 @@ class _DiveCommandTab extends StatelessWidget {
               ),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: GlimmerColors.coral,
+                color: VaultColors.coral,
               ),
             ],
           ),
@@ -470,7 +477,7 @@ class _DiveCommandTab extends StatelessWidget {
         Row(
           children: [
             Text(
-              'Endless Expeditions',
+              'Endless Vault Runs',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const Spacer(),
@@ -479,7 +486,7 @@ class _DiveCommandTab extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: GlimmerColors.sky,
+                color: VaultColors.slateLight,
               ),
             ),
           ],
@@ -494,7 +501,7 @@ class _DiveCommandTab extends StatelessWidget {
               onLaunch(
                 mode: DiveMode.endless,
                 setId: 'endless_$i',
-                title: 'Endless Set ${i + 1}',
+                title: 'Vault Run ${i + 1}',
                 prompts: library.endlessPromptsForIndex(i),
                 setIndex: i,
               );
@@ -523,10 +530,10 @@ class _EndlessSetTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = bestScore != null
-        ? GlimmerColors.gold
-        : (unlocked ? GlimmerColors.cyanBright : GlimmerColors.sky);
+        ? VaultColors.gold
+        : (unlocked ? VaultColors.emerald : VaultColors.slateLight);
 
-    return AbyssGlassCard(
+    return VaultGlassCard(
       accentColor: accent,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       onTap: onTap,
@@ -558,19 +565,19 @@ class _EndlessSetTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Endless Set ${index + 1}',
+                  'Vault Run ${index + 1}',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 2),
                 Text(
                   bestScore != null
-                      ? 'Best: ${bestScore! * 10} m ($bestScore pts)'
+                      ? 'Best: ${bestScore! * 10} blk ($bestScore pts)'
                       : (unlocked
-                          ? '7 prompts • Open to dive'
+                          ? '7 prompts • Open to play'
                           : '7 prompts • Watch short ad to unlock'),
                   style: const TextStyle(
                     fontSize: 12,
-                    color: GlimmerColors.sky,
+                    color: VaultColors.slateLight,
                   ),
                 ),
               ],
@@ -578,7 +585,7 @@ class _EndlessSetTile extends StatelessWidget {
           ),
           Icon(
             unlocked ? Icons.play_circle_fill_rounded : Icons.lock_outline_rounded,
-            color: unlocked ? GlimmerColors.cyanBright : GlimmerColors.gold,
+            color: unlocked ? VaultColors.emerald : VaultColors.gold,
           ),
         ],
       ),
@@ -586,13 +593,13 @@ class _EndlessSetTile extends StatelessWidget {
   }
 }
 
-class _ThemeAtlasTab extends StatelessWidget {
+class _SectorAtlasTab extends StatelessWidget {
   final ContentLibrary library;
   final ProgressStore progress;
   final _UnlockCheck isUnlocked;
   final _LaunchCallback onLaunch;
 
-  const _ThemeAtlasTab({
+  const _SectorAtlasTab({
     required this.library,
     required this.progress,
     required this.isUnlocked,
@@ -601,14 +608,14 @@ class _ThemeAtlasTab extends StatelessWidget {
 
   ({IconData icon, Color color}) _themeStyle(String key) {
     return switch (key.toLowerCase()) {
-      'nature' => (icon: Icons.eco_rounded, color: GlimmerColors.cyanBright),
-      'geography' => (icon: Icons.public_rounded, color: GlimmerColors.foam),
-      'movies' => (icon: Icons.movie_filter_rounded, color: GlimmerColors.coral),
-      'sports' => (icon: Icons.sports_soccer_rounded, color: GlimmerColors.amber),
-      'science' => (icon: Icons.biotech_rounded, color: GlimmerColors.violet),
-      'history' => (icon: Icons.account_balance_rounded, color: GlimmerColors.gold),
-      'words' => (icon: Icons.spellcheck_rounded, color: GlimmerColors.magenta),
-      _ => (icon: Icons.category_rounded, color: GlimmerColors.cyanBright),
+      'tech' => (icon: Icons.memory_rounded, color: VaultColors.emerald),
+      'science' => (icon: Icons.biotech_rounded, color: VaultColors.cyanPulse),
+      'geography' => (icon: Icons.public_rounded, color: VaultColors.mint),
+      'cinema' => (icon: Icons.movie_filter_rounded, color: VaultColors.coral),
+      'nature' => (icon: Icons.eco_rounded, color: VaultColors.amber),
+      'history' => (icon: Icons.account_balance_rounded, color: VaultColors.gold),
+      'language' => (icon: Icons.spellcheck_rounded, color: VaultColors.violet),
+      _ => (icon: Icons.category_rounded, color: VaultColors.emerald),
     };
   }
 
@@ -621,7 +628,7 @@ class _ThemeAtlasTab extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            'Theme Biomes Atlas',
+            'Security Sectors',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
@@ -639,7 +646,7 @@ class _ThemeAtlasTab extends StatelessWidget {
 
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: AbyssGlassCard(
+                child: VaultGlassCard(
                   accentColor: style.color,
                   padding: const EdgeInsets.all(14),
                   child: Column(
@@ -669,16 +676,16 @@ class _ThemeAtlasTab extends StatelessWidget {
                                   style: Theme.of(context).textTheme.titleMedium,
                                 ),
                                 Text(
-                                  '$completed / ${entry.value.length} sets explored',
+                                  '$completed / ${entry.value.length} sectors cleared',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: GlimmerColors.sky,
+                                    color: VaultColors.slateLight,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          GlowPill(
+                          SignalPill(
                             label: '${(ratio * 100).round()}%',
                             color: style.color,
                           ),
@@ -691,7 +698,7 @@ class _ThemeAtlasTab extends StatelessWidget {
                           value: ratio,
                           minHeight: 6,
                           backgroundColor:
-                              GlimmerColors.abyss.withValues(alpha: 0.7),
+                              VaultColors.voidBg.withValues(alpha: 0.7),
                           valueColor: AlwaysStoppedAnimation<Color>(style.color),
                         ),
                       ),
@@ -711,16 +718,16 @@ class _ThemeAtlasTab extends StatelessWidget {
                                   : const Icon(
                                       Icons.lock_outline_rounded,
                                       size: 15,
-                                      color: GlimmerColors.gold,
+                                      color: VaultColors.gold,
                                     ),
-                              backgroundColor: GlimmerColors.abyss
-                                  .withValues(alpha: 0.8),
+                              backgroundColor:
+                                  VaultColors.voidBg.withValues(alpha: 0.8),
                               side: BorderSide(
                                 color: progress.bestScoreForSet(
                                           'theme_${entry.key}_$i',
                                         ) !=
                                         null
-                                    ? GlimmerColors.gold
+                                    ? VaultColors.gold
                                     : style.color.withValues(alpha: 0.35),
                               ),
                               label: Text(
@@ -728,8 +735,8 @@ class _ThemeAtlasTab extends StatelessWidget {
                                           'theme_${entry.key}_$i',
                                         ) !=
                                         null
-                                    ? 'Set ${i + 1} (${progress.bestScoreForSet('theme_${entry.key}_$i')} pts)'
-                                    : 'Set ${i + 1}',
+                                    ? 'Node ${i + 1} (${progress.bestScoreForSet('theme_${entry.key}_$i')} pts)'
+                                    : 'Node ${i + 1}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -738,7 +745,7 @@ class _ThemeAtlasTab extends StatelessWidget {
                                 onLaunch(
                                   mode: DiveMode.theme,
                                   setId: 'theme_${entry.key}_$i',
-                                  title: '$label • Set ${i + 1}',
+                                  title: '$label • Node ${i + 1}',
                                   prompts: library.themePromptsForIndex(
                                     entry.key,
                                     i,
@@ -761,28 +768,28 @@ class _ThemeAtlasTab extends StatelessWidget {
   }
 }
 
-class _FieldGuideTab extends StatefulWidget {
+class _RelicsArchiveTab extends StatefulWidget {
   final ContentLibrary library;
   final ProgressStore progress;
   final _LaunchCallback onLaunch;
 
-  const _FieldGuideTab({
+  const _RelicsArchiveTab({
     required this.library,
     required this.progress,
     required this.onLaunch,
   });
 
   @override
-  State<_FieldGuideTab> createState() => _FieldGuideTabState();
+  State<_RelicsArchiveTab> createState() => _RelicsArchiveTabState();
 }
 
-class _FieldGuideTabState extends State<_FieldGuideTab> {
-  int _section = 0; // 0 = Discoveries, 1 = Daily Archive
+class _RelicsArchiveTabState extends State<_RelicsArchiveTab> {
+  int _section = 0;
 
   @override
   Widget build(BuildContext context) {
-    final unlocked = ReefDiscovery.unlockedCount(widget.progress);
-    final totalDiscoveries = ReefDiscovery.catalog.length;
+    final unlocked = VaultRelic.unlockedCount(widget.progress);
+    final totalRelics = VaultRelic.catalog.length;
 
     return Column(
       children: [
@@ -791,17 +798,17 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: GlimmerColors.trench.withValues(alpha: 0.9),
+              color: VaultColors.panel.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
-                color: GlimmerColors.cyanBright.withValues(alpha: 0.25),
+                color: VaultColors.emerald.withValues(alpha: 0.25),
               ),
             ),
             child: Row(
               children: [
                 Expanded(
                   child: _SegmentButton(
-                    label: 'Discoveries ($unlocked/$totalDiscoveries)',
+                    label: 'Relics ($unlocked/$totalRelics)',
                     selected: _section == 0,
                     onTap: () => setState(() => _section = 0),
                   ),
@@ -825,33 +832,49 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
-                    childAspectRatio: 0.80,
+                    childAspectRatio: 0.84,
                   ),
-                  itemCount: ReefDiscovery.catalog.length,
+                  itemCount: VaultRelic.catalog.length,
                   itemBuilder: (context, i) {
-                    final item = ReefDiscovery.catalog[i];
+                    final item = VaultRelic.catalog[i];
                     final isFound = item.isUnlocked(widget.progress);
-                    return AbyssGlassCard(
+                    return VaultGlassCard(
                       accentColor: isFound
                           ? item.accentColor
-                          : GlimmerColors.sky.withValues(alpha: 0.35),
+                          : VaultColors.slateLight.withValues(alpha: 0.3),
                       elevatedGlow: isFound,
                       padding: const EdgeInsets.all(12),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Opacity(
-                            opacity: isFound ? 1.0 : 0.26,
-                            child: Image.asset(
-                              item.asset,
-                              width: 62,
-                              height: 62,
-                              filterQuality: FilterQuality.none,
+                          Container(
+                            width: 58,
+                            height: 58,
+                            decoration: BoxDecoration(
+                              color: (isFound
+                                      ? item.accentColor
+                                      : VaultColors.slateLight)
+                                  .withValues(alpha: isFound ? 0.16 : 0.08),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: (isFound
+                                        ? item.accentColor
+                                        : VaultColors.slateLight)
+                                    .withValues(alpha: isFound ? 0.55 : 0.2),
+                              ),
+                            ),
+                            child: Icon(
+                              isFound ? item.icon : Icons.lock_outline_rounded,
+                              size: 30,
+                              color: isFound
+                                  ? item.accentColor
+                                  : VaultColors.slateLight
+                                      .withValues(alpha: 0.5),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
                           Text(
-                            isFound ? item.name : 'Undiscovered',
+                            isFound ? item.name : 'Encrypted Relic',
                             textAlign: TextAlign.center,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -861,8 +884,8 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                                 ?.copyWith(
                                   fontSize: 14,
                                   color: isFound
-                                      ? GlimmerColors.ice
-                                      : GlimmerColors.sky,
+                                      ? VaultColors.ice
+                                      : VaultColors.slateLight,
                                 ),
                           ),
                           const SizedBox(height: 4),
@@ -874,8 +897,9 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                             style: TextStyle(
                               fontSize: 11,
                               color: isFound
-                                  ? GlimmerColors.foam
-                                  : GlimmerColors.sky.withValues(alpha: 0.8),
+                                  ? VaultColors.mint
+                                  : VaultColors.slateLight
+                                      .withValues(alpha: 0.8),
                             ),
                           ),
                         ],
@@ -889,7 +913,7 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                   itemBuilder: (context, i) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: AbyssGlassCard(
+                      child: VaultGlassCard(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 12,
@@ -898,7 +922,7 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                           widget.onLaunch(
                             mode: DiveMode.archive,
                             setId: 'archive_$i',
-                            title: 'Archive Daily #${i + 1}',
+                            title: 'Archive Vault #${i + 1}',
                             prompts: widget.library.dailyPromptsForIndex(i),
                             dailyIndex: i,
                             countsForStreak: false,
@@ -910,12 +934,12 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: GlimmerColors.oceanDeep,
+                                color: VaultColors.violet.withValues(alpha: 0.16),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Icon(
-                                Icons.anchor_rounded,
-                                color: GlimmerColors.foam,
+                                Icons.history_rounded,
+                                color: VaultColors.violet,
                                 size: 20,
                               ),
                             ),
@@ -925,7 +949,7 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Daily Dive #${i + 1}',
+                                    'Daily Vault #${i + 1}',
                                     style:
                                         Theme.of(context).textTheme.titleMedium,
                                   ),
@@ -933,7 +957,7 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                                     '7 prompts • Archive replay',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: GlimmerColors.sky,
+                                      color: VaultColors.slateLight,
                                     ),
                                   ),
                                 ],
@@ -941,7 +965,7 @@ class _FieldGuideTabState extends State<_FieldGuideTab> {
                             ),
                             const Icon(
                               Icons.play_arrow_rounded,
-                              color: GlimmerColors.cyanBright,
+                              color: VaultColors.emerald,
                             ),
                           ],
                         ),
@@ -975,12 +999,12 @@ class _SegmentButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: selected
-              ? GlimmerColors.cyanBright.withValues(alpha: 0.2)
+              ? VaultColors.emerald.withValues(alpha: 0.2)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
           border: selected
               ? Border.all(
-                  color: GlimmerColors.cyanBright.withValues(alpha: 0.55),
+                  color: VaultColors.emerald.withValues(alpha: 0.55),
                 )
               : null,
         ),
@@ -990,7 +1014,7 @@ class _SegmentButton extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w800,
-            color: selected ? GlimmerColors.ice : GlimmerColors.sky,
+            color: selected ? VaultColors.ice : VaultColors.slateLight,
           ),
         ),
       ),
@@ -998,14 +1022,14 @@ class _SegmentButton extends StatelessWidget {
   }
 }
 
-class _LogbookTab extends StatelessWidget {
+class _ClearanceTab extends StatelessWidget {
   final ProgressStore progress;
-  const _LogbookTab({required this.progress});
+  const _ClearanceTab({required this.progress});
 
   @override
   Widget build(BuildContext context) {
-    final rank = DiverRank.forXp(progress.totalXp);
-    final nextRank = DiverRank.nextForXp(progress.totalXp);
+    final rank = CipherRank.forXp(progress.totalXp);
+    final nextRank = CipherRank.nextForXp(progress.totalXp);
     final rankProgress = nextRank == null
         ? 1.0
         : ((progress.totalXp - rank.minXp) / (nextRank.minXp - rank.minXp))
@@ -1026,7 +1050,7 @@ class _LogbookTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
       children: [
-        AbyssGlassCard(
+        VaultGlassCard(
           elevatedGlow: true,
           accentColor: rank.color,
           padding: const EdgeInsets.all(18),
@@ -1051,12 +1075,12 @@ class _LogbookTab extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'DIVER RANK',
+                          'CLEARANCE RANK',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.1,
-                            color: GlimmerColors.sky,
+                            color: VaultColors.slateLight,
                           ),
                         ),
                         Text(
@@ -1066,7 +1090,7 @@ class _LogbookTab extends StatelessWidget {
                       ],
                     ),
                   ),
-                  GlowPill(
+                  SignalPill(
                     label: '${progress.totalXp} XP',
                     color: rank.color,
                   ),
@@ -1078,7 +1102,7 @@ class _LogbookTab extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: rankProgress,
                   minHeight: 8,
-                  backgroundColor: GlimmerColors.abyss.withValues(alpha: 0.7),
+                  backgroundColor: VaultColors.voidBg.withValues(alpha: 0.7),
                   valueColor: AlwaysStoppedAnimation<Color>(rank.color),
                 ),
               ),
@@ -1086,8 +1110,11 @@ class _LogbookTab extends StatelessWidget {
               Text(
                 nextRank != null
                     ? '${nextRank.minXp - progress.totalXp} XP to ${nextRank.title}'
-                    : 'Maximum Diver Rank Achieved!',
-                style: const TextStyle(fontSize: 12, color: GlimmerColors.sky),
+                    : 'Maximum Clearance Achieved!',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: VaultColors.slateLight,
+                ),
               ),
             ],
           ),
@@ -1102,67 +1129,62 @@ class _LogbookTab extends StatelessWidget {
           childAspectRatio: 1.75,
           children: [
             _MetricCard(
-              icon: Icons.arrow_downward_rounded,
-              label: 'Deepest Dive',
-              value: '${progress.deepestMeters} m',
-              color: GlimmerColors.cyanBright,
+              icon: Icons.layers_rounded,
+              label: 'Peak Decrypt',
+              value: '${progress.deepestBlocks} blk',
+              color: VaultColors.emerald,
             ),
             _MetricCard(
-              icon: Icons.bolt_rounded,
-              label: 'Rush Best',
+              icon: Icons.electric_bolt_rounded,
+              label: 'Blitz Best',
               value: '${progress.bestRushScore} pts',
-              color: GlimmerColors.coral,
+              color: VaultColors.coral,
             ),
             _MetricCard(
-              icon: Icons.diamond_rounded,
-              label: 'Gems Found',
-              value: '${progress.totalGemsAllModes}',
-              color: GlimmerColors.gold,
+              icon: Icons.vpn_key_rounded,
+              label: 'Apex Keys',
+              value: '${progress.totalApexAllModes}',
+              color: VaultColors.gold,
             ),
             _MetricCard(
               icon: Icons.local_fire_department_rounded,
               label: 'Best Streak',
               value: '${progress.bestStreak} days',
-              color: GlimmerColors.amber,
+              color: VaultColors.amber,
             ),
             _MetricCard(
-              icon: Icons.scuba_diving_rounded,
-              label: 'Sets Explored',
-              value: '${progress.totalDivesCompleted}',
-              color: GlimmerColors.foam,
+              icon: Icons.check_circle_outline_rounded,
+              label: 'Runs Cleared',
+              value: '${progress.totalRunsCompleted}',
+              color: VaultColors.cyanPulse,
             ),
             _MetricCard(
               icon: Icons.auto_awesome_rounded,
-              label: 'Discoveries',
+              label: 'Relics Found',
               value:
-                  '${ReefDiscovery.unlockedCount(progress)}/${ReefDiscovery.catalog.length}',
-              color: GlimmerColors.violet,
+                  '${VaultRelic.unlockedCount(progress)}/${VaultRelic.catalog.length}',
+              color: VaultColors.violet,
             ),
           ],
         ),
         const SizedBox(height: 14),
-        AbyssGlassCard(
+        VaultGlassCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Answer Rarity Mastery',
+                'Signal Rarity Mastery',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 10),
               for (final tier in tierOrder) ...[
                 Row(
                   children: [
-                    Image.asset(
-                      tier.chipAsset,
-                      width: 20,
-                      height: 20,
-                      filterQuality: FilterQuality.none,
-                    ),
+                    TierBadgeIcon(tier: tier, size: 24),
                     const SizedBox(width: 8),
                     SizedBox(
-                      width: 86,
+                      width: 82,
                       child: Text(
                         tier.label,
                         style: TextStyle(
@@ -1179,7 +1201,7 @@ class _LogbookTab extends StatelessWidget {
                           value: progress.countForTier(tier) / maxTierCount,
                           minHeight: 8,
                           backgroundColor:
-                              GlimmerColors.abyss.withValues(alpha: 0.7),
+                              VaultColors.voidBg.withValues(alpha: 0.7),
                           valueColor: AlwaysStoppedAnimation<Color>(tier.color),
                         ),
                       ),
@@ -1223,7 +1245,7 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AbyssGlassCard(
+    return VaultGlassCard(
       accentColor: color,
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -1241,7 +1263,7 @@ class _MetricCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: GlimmerColors.sky,
+                    color: VaultColors.slateLight,
                   ),
                 ),
               ),
@@ -1252,7 +1274,7 @@ class _MetricCard extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .titleLarge
-                ?.copyWith(color: GlimmerColors.ice),
+                ?.copyWith(color: VaultColors.ice),
           ),
         ],
       ),
